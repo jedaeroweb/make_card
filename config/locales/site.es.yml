@@ -1,0 +1,143 @@
+es:
+  common:
+    apply: "Aplicar"
+    use: "Usar"
+    insert_address: "Buscar dirección"
+    delete: "Eliminar"
+    confirm: "Guardar"
+    previous: "Atrás"
+    next: "Siguiente"
+    upload_image: "Subir imagen"
+    select_multiple: "Puedes seleccionar varias imágenes"
+    error_count: "%{count} error(es)"
+    left: "Izquierda"
+    center: "Centro"
+    right: "Derecha"
+  nav:
+    home: "Inicio"
+    new_card: "Crear tarjeta"
+    open_menu: "Abrir menú"
+    close_menu: "Cerrar menú"
+    mobile_menu: "Menú móvil"
+  theme:
+    dark: "Oscuro"
+    light: "Claro"
+    switch_to_dark: "Cambiar a modo oscuro"
+    switch_to_light: "Cambiar a modo claro"
+  home:
+    new_card: "Crear una tarjeta"
+  cards:
+    new:
+      heading: "Crear una tarjeta"
+      progress: "Progreso de entrada"
+    wizard:
+      steps:
+        basic: "Información básica"
+        place: "Lugar"
+        confirm: "Revisar"
+      hints:
+        basic: "Introduce el título y la fecha y hora del evento que se mostrarán en la tarjeta."
+        place: "Introduce la información del lugar. Puedes cambiarla más tarde."
+        confirm: "Revisa la información y pulsa Crear tarjeta."
+      summary:
+        title: "Título"
+        event_time: "Fecha y hora"
+        place: "Lugar"
+        address: "Dirección"
+      submit: "Crear tarjeta"
+      not_entered: "Sin completar"
+    edit:
+      main: "Principal"
+    show:
+      event_time: "Hora del evento"
+  placeholders:
+    title: "Introduce un título"
+    place: "Introduce el nombre del lugar"
+    zipcode: "Introduce el código postal"
+    address: "Introduce la dirección"
+    address_detail: "Introduce el detalle de la dirección"
+    photo_description: "Descripción de la foto"
+  blocks:
+    notice: "Título y mensaje"
+    gallery: "Galería"
+    map: "Cómo llegar"
+  notices:
+    content_style: "Estilo del mensaje"
+    title_style: "Estilo del título"
+    size: "Tamaño"
+    color: "Color"
+    align: "Alineación"
+    content_color: "Color del mensaje"
+    title_color: "Color del título"
+    untitled: "Sin título"
+    confirm_delete: "¿Eliminar?"
+  card_pictures:
+    uploaded_image: "Imagen subida"
+    confirm_delete: "¿Eliminar esta imagen?"
+    empty: "Aún no se ha subido ninguna imagen."
+  gallery_pictures:
+    no_image: "Sin imagen"
+    confirm_delete: "¿Eliminar esta imagen?"
+  flash:
+    card_created: "Tarjeta creada."
+    card_updated: "Tarjeta actualizada."
+    card_deleted: "Tarjeta eliminada."
+    gallery_created: "Galería creada."
+    saved: "Guardado."
+    deleted: "Eliminado."
+    image_uploaded: "Imagen subida."
+    image_updated: "Imagen actualizada."
+    image_deleted: "Imagen eliminada."
+    image_upload_failed: "No se pudo subir la imagen."
+  defaults:
+    gallery_title: "Galería"
+    notice_title: "Están invitados"
+    map_title: "Cómo llegar"
+    notice_body: |
+      Gracias por el cariño
+      que nos han brindado hasta hoy.
+
+      Queremos asumir un compromiso sincero
+      con sus bendiciones.
+
+      Por favor, acompáñennos y hagan
+      aún más especial esta ocasión tan feliz.
+  errors:
+    messages:
+      invalid_html_color: "debe ser un color HTML válido"
+      must_be_positive: "debe ser mayor que 0"
+      content_required: "no puede estar en blanco"
+      event_time_must_be_tomorrow_or_later: "debe ser mañana o más tarde"
+  activerecord:
+    models:
+      card: "Tarjeta"
+      card_picture: "Foto"
+      notice: "Anuncio"
+      gallery: "Galería"
+      map: "Mapa"
+      gallery_picture: "Foto de galería"
+    attributes:
+      card:
+        title: "Título"
+        event_time: "Fecha y hora del evento"
+        place: "Lugar"
+        zipcode: "Código postal"
+        address: "Dirección"
+        address_detail: "Detalle de la dirección"
+      card_picture:
+        alt: "Descripción de la imagen"
+      notice:
+        title: "Título"
+        content: "Mensaje"
+        title_size: "Tamaño del título"
+        title_color: "Color del título"
+        title_align: "Alineación del título"
+        content_size: "Tamaño del mensaje"
+        content_color: "Color del mensaje"
+        content_align: "Alineación del mensaje"
+      gallery:
+        title: "Título"
+      map:
+        title: "Título"
+      gallery_picture:
+        alt: "Descripción de la foto"

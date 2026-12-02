@@ -1,0 +1,143 @@
+en:
+  common:
+    apply: "Apply"
+    use: "Use"
+    insert_address: "Search address"
+    delete: "Delete"
+    confirm: "Save"
+    previous: "Back"
+    next: "Next"
+    upload_image: "Upload image"
+    select_multiple: "You can select multiple images"
+    error_count: "%{count} error(s)"
+    left: "Left"
+    center: "Center"
+    right: "Right"
+  nav:
+    home: "Home"
+    new_card: "Create card"
+    open_menu: "Open menu"
+    close_menu: "Close menu"
+    mobile_menu: "Mobile menu"
+  theme:
+    dark: "Dark"
+    light: "Light"
+    switch_to_dark: "Switch to dark mode"
+    switch_to_light: "Switch to light mode"
+  home:
+    new_card: "Create a card"
+  cards:
+    new:
+      heading: "Create a card"
+      progress: "Input progress"
+    wizard:
+      steps:
+        basic: "Basic info"
+        place: "Location"
+        confirm: "Review"
+      hints:
+        basic: "Enter the title and event date and time shown on the card."
+        place: "Enter the venue information. You can change it later."
+        confirm: "Review your input and press Create card."
+      summary:
+        title: "Title"
+        event_time: "Date & time"
+        place: "Venue"
+        address: "Address"
+      submit: "Create card"
+      not_entered: "Not entered"
+    edit:
+      main: "Main"
+    show:
+      event_time: "Event time"
+  placeholders:
+    title: "Enter a title"
+    place: "Enter the venue name"
+    zipcode: "Enter the postal code"
+    address: "Enter the address"
+    address_detail: "Enter the address detail"
+    photo_description: "Photo description"
+  blocks:
+    notice: "Title and message"
+    gallery: "Gallery"
+    map: "Directions"
+  notices:
+    content_style: "Message style"
+    title_style: "Title style"
+    size: "Size"
+    color: "Color"
+    align: "Alignment"
+    content_color: "Message color"
+    title_color: "Title color"
+    untitled: "Untitled"
+    confirm_delete: "Delete this?"
+  card_pictures:
+    uploaded_image: "Uploaded image"
+    confirm_delete: "Delete this image?"
+    empty: "No image uploaded yet."
+  gallery_pictures:
+    no_image: "No image"
+    confirm_delete: "Delete this image?"
+  flash:
+    card_created: "Card created."
+    card_updated: "Card updated."
+    card_deleted: "Card deleted."
+    gallery_created: "Gallery created."
+    saved: "Saved."
+    deleted: "Deleted."
+    image_uploaded: "Image uploaded."
+    image_updated: "Image updated."
+    image_deleted: "Image deleted."
+    image_upload_failed: "Failed to upload the image."
+  defaults:
+    gallery_title: "Gallery"
+    notice_title: "You are invited"
+    map_title: "Directions"
+    notice_body: |
+      Thank you for the warm love
+      you have given us until today.
+
+      We would like to make a sincere
+      commitment with your blessings.
+
+      Please join us and make our joyful
+      occasion even brighter.
+  errors:
+    messages:
+      invalid_html_color: "must be a valid HTML color"
+      must_be_positive: "must be greater than 0"
+      content_required: "can't be blank"
+      event_time_must_be_tomorrow_or_later: "must be tomorrow or later"
+  activerecord:
+    models:
+      card: "Card"
+      card_picture: "Photo"
+      notice: "Notice"
+      gallery: "Gallery"
+      map: "Map"
+      gallery_picture: "Gallery photo"
+    attributes:
+      card:
+        title: "Title"
+        event_time: "Event date & time"
+        place: "Venue"
+        zipcode: "Postal code"
+        address: "Address"
+        address_detail: "Address detail"
+      card_picture:
+        alt: "Image description"
+      notice:
+        title: "Title"
+        content: "Message"
+        title_size: "Title size"
+        title_color: "Title color"
+        title_align: "Title alignment"
+        content_size: "Message size"
+        content_color: "Message color"
+        content_align: "Message alignment"
+      gallery:
+        title: "Title"
+      map:
+        title: "Title"
+      gallery_picture:
+        alt: "Photo description"

@@ -1,0 +1,45 @@
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-controls">
+      <button
+        type="button"
+        class="site-theme-toggle"
+        data-controller="theme"
+        data-action="theme#toggle"
+        aria-label="<%= t("theme.switch_to_dark") %>"
+        aria-pressed="false"
+        data-theme-label-dark="<%= t("theme.dark") %>"
+        data-theme-label-light="<%= t("theme.light") %>"
+        data-theme-aria-dark="<%= t("theme.switch_to_dark") %>"
+        data-theme-aria-light="<%= t("theme.switch_to_light") %>"
+      >
+        <i class="bi bi-moon-stars" data-theme-target="icon"></i>
+        <span data-theme-target="label"><%= t("theme.dark") %></span>
+      </button>
+
+      <details class="site-language-menu">
+        <summary class="site-language-pill">
+          <span class="fi fi-<%= locale_flag(I18n.locale) %> site-language-flag" aria-hidden="true"></span>
+          <span><%= locale_label(I18n.locale) %></span>
+          <i class="bi bi-chevron-down site-language-chevron"></i>
+        </summary>
+
+        <div class="site-language-options">
+          <% I18n.available_locales.each do |locale| %>
+            <%= link_to url_for(locale: locale),
+                        class: "site-language-option #{'active' if I18n.locale == locale}",
+                        lang: locale do %>
+              <span class="fi fi-<%= locale_flag(locale) %> site-language-flag" aria-hidden="true"></span>
+              <span><%= locale_label(locale) %></span>
+            <% end %>
+          <% end %>
+        </div>
+      </details>
+    </div>
+
+    <address class="site-footer-address">
+      <a href="https://www.jedaeroweb.co.kr" target="_blank" rel="noopener noreferrer">Jedaeroweb</a>
+      <span class="mx-2">|</span>Copyleft © 2020 Jedaeroweb. All wrongs reserved.
+    </address>
+  </div>
+</footer>

@@ -1,0 +1,37 @@
+<header class="site-header" data-controller="nav">
+  <div class="site-header-inner">
+    <%= link_to root_path, class: "site-brand" do %>
+      MakeCard
+    <% end %>
+
+    <nav class="site-nav d-none d-sm-flex">
+      <%= link_to t("nav.home"), root_path, class: "site-nav-link #{'active' if current_page?(root_path)}" %>
+      <%= link_to t("nav.new_card"), new_card_path, class: "site-nav-link #{'active' if current_page?(new_card_path)}" %>
+    </nav>
+
+    <button
+      type="button"
+      class="site-menu-button d-sm-none"
+      aria-label="<%= t("nav.open_menu") %>"
+      aria-controls="site-mobile-menu"
+      aria-expanded="false"
+      data-nav-target="openButton"
+      data-action="nav#open"
+    >
+      <i class="bi bi-list"></i>
+    </button>
+  </div>
+
+  <div class="site-drawer-backdrop d-none" data-nav-target="backdrop" data-action="nav#close"></div>
+
+  <aside id="site-mobile-menu" class="site-drawer" data-nav-target="drawer" aria-label="<%= t("nav.mobile_menu") %>" inert>
+    <div class="site-drawer-header">
+      <button type="button" class="site-drawer-close" aria-label="<%= t("nav.close_menu") %>" data-action="nav#close"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <nav class="site-drawer-nav">
+      <%= link_to t("nav.home"), root_path, class: "site-drawer-link #{'active' if current_page?(root_path)}", data: { action: "nav#close" } %>
+      <%= link_to t("nav.new_card"), new_card_path, class: "site-drawer-link #{'active' if current_page?(new_card_path)}", data: { action: "nav#close" } %>
+    </nav>
+  </aside>
+</header>

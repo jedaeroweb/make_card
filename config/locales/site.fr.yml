@@ -1,0 +1,143 @@
+fr:
+  common:
+    apply: "Appliquer"
+    use: "Utiliser"
+    insert_address: "Rechercher une adresse"
+    delete: "Supprimer"
+    confirm: "Enregistrer"
+    previous: "Retour"
+    next: "Suivant"
+    upload_image: "Téléverser une image"
+    select_multiple: "Vous pouvez sélectionner plusieurs images"
+    error_count: "%{count} erreur(s)"
+    left: "Gauche"
+    center: "Centre"
+    right: "Droite"
+  nav:
+    home: "Accueil"
+    new_card: "Créer une carte"
+    open_menu: "Ouvrir le menu"
+    close_menu: "Fermer le menu"
+    mobile_menu: "Menu mobile"
+  theme:
+    dark: "Sombre"
+    light: "Clair"
+    switch_to_dark: "Passer en mode sombre"
+    switch_to_light: "Passer en mode clair"
+  home:
+    new_card: "Créer une carte"
+  cards:
+    new:
+      heading: "Créer une carte"
+      progress: "Progression de la saisie"
+    wizard:
+      steps:
+        basic: "Informations de base"
+        place: "Lieu"
+        confirm: "Vérification"
+      hints:
+        basic: "Saisissez le titre et la date et l'heure de l'événement à afficher sur la carte."
+        place: "Saisissez les informations sur le lieu. Vous pourrez les modifier plus tard."
+        confirm: "Vérifiez vos informations, puis appuyez sur Créer une carte."
+      summary:
+        title: "Titre"
+        event_time: "Date et heure"
+        place: "Lieu"
+        address: "Adresse"
+      submit: "Créer une carte"
+      not_entered: "Non renseigné"
+    edit:
+      main: "Principal"
+    show:
+      event_time: "Heure de l'événement"
+  placeholders:
+    title: "Saisissez un titre"
+    place: "Saisissez le nom du lieu"
+    zipcode: "Saisissez le code postal"
+    address: "Saisissez l'adresse"
+    address_detail: "Saisissez le complément d'adresse"
+    photo_description: "Description de la photo"
+  blocks:
+    notice: "Titre et message"
+    gallery: "Galerie"
+    map: "Itinéraire"
+  notices:
+    content_style: "Style du message"
+    title_style: "Style du titre"
+    size: "Taille"
+    color: "Couleur"
+    align: "Alignement"
+    content_color: "Couleur du message"
+    title_color: "Couleur du titre"
+    untitled: "Sans titre"
+    confirm_delete: "Supprimer ?"
+  card_pictures:
+    uploaded_image: "Image téléversée"
+    confirm_delete: "Supprimer cette image ?"
+    empty: "Aucune image téléversée pour le moment."
+  gallery_pictures:
+    no_image: "Aucune image"
+    confirm_delete: "Supprimer cette image ?"
+  flash:
+    card_created: "Carte créée."
+    card_updated: "Carte mise à jour."
+    card_deleted: "Carte supprimée."
+    gallery_created: "Galerie créée."
+    saved: "Enregistré."
+    deleted: "Supprimé."
+    image_uploaded: "Image téléversée."
+    image_updated: "Image mise à jour."
+    image_deleted: "Image supprimée."
+    image_upload_failed: "Échec du téléversement de l'image."
+  defaults:
+    gallery_title: "Galerie"
+    notice_title: "Vous êtes invités"
+    map_title: "Itinéraire"
+    notice_body: |
+      Merci pour l'amour chaleureux
+      que vous nous avez témoigné jusqu'à aujourd'hui.
+
+      Nous souhaitons prendre un engagement sincère
+      avec vos bénédictions.
+
+      Merci de vous joindre à nous et de rendre
+      notre joyeuse occasion encore plus lumineuse.
+  errors:
+    messages:
+      invalid_html_color: "doit être une couleur HTML valide"
+      must_be_positive: "doit être supérieur à 0"
+      content_required: "ne peut pas être vide"
+      event_time_must_be_tomorrow_or_later: "doit être demain ou plus tard"
+  activerecord:
+    models:
+      card: "Carte"
+      card_picture: "Photo"
+      notice: "Annonce"
+      gallery: "Galerie"
+      map: "Plan"
+      gallery_picture: "Photo de galerie"
+    attributes:
+      card:
+        title: "Titre"
+        event_time: "Date et heure de l'événement"
+        place: "Lieu"
+        zipcode: "Code postal"
+        address: "Adresse"
+        address_detail: "Complément d'adresse"
+      card_picture:
+        alt: "Description de l'image"
+      notice:
+        title: "Titre"
+        content: "Message"
+        title_size: "Taille du titre"
+        title_color: "Couleur du titre"
+        title_align: "Alignement du titre"
+        content_size: "Taille du message"
+        content_color: "Couleur du message"
+        content_align: "Alignement du message"
+      gallery:
+        title: "Titre"
+      map:
+        title: "Titre"
+      gallery_picture:
+        alt: "Description de la photo"

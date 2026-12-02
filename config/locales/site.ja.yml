@@ -1,0 +1,144 @@
+ja:
+  common:
+    apply: "適用"
+    use: "使用"
+    insert_address: "住所を入力"
+    delete: "削除"
+    confirm: "保存"
+    previous: "戻る"
+    next: "次へ"
+    upload_image: "画像をアップロード"
+    select_multiple: "複数の画像を選択できます"
+    error_count: "エラー %{count}件"
+    left: "左"
+    center: "中央"
+    right: "右"
+  nav:
+    home: "ホーム"
+    new_card: "カードを作成"
+    open_menu: "メニューを開く"
+    close_menu: "メニューを閉じる"
+    mobile_menu: "モバイルメニュー"
+  theme:
+    dark: "ダーク"
+    light: "ライト"
+    switch_to_dark: "ダークモードに切り替え"
+    switch_to_light: "ライトモードに切り替え"
+  home:
+    new_card: "カードを作成"
+  cards:
+    new:
+      heading: "カードを作成"
+      progress: "入力の進行状況"
+    wizard:
+      steps:
+        basic: "基本情報"
+        place: "場所"
+        confirm: "確認"
+      hints:
+        basic: "カードに表示するタイトルと開催日時を入力してください。"
+        place: "会場情報を入力してください。後で変更できます。"
+        confirm: "入力内容を確認して、カードを作成ボタンを押してください。"
+      summary:
+        title: "タイトル"
+        event_time: "日時"
+        place: "会場"
+        address: "住所"
+      submit: "カードを作成"
+      not_entered: "未入力"
+    edit:
+      main: "メイン"
+    show:
+      event_time: "イベント時間"
+  placeholders:
+    title: "タイトルを入力してください"
+    place: "会場名を入力してください"
+    zipcode: "郵便番号を入力してください"
+    address: "住所を入力してください"
+    address_detail: "住所の詳細を入力してください"
+    photo_description: "写真の説明"
+  blocks:
+    notice: "タイトルと内容"
+    gallery: "ギャラリー"
+    map: "アクセス"
+  notices:
+    content_style: "内容のスタイル"
+    title_style: "タイトルのスタイル"
+    size: "サイズ"
+    color: "色"
+    align: "配置"
+    content_color: "内容の色"
+    title_color: "タイトルの色"
+    untitled: "タイトルなし"
+    confirm_delete: "削除しますか？"
+  card_pictures:
+    uploaded_image: "アップロード画像"
+    confirm_delete: "この画像を削除しますか？"
+    empty: "まだ画像がアップロードされていません。"
+  gallery_pictures:
+    no_image: "画像なし"
+    confirm_delete: "この画像を削除しますか？"
+  flash:
+    card_created: "カードを作成しました。"
+    card_updated: "カードを更新しました。"
+    card_deleted: "カードを削除しました。"
+    gallery_created: "ギャラリーを作成しました。"
+    saved: "保存しました。"
+    deleted: "削除しました。"
+    image_uploaded: "画像をアップロードしました。"
+    image_updated: "画像を更新しました。"
+    image_deleted: "画像を削除しました。"
+    image_upload_failed: "画像のアップロードに失敗しました。"
+  defaults:
+    gallery_title: "ギャラリー"
+    notice_title: "ご招待"
+    map_title: "アクセス"
+    notice_body: |
+      今日まで温かい愛を
+      いただき、心より感謝申し上げます。
+
+      私たち二人は皆様の祝福をいただき、
+      真摯な誓いを立てたいと思います。
+
+      ぜひご出席いただき、喜びの場を
+      より一層輝かせていただけますようお願い申し上げます。
+  errors:
+    format: "%{attribute}%{message}"
+    messages:
+      invalid_html_color: "は有効なHTMLカラーである必要があります"
+      must_be_positive: "は0より大きい数値である必要があります"
+      content_required: "は必須です"
+      event_time_must_be_tomorrow_or_later: "は明日以降の日時である必要があります"
+  activerecord:
+    models:
+      card: "カード"
+      card_picture: "写真"
+      notice: "お知らせ"
+      gallery: "ギャラリー"
+      map: "地図"
+      gallery_picture: "ギャラリー写真"
+    attributes:
+      card:
+        title: "タイトル"
+        event_time: "開催日時"
+        place: "会場"
+        zipcode: "郵便番号"
+        address: "住所"
+        address_detail: "住所の詳細"
+      card_picture:
+        alt: "画像の説明"
+      notice:
+        title: "タイトル"
+        content: "内容"
+        title_size: "タイトルサイズ"
+        title_color: "タイトルの色"
+        title_align: "タイトルの配置"
+        content_size: "内容サイズ"
+        content_color: "内容の色"
+        content_align: "内容の配置"
+      gallery:
+        title: "タイトル"
+      map:
+        title: "タイトル"
+      gallery_picture:
+        alt: "写真の説明"

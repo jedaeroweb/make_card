@@ -1,0 +1,22 @@
+<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script>
+    function findAddr(){
+        new daum.Postcode({
+            oncomplete: function(data) {
+                var roadAddr = data.roadAddress;
+                var jibunAddr = data.jibunAddress;
+                document.getElementById('postCode').value = data.zonecode;
+                const address = document.getElementById('address');
+                if (address) {
+                    if(roadAddr !== ''){
+                        address.value = roadAddr;
+                    }
+                    else if(jibunAddr !== ''){
+                        address.value = jibunAddr;
+                    }
+                    address.dispatchEvent(new Event('change'));
+                }
+            }
+        }).open();
+    }
+</script>

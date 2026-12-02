@@ -1,0 +1,143 @@
+de:
+  common:
+    apply: "Übernehmen"
+    use: "Verwenden"
+    insert_address: "Adresse suchen"
+    delete: "Löschen"
+    confirm: "Speichern"
+    previous: "Zurück"
+    next: "Weiter"
+    upload_image: "Bild hochladen"
+    select_multiple: "Du kannst mehrere Bilder auswählen"
+    error_count: "%{count} Fehler"
+    left: "Links"
+    center: "Mitte"
+    right: "Rechts"
+  nav:
+    home: "Startseite"
+    new_card: "Karte erstellen"
+    open_menu: "Menü öffnen"
+    close_menu: "Menü schließen"
+    mobile_menu: "Mobiles Menü"
+  theme:
+    dark: "Dunkel"
+    light: "Hell"
+    switch_to_dark: "Zum dunklen Modus wechseln"
+    switch_to_light: "Zum hellen Modus wechseln"
+  home:
+    new_card: "Karte erstellen"
+  cards:
+    new:
+      heading: "Karte erstellen"
+      progress: "Eingabefortschritt"
+    wizard:
+      steps:
+        basic: "Basisinformationen"
+        place: "Ort"
+        confirm: "Prüfen"
+      hints:
+        basic: "Gib den Titel und das Datum und die Uhrzeit der Veranstaltung ein, die auf der Karte erscheinen sollen."
+        place: "Gib die Informationen zum Veranstaltungsort ein. Du kannst sie später ändern."
+        confirm: "Prüfe deine Eingaben und klicke auf Karte erstellen."
+      summary:
+        title: "Titel"
+        event_time: "Datum und Uhrzeit"
+        place: "Ort"
+        address: "Adresse"
+      submit: "Karte erstellen"
+      not_entered: "Nicht ausgefüllt"
+    edit:
+      main: "Hauptseite"
+    show:
+      event_time: "Veranstaltungszeit"
+  placeholders:
+    title: "Titel eingeben"
+    place: "Name des Veranstaltungsorts eingeben"
+    zipcode: "Postleitzahl eingeben"
+    address: "Adresse eingeben"
+    address_detail: "Adresszusatz eingeben"
+    photo_description: "Fotobeschreibung"
+  blocks:
+    notice: "Titel und Nachricht"
+    gallery: "Galerie"
+    map: "Anfahrt"
+  notices:
+    content_style: "Nachrichtenstil"
+    title_style: "Titelstil"
+    size: "Größe"
+    color: "Farbe"
+    align: "Ausrichtung"
+    content_color: "Nachrichtenfarbe"
+    title_color: "Titelfarbe"
+    untitled: "Ohne Titel"
+    confirm_delete: "Löschen?"
+  card_pictures:
+    uploaded_image: "Hochgeladenes Bild"
+    confirm_delete: "Dieses Bild löschen?"
+    empty: "Noch kein Bild hochgeladen."
+  gallery_pictures:
+    no_image: "Kein Bild"
+    confirm_delete: "Dieses Bild löschen?"
+  flash:
+    card_created: "Karte erstellt."
+    card_updated: "Karte aktualisiert."
+    card_deleted: "Karte gelöscht."
+    gallery_created: "Galerie erstellt."
+    saved: "Gespeichert."
+    deleted: "Gelöscht."
+    image_uploaded: "Bild hochgeladen."
+    image_updated: "Bild aktualisiert."
+    image_deleted: "Bild gelöscht."
+    image_upload_failed: "Bild konnte nicht hochgeladen werden."
+  defaults:
+    gallery_title: "Galerie"
+    notice_title: "Wir laden euch ein"
+    map_title: "Anfahrt"
+    notice_body: |
+      Vielen Dank für die warme Liebe,
+      die ihr uns bis heute entgegengebracht habt.
+
+      Wir möchten mit eurem Segen
+      ein aufrichtiges Versprechen geben.
+
+      Bitte begleitet uns und macht
+      unseren fröhlichen Anlass noch strahlender.
+  errors:
+    messages:
+      invalid_html_color: "muss eine gültige HTML-Farbe sein"
+      must_be_positive: "muss größer als 0 sein"
+      content_required: "darf nicht leer sein"
+      event_time_must_be_tomorrow_or_later: "muss morgen oder später sein"
+  activerecord:
+    models:
+      card: "Karte"
+      card_picture: "Foto"
+      notice: "Ankündigung"
+      gallery: "Galerie"
+      map: "Landkarte"
+      gallery_picture: "Galeriefoto"
+    attributes:
+      card:
+        title: "Titel"
+        event_time: "Veranstaltungsdatum und -uhrzeit"
+        place: "Veranstaltungsort"
+        zipcode: "Postleitzahl"
+        address: "Adresse"
+        address_detail: "Adresszusatz"
+      card_picture:
+        alt: "Bildbeschreibung"
+      notice:
+        title: "Titel"
+        content: "Nachricht"
+        title_size: "Titelgröße"
+        title_color: "Titelfarbe"
+        title_align: "Titelausrichtung"
+        content_size: "Nachrichtengröße"
+        content_color: "Nachrichtenfarbe"
+        content_align: "Nachrichtenausrichtung"
+      gallery:
+        title: "Titel"
+      map:
+        title: "Titel"
+      gallery_picture:
+        alt: "Fotobeschreibung"
