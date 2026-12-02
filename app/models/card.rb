@@ -33,7 +33,7 @@ class Card < ApplicationRecord
     return if event_time.blank?
 
     if event_time < Time.zone.tomorrow.beginning_of_day
-      errors.add(:event_time, "내일 이후 날짜/시간만 선택할 수 있습니다.")
+      errors.add(:event_time, :event_time_must_be_tomorrow_or_later)
     end
   end
 end

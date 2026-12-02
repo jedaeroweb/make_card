@@ -19,7 +19,7 @@ class GalleryPicturesController < ApplicationController
     if @created_pictures.any?
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to edit_gallery_path(@gallery), notice: "이미지가 업로드되었습니다." }
+        format.html { redirect_to edit_gallery_path(@gallery), notice: t("flash.image_uploaded") }
       end
     else
       respond_to do |format|
@@ -27,10 +27,10 @@ class GalleryPicturesController < ApplicationController
           render turbo_stream: turbo_stream.update(
             "gallery_upload_errors",
             partial: "gallery_pictures/errors",
-            locals: { message: "이미지 업로드에 실패했습니다." }
+            locals: { message: t("flash.image_upload_failed") }
           ), status: :unprocessable_content
         end
-        format.html { redirect_to edit_gallery_path(@gallery), alert: "이미지 업로드에 실패했습니다." }
+        format.html { redirect_to edit_gallery_path(@gallery), alert: t("flash.image_upload_failed") }
       end
     end
   end
@@ -53,7 +53,7 @@ class GalleryPicturesController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_to edit_gallery_path(@gallery), notice: "이미지가 삭제되었습니다." }
+      format.html { redirect_to edit_gallery_path(@gallery), notice: t("flash.image_deleted") }
     end
   end
 

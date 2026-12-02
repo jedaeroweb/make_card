@@ -23,7 +23,7 @@ class MapsController < ApplicationController
 
     if @map.save
       respond_to do |format|
-        format.html { redirect_to maps_path, notice: "카드가 생성되었습니다." }
+        format.html { redirect_to maps_path, notice: t("flash.card_created") }
         format.turbo_stream
       end
     else
@@ -42,7 +42,7 @@ class MapsController < ApplicationController
     if @map.update(map_params)
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to @map, notice: "저장되었습니다." }
+        format.html { redirect_to @map, notice: t("flash.saved") }
       end
     else
       respond_to do |format|
@@ -55,7 +55,7 @@ class MapsController < ApplicationController
     @map.destroy
 
     respond_to do |format|
-      format.html { redirect_to maps_path, notice: "카드가 삭제되었습니다." }
+      format.html { redirect_to maps_path, notice: t("flash.card_deleted") }
       format.turbo_stream
     end
   end

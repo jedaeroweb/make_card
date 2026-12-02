@@ -8,14 +8,14 @@ class Notice < ApplicationRecord
   validates :title_color,
             format: {
               with: /\A#(?:\h{3}|\h{6})\z/,
-              message: "는 올바른 HTML 색상값이어야 합니다"
+              message: :invalid_html_color
             },
             allow_blank: true
 
   validates :content_color,
             format: {
               with: /\A#(?:\h{3}|\h{6})\z/,
-              message: "는 올바른 HTML 색상값이어야 합니다"
+              message: :invalid_html_color
             },
             allow_blank: true
 
@@ -23,7 +23,7 @@ class Notice < ApplicationRecord
             numericality: {
               only_integer: true,
               greater_than: 0,
-              message: "는 0보다 큰 숫자여야 합니다"
+              message: :must_be_positive
             },
             allow_blank: true
 
@@ -31,7 +31,7 @@ class Notice < ApplicationRecord
             numericality: {
               only_integer: true,
               greater_than: 0,
-              message: "는 0보다 큰 숫자여야 합니다"
+              message: :must_be_positive
             },
             allow_blank: true
 
@@ -47,7 +47,7 @@ class Notice < ApplicationRecord
 
   def content_must_be_present
     if content.blank? || content.body.blank?
-      errors.add(:content, "를 입력해주세요")
+      errors.add(:content, :content_required)
     end
   end
 end

@@ -5,7 +5,7 @@
     style="cursor: pointer;"
     data-action="click->collapse-icon#toggle"
   >
-    <span class="fw-bold">제목과 내용</span>
+    <span class="fw-bold"><%= t("blocks.notice") %></span>
 
     <span>
       <i class="bi bi-eye-fill" data-collapse-icon-target="openIcon"></i>
@@ -17,7 +17,7 @@
     <%= form_with model: notice, local: false do |f| %>
       <% if notice.errors.any? %>
         <div class="alert alert-danger mb-3">
-          <h6 class="fw-bold mb-2"><%= pluralize(notice.errors.count, "error") %> 발생</h6>
+          <h6 class="fw-bold mb-2"><%= t("common.error_count", count: notice.errors.count) %></h6>
           <ul class="mb-0 ps-3">
             <% notice.errors.full_messages.each do |message| %>
               <li><%= message %></li>
@@ -31,7 +31,7 @@
         <%= f.label :title, class: "form-label fw-semibold mb-2" %>
         <%= f.text_field :title,
                          class: "form-control",
-                         placeholder: "제목을 입력해주세요" %>
+                         placeholder: t("placeholders.title") %>
       </div>
 
       <%= render "notices/title_option", f:f %>
@@ -50,7 +50,7 @@
           data-action="click->option-toggle#toggle"
         >
           <i class="bi bi-brush"></i>
-          <span>내용 스타일</span>
+          <span><%= t("notices.content_style") %></span>
           <i class="bi bi-chevron-down transition-icon" data-option-toggle-target="icon"></i>
         </button>
 
@@ -58,7 +58,7 @@
           <div class="p-3 bg-light rounded border">
             <div class="row g-2 align-items-end">
               <div class="col-6 col-md-3">
-                <label class="form-label small text-muted mb-1">크기</label>
+                <label class="form-label small text-muted mb-1"><%= t("notices.size") %></label>
                 <div class="input-group">
                   <%= f.number_field :content_size,
                                      class: "form-control",
@@ -70,16 +70,16 @@
               </div>
 
               <div class="col-6 col-md-2">
-                <label class="form-label small text-muted mb-1">색상</label>
+                <label class="form-label small text-muted mb-1"><%= t("notices.color") %></label>
                 <%= f.color_field :content_color,
                                   class: "form-control form-control-color w-100",
-                                  title: "내용 색상" %>
+                                  title: t("notices.content_color") %>
               </div>
 
               <div class="col-6 col-md-3">
-                <%= f.label :content_align, "정렬", class: "form-label small text-muted mb-1" %>
+                <%= f.label :content_align, t("notices.align"), class: "form-label small text-muted mb-1" %>
                 <%= f.select :content_align,
-                             [["왼쪽", "left"], ["가운데", "center"], ["오른쪽", "right"]],
+                             [[t("common.left"), "left"], [t("common.center"), "center"], [t("common.right"), "right"]],
                              { selected: f.object.content_align.presence || "left" },
                              class: "form-select" %>
               </div>
@@ -88,7 +88,7 @@
         </div>
       </div>
 
-      <%= f.submit t(:apply), class: "btn btn-primary" %>
+      <%= f.submit t("common.apply"), class: "btn btn-primary" %>
     <% end %>
   </div>
 </div>

@@ -5,7 +5,7 @@
     style="cursor: pointer;"
     data-action="click->collapse-icon#toggle"
   >
-    <span class="fw-bold">갤러리</span>
+    <span class="fw-bold"><%= t("blocks.gallery") %></span>
 
     <span>
       <i class="bi bi-eye-fill" data-collapse-icon-target="openIcon"></i>
@@ -19,12 +19,12 @@
         <%= f.label :title, class: "form-label fw-semibold mb-2" %>
         <%= f.text_field :title,
                          class: "form-control",
-                         placeholder: "제목을 입력해주세요" %>
+                         placeholder: t("placeholders.title") %>
       </div>
 
       <%= render "notices/title_option", f:f %>
 
-      <%= f.submit t(:apply) %>
+      <%= f.submit t("common.apply") %>
     <% end %>
     <%= render "gallery_pictures/form", gallery: gallery %>
   </div>

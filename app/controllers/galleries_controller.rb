@@ -17,7 +17,7 @@ class GalleriesController < ApplicationController
 
     if @notice.save
       respond_to do |format|
-        format.html { redirect_to notices_path, notice: "카드가 생성되었습니다." }
+        format.html { redirect_to notices_path, notice: t("flash.gallery_created") }
         format.turbo_stream
       end
     else
@@ -35,7 +35,7 @@ class GalleriesController < ApplicationController
     if @gallery.update(gallery_params)
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to @gallery, notice: "저장되었습니다." }
+        format.html { redirect_to @gallery, notice: t("flash.saved") }
       end
     else
       respond_to do |format|
@@ -49,7 +49,7 @@ class GalleriesController < ApplicationController
     @gallery.destroy
 
     respond_to do |format|
-      format.html { redirect_to galleries_path, notice: "카드가 삭제되었습니다." }
+      format.html { redirect_to galleries_path, notice: t("flash.deleted") }
       format.turbo_stream
     end
   end

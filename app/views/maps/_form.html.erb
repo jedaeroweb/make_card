@@ -7,9 +7,9 @@
   >
     <div class="form-check form-switch">
       <input class="form-check-input" type="checkbox" role="switch" id="switchCheckChecked" checked>
-      <label class="form-check-label" for="switchCheckChecked"><%=t(:use) %></label>
+      <label class="form-check-label" for="switchCheckChecked"><%= t("common.use") %></label>
     </div>
-    <span class="fw-bold">오시는길</span>
+    <span class="fw-bold"><%= t("blocks.map") %></span>
 
     <span>
       <i class="bi bi-eye-fill d-none" data-collapse-icon-target="openIcon"></i>
@@ -21,7 +21,7 @@
     <%= form_with model: map do |f| %>
       <% if map.errors.any? %>
         <div style="color:red; margin-bottom:16px;">
-          <h3><%= pluralize(map.errors.count, "error") %> 발생</h3>
+          <h3><%= t("common.error_count", count: map.errors.count) %></h3>
           <ul>
             <% map.errors.full_messages.each do |message| %>
               <li><%= message %></li>
@@ -33,7 +33,7 @@
         <%= f.label :title, class: "form-label" %>
         <%= f.text_field :title, class: "form-control" %>
       </div>
-      <%= f.submit t(:apply), class: "btn btn-primary" %>
+      <%= f.submit t("common.apply"), class: "btn btn-primary" %>
     <% end %>
   </div>
 </div>

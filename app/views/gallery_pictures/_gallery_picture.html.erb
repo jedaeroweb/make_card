@@ -7,7 +7,7 @@
     <% else %>
       <div class="d-flex align-items-center justify-content-center bg-light text-muted"
            style="height: 180px;">
-        이미지 없음
+        <%= t("gallery_pictures.no_image") %>
       </div>
     <% end %>
 
@@ -20,9 +20,9 @@
             <%= text_field_tag :alt,
                                gallery_picture.alt,
                                class: "form-control",
-                               placeholder: "사진설명" %>
+                               placeholder: t("placeholders.photo_description") %>
 
-            <%= submit_tag "확인",
+            <%= submit_tag t("common.confirm"),
                            class: "btn btn-outline-primary" %>
           </div>
 
@@ -30,12 +30,12 @@
       </div>
 
       <div class="d-grid mt-2">
-        <%= button_to "삭제",
+        <%= button_to t("common.delete"),
                       gallery_gallery_picture_path(gallery_picture.gallery, gallery_picture),
                       method: :delete,
                       form: {
                         data: {
-                          turbo_confirm: "이 이미지를 삭제할까요?"
+                          turbo_confirm: t("gallery_pictures.confirm_delete")
                         }
                       },
                       class: "btn btn-sm btn-outline-danger" %>

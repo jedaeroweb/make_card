@@ -9,4 +9,4 @@
 #   end
 
 
-Card.create!(title: "test", event_time: "2026-06-26 12:23:12", place: '결혼식장', zipcode: '1234', address: 'ㄴㅁㅇㅎㅁㄴㅇㅎㄴㅁㅇㅎ')
+Card.create!(title: "test", event_time: "2026-10-26 12:23:12", place: '결혼식장', zipcode: '1234', address: 'ㄴㅁㅇㅎㅁㄴㅇㅎㄴㅁㅇㅎ')

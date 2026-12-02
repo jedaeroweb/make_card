@@ -17,7 +17,7 @@ class NoticesController < ApplicationController
 
     if @notice.save
       respond_to do |format|
-        format.html { redirect_to notices_path, notice: "카드가 생성되었습니다." }
+        format.html { redirect_to notices_path, notice: t("flash.card_created") }
         format.turbo_stream
       end
     else
@@ -36,7 +36,7 @@ class NoticesController < ApplicationController
     if @notice.update(notice_params)
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to @notice, notice: "저장되었습니다." }
+        format.html { redirect_to @notice, notice: t("flash.saved") }
       end
     else
       respond_to do |format|
@@ -50,7 +50,7 @@ class NoticesController < ApplicationController
     @notice.destroy
 
     respond_to do |format|
-      format.html { redirect_to notices_path, notice: "카드가 삭제되었습니다." }
+      format.html { redirect_to notices_path, notice: t("flash.card_deleted") }
       format.turbo_stream
     end
   end

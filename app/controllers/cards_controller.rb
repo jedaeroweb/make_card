@@ -16,7 +16,7 @@ class CardsController < ApplicationController
     @card = Card.new(card_params)
 
     if @card.save
-      redirect_to edit_card_path(@card), notice: "카드가 생성되었습니다."
+      redirect_to edit_card_path(@card), notice: t("flash.card_created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -35,7 +35,7 @@ class CardsController < ApplicationController
 
   def update
     if @card.update(card_params)
-      redirect_to @card, notice: "카드가 수정되었습니다."
+      redirect_to @card, notice: t("flash.card_updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -43,13 +43,13 @@ class CardsController < ApplicationController
 
   def destroy
     @card.destroy
-    redirect_to cards_path, notice: "카드가 삭제되었습니다."
+    redirect_to cards_path, notice: t("flash.card_deleted")
   end
 
   private
 
   def create_gallery_block_for(card)
-    gallery = Gallery.create!(title: "갤러리")
+    gallery = Gallery.create!(title: t("defaults.gallery_title"))
     card.card_blocks.create!(
       blockable: gallery,
       position: next_position(card)
@@ -58,22 +58,10 @@ class CardsController < ApplicationController
   end
 
   def create_notice_block_for(card)
-    raw_text = <<~TEXT
-
-    저희가 오늘에 있기까지 보내주신
-    따뜻한 사랑에 진심으로 감사드립니다.
-
-    저희 두 사람은 여러분의 축복을 받으며
-    진실한 가약을 맺고자 합니다.
-
-    부디 참석하시어 기쁨의 자리를 축복으로
-    더욱 빛내 주시길 바랍니다.
-  TEXT
-
-    content_html = ApplicationController.helpers.simple_format(raw_text)
+    content_html = ApplicationController.helpers.simple_format(t("defaults.notice_body"))
 
     notice = Notice.create!(
-      title: "초대합니다",
+      title: t("defaults.notice_title"),
       content: content_html,
       title_color: "#333333",
       content_color: "#333333"
@@ -88,7 +76,7 @@ class CardsController < ApplicationController
 
   def build_map_block_for(card)
     map = card.maps.build(
-      title: '오시는 길'
+      title: t("defaults.map_title")
     )
 
     card.card_blocks.build(

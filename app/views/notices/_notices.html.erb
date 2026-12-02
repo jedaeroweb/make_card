@@ -5,7 +5,7 @@
     style="cursor: pointer;"
     data-action="click->collapse-icon#toggle"
   >
-    <span class="fw-bold"><%= notice.title.presence || "제목 없음" %></span>
+    <span class="fw-bold"><%= notice.title.presence || t("notices.untitled") %></span>
 
     <span>
       <i class="bi bi-eye-fill" data-collapse-icon-target="openIcon"></i>
@@ -18,10 +18,10 @@
 
     <hr>
 
-    <%= button_to "삭제",
+    <%= button_to t("common.delete"),
                   notice_path(notice),
                   method: :delete,
                   class: "btn btn-outline-danger btn-sm",
-                  form: { data: { turbo_confirm: "삭제할까요?" } } %>
+                  form: { data: { turbo_confirm: t("notices.confirm_delete") } } %>
   </div>
 </div>

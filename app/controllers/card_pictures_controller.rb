@@ -13,7 +13,7 @@ class CardPicturesController < ApplicationController
 
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to edit_card_path(@card), notice: "이미지가 업로드되었습니다." }
+        format.html { redirect_to edit_card_path(@card), notice: t("flash.image_uploaded") }
       end
     else
       respond_to do |format|
@@ -27,7 +27,7 @@ class CardPicturesController < ApplicationController
     if @card_picture.update(card_picture_params)
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to edit_card_path(@card), notice: "이미지가 수정되었습니다." }
+        format.html { redirect_to edit_card_path(@card), notice: t("flash.image_updated") }
       end
     else
       respond_to do |format|
@@ -43,7 +43,7 @@ class CardPicturesController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_to new_card_path(@card), notice: "이미지가 삭제되었습니다." }
+      format.html { redirect_to new_card_path(@card), notice: t("flash.image_deleted") }
     end
   end
 

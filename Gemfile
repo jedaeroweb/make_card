@@ -46,7 +46,7 @@ gem 'rmagick'
 gem 'nokogiri', '>= 1.18.9'
 gem 'sitemap_generator'
 gem 'meta-tags'
-
+gem "json", "~> 2.7"
 gem 'omniauth'
 gem 'oauth2'
 gem 'omniauth-oauth2'
