@@ -6,6 +6,7 @@ class CardsController < ApplicationController
   end
 
   def show
+    render :show, layout: "card" if params[:preview].present?
   end
 
   def new
