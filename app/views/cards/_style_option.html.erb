@@ -1,0 +1,48 @@
+<%# 글자 크기·색상·정렬. field 는 :title 이나 :event_time 처럼 {field}_size, _color, _align 을 가진 항목 %>
+<% card = f.object %>
+<% size, color, align = %w[size color align].map { |name| :"#{field}_#{name}" } %>
+<% errors = [size, color, align].flat_map { |name| card.errors.full_messages_for(name) } %>
+<div class="mb-4" data-controller="option-toggle">
+  <button
+    class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill"
+    type="button"
+    data-action="click->option-toggle#toggle"
+  >
+    <i class="bi bi-type"></i>
+    <span><%= label %></span>
+    <i class="bi bi-chevron-down transition-icon<%= " rotate-180" if errors.any? %>" data-option-toggle-target="icon"></i>
+  </button>
+
+  <div class="mt-3<%= " d-none" if errors.none? %>" data-option-toggle-target="panel">
+    <div class="p-3 bg-light rounded border">
+      <div class="row g-2 align-items-end">
+        <div class="col-6 col-md-3">
+          <%= f.label size, t("notices.size"), class: "form-label small text-muted mb-1" %>
+          <div class="input-group">
+            <%= f.number_field size, class: "form-control", min: 8, max: 120, placeholder: "16" %>
+            <span class="input-group-text">px</span>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <%= f.label color, t("notices.color"), class: "form-label small text-muted mb-1" %>
+          <%= f.color_field color,
+                            value: card.public_send(color).presence || "#212529",
+                            class: "form-control form-control-color w-100" %>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <%= f.label align, t("notices.align"), class: "form-label small text-muted mb-1" %>
+          <%= f.select align,
+                       [[t("common.left"), "left"], [t("common.center"), "center"], [t("common.right"), "right"]],
+                       { selected: card.public_send(align).presence || "left" },
+                       class: "form-select" %>
+        </div>
+      </div>
+
+      <% errors.each do |message| %>
+        <div class="invalid-feedback d-block"><%= message %></div>
+      <% end %>
+    </div>
+  </div>
+</div>

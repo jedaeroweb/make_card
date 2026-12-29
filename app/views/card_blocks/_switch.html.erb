@@ -1,0 +1,21 @@
+<%# 켜고 끄면 바로 저장되는 스위치. url 이 없으면(아직 저장 전) 비활성 상태로 보여준다 %>
+<div
+  class="form-check form-switch mb-0"
+  data-controller="block-toggle"
+  data-action="click->block-toggle#stop"
+  data-block-toggle-url-value="<%= url %>"
+  data-block-toggle-on-label-value="<%= on_label %>"
+  data-block-toggle-off-label-value="<%= off_label %>"
+>
+  <input
+    class="form-check-input"
+    type="checkbox"
+    role="switch"
+    id="<%= id %>"
+    <%= "checked" if enabled %>
+    <%= "disabled" unless url %>
+    data-block-toggle-target="input"
+    data-action="change->block-toggle#toggle"
+  >
+  <label class="form-check-label" for="<%= id %>" data-block-toggle-target="label"><%= enabled ? on_label : off_label %></label>
+</div>

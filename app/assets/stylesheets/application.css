@@ -85,12 +85,32 @@ trix-toolbar .trix-button-group:not(:first-child) {
 }
 
 .site-brand {
+    align-items: center;
     color: var(--site-brand);
+    display: inline-flex;
     font-size: 1.5rem;
     font-weight: 700;
+    gap: 0.625rem;
     line-height: 2rem;
     text-decoration: none;
     white-space: nowrap;
+}
+
+.site-brand-logo {
+    border-radius: 0.625rem;
+    box-shadow: 0 2px 6px rgb(234 179 8 / 0.35);
+    flex-shrink: 0;
+    height: 2.25rem;
+    transition: transform 0.2s ease;
+    width: 2.25rem;
+}
+
+.site-brand:hover .site-brand-logo {
+    transform: rotate(-6deg) scale(1.05);
+}
+
+.site-brand-text {
+    letter-spacing: -0.01em;
 }
 
 .site-brand:hover {
@@ -328,4 +348,223 @@ trix-toolbar .trix-button-group:not(:first-child) {
 
 [data-bs-theme="dark"] .bg-light {
     background-color: var(--site-surface) !important;
+}
+
+.date-picker {
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-lg);
+    padding: 1rem;
+}
+
+.date-picker.is-invalid {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.date-picker-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.date-picker-weekdays,
+.date-picker-days {
+    display: grid;
+    gap: 0.25rem;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+
+.date-picker-weekdays {
+    color: var(--site-muted);
+    font-size: 0.8125rem;
+    margin-bottom: 0.25rem;
+}
+
+/* 달마다 주 수가 달라도 높이가 흔들리지 않도록 6주 높이를 확보 */
+.date-picker-days {
+    grid-template-rows: repeat(6, 2.5rem);
+}
+
+.date-picker-day {
+    background: transparent;
+    border: 0;
+    border-radius: 0.5rem;
+    color: var(--site-text);
+    padding: 0;
+}
+
+.date-picker .is-sunday {
+    color: #dc2626;
+}
+
+.date-picker .is-saturday {
+    color: #2563eb;
+}
+
+[data-bs-theme="dark"] .date-picker .is-sunday {
+    color: #f87171;
+}
+
+[data-bs-theme="dark"] .date-picker .is-saturday {
+    color: #60a5fa;
+}
+
+.date-picker-day:hover:not(:disabled) {
+    background-color: var(--site-hover);
+}
+
+.date-picker-day:disabled {
+    opacity: 0.35;
+}
+
+.date-picker .date-picker-day.is-selected,
+.date-picker .date-picker-day.is-selected:hover {
+    background-color: var(--bs-primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.date-picker-day:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 1px;
+}
+
+.date-picker-time {
+    align-items: center;
+    border-top: 1px solid var(--bs-border-color);
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+}
+
+/* 플래시 메시지 닫기 버튼 (ad_manage 관리자 화면과 동일) */
+.alert .close {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+}
+
+/* 광고가 없을 때 헤더와 플래시 메시지 사이 간격. 메시지가 없을 때는 빈 공간이 생기지 않는다 */
+#messages .alert:first-child {
+    margin-top: 1.5rem;
+}
+
+/* 광고 바로 아래에서는 광고의 아래 여백만으로 충분하다 */
+#sl-ad + #messages .alert:first-child {
+    margin-top: 0;
+}
+
+/* 헤더 아래 광고. 광고가 늦게 떠도 화면이 밀리지 않게 높이를 정해 둔다 */
+#sl-ad {
+    margin: 1.5rem 0 20px;
+    min-height: 150px;
+}
+
+.ad-placeholder {
+    background-color: var(--site-hover);
+    border: 2px dashed var(--site-border);
+    border-radius: 0.6rem;
+    color: var(--site-muted);
+    display: grid;
+    height: 150px;
+    place-items: center;
+}
+
+/* 미리보기에서 지도 위치가 아직 없을 때. 카드 바탕이 항상 흰색이라 색을 고정한다 */
+.map-empty {
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    color: #64748b;
+    display: grid;
+    padding: 1rem;
+    place-items: center;
+    text-align: center;
+}
+
+/* 카드 편집 화면의 블록 순서 변경 */
+.block-handle {
+    background: transparent;
+    border: 0;
+    border-radius: 0.25rem;
+    color: var(--site-muted);
+    cursor: grab;
+    font-size: 1.125rem;
+    line-height: 1;
+    padding: 0.25rem;
+    touch-action: none;
+}
+
+.block-handle:hover {
+    color: var(--site-text);
+}
+
+.block-handle:focus-visible {
+    outline: 2px solid var(--site-accent);
+}
+
+/* 끄는 동안에는 헤더만 남겨 긴 블록 사이도 쉽게 옮긴다 */
+#block_forms.is-sorting .card-body {
+    display: none;
+}
+
+#block_forms.is-sorting {
+    cursor: grabbing;
+}
+
+.block-sort-ghost {
+    opacity: 0.4;
+}
+
+/* "메인" 항목: 왼쪽에 손잡이, 오른쪽에 입력칸 */
+.main-field {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.main-field > .block-handle {
+    align-self: flex-start;
+}
+
+.main-field-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.main-field-body {
+    position: relative;
+}
+
+/* 항목 이름과 같은 줄 오른쪽 끝에 표시/비표시 스위치 */
+.main-field-switch {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+/* 순서를 바꿀 때 스크롤 위치는 block_sort_controller 가 직접 맞춘다 */
+#block_forms {
+    overflow-anchor: none;
+}
+
+/* 옅은 파란 배경 버튼. 마우스를 올리면 btn-primary 처럼 진해진다 */
+.btn-soft-primary {
+    --bs-btn-bg: #cfe2ff;
+    --bs-btn-border-color: #9ec5fe;
+    --bs-btn-color: #084298;
+    --bs-btn-hover-bg: #0d6efd;
+    --bs-btn-hover-border-color: #0d6efd;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-active-bg: #0a58ca;
+    --bs-btn-active-border-color: #0a58ca;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-focus-shadow-rgb: 13, 110, 253;
+}
+
+[data-bs-theme="dark"] .btn-soft-primary {
+    --bs-btn-bg: #1c3f75;
+    --bs-btn-border-color: #2f5fa8;
+    --bs-btn-color: #dbe9ff;
 }

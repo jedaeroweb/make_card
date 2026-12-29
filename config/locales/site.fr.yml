@@ -1,7 +1,9 @@
 fr:
   common:
+    reorder: "Réorganiser (glisser ou flèches haut/bas)"
     apply: "Appliquer"
     use: "Utiliser"
+    unused: "Ne pas utiliser"
     insert_address: "Rechercher une adresse"
     delete: "Supprimer"
     confirm: "Enregistrer"
@@ -31,6 +33,7 @@ fr:
       heading: "Créer une carte"
       progress: "Progression de la saisie"
     wizard:
+      time: "Heure"
       steps:
         basic: "Informations de base"
         place: "Lieu"
@@ -47,6 +50,8 @@ fr:
       submit: "Créer une carte"
       not_entered: "Non renseigné"
     edit:
+      view_actual: "Voir la carte réelle"
+      event_time_style: "Style de la date"
       main: "Principal"
     show:
       event_time: "Heure de l'événement"
@@ -61,6 +66,17 @@ fr:
     notice: "Titre et message"
     gallery: "Galerie"
     map: "Itinéraire"
+  maps:
+    empty: "La carte s'affichera une fois la position ou l'adresse renseignée."
+    lat: "Latitude"
+    lng: "Longitude"
+    help: "Cliquez sur la carte ou déplacez le marqueur. Vous pouvez aussi coller \"37.5665, 126.9780\"."
+    from_address: "Rechercher depuis l'adresse"
+    current: "Position actuelle"
+    clear: "Effacer"
+    not_found: "Aucune coordonnée trouvée pour l'adresse."
+    geo_failed: "Impossible d'obtenir la position actuelle."
+    map_failed: "Impossible de charger la carte. Saisissez les coordonnées manuellement."
   notices:
     content_style: "Style du message"
     title_style: "Style du titre"
@@ -118,6 +134,12 @@ fr:
       gallery_picture: "Photo de galerie"
     attributes:
       card:
+        event_time_size: "Taille de la date"
+        event_time_color: "Couleur de la date"
+        event_time_align: "Alignement de la date"
+        title_size: "Taille du titre"
+        title_color: "Couleur du titre"
+        title_align: "Alignement du titre"
         title: "Titre"
         event_time: "Date et heure de l'événement"
         place: "Lieu"
@@ -139,5 +161,7 @@ fr:
         title: "Titre"
       map:
         title: "Titre"
+        latitude: "Latitude"
+        longitude: "Longitude"
       gallery_picture:
         alt: "Description de la photo"

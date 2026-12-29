@@ -23,19 +23,58 @@
       <% end %>
     </div>
 
-    <div class="mb-3">
-      <%= f.label :event_time, class: "form-label" %>
+    <div class="mb-3" data-controller="date-picker">
+      <%= f.label :event_time, id: "event_time_label", class: "form-label" %>
       <%= f.datetime_field :event_time,
                            required: true,
                            class: "form-control form-control-lg #{'is-invalid' if card.errors[:event_time].any?}",
                            min: Time.zone.tomorrow.beginning_of_day.strftime("%Y-%m-%dT%H:%M"),
-                           data: { wizard_target: "eventTimeInput", wizard_required: "true" } %>
+                           data: {
+                             wizard_target: "eventTimeInput",
+                             wizard_required: "true",
+                             date_picker_target: "input",
+                             action: "focus->date-picker#focusDay invalid->date-picker#showError"
+                           } %>
 
-      <% if card.errors[:event_time].any? %>
-        <div class="invalid-feedback d-block">
-          <%= card.errors[:event_time].first %>
+      <div class="date-picker <%= "is-invalid" if card.errors[:event_time].any? %>"
+           role="group"
+           aria-labelledby="event_time_label"
+           data-date-picker-target="picker"
+           hidden>
+        <div class="date-picker-header">
+          <button type="button"
+                  class="btn btn-sm btn-outline-secondary"
+                  aria-label="<%= t("common.previous") %>"
+                  data-date-picker-target="prevButton"
+                  data-action="date-picker#prevMonth">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <strong data-date-picker-target="month" aria-live="polite"></strong>
+          <button type="button"
+                  class="btn btn-sm btn-outline-secondary"
+                  aria-label="<%= t("common.next") %>"
+                  data-action="date-picker#nextMonth">
+            <i class="bi bi-chevron-right"></i>
+          </button>
         </div>
-      <% end %>
+
+        <div class="date-picker-weekdays" data-date-picker-target="weekdays" aria-hidden="true"></div>
+        <div class="date-picker-days" data-date-picker-target="days" data-action="keydown->date-picker#navigate"></div>
+
+        <div class="date-picker-time">
+          <label for="event_time_clock" class="flex-shrink-0">
+            <i class="bi bi-clock"></i> <%= t("cards.wizard.time") %>
+          </label>
+          <input type="time"
+                 id="event_time_clock"
+                 class="form-control"
+                 value="12:00"
+                 data-date-picker-target="time"
+                 data-action="input->date-picker#updateInput">
+        </div>
+      </div>
+
+      <div class="invalid-feedback d-block" role="alert" data-date-picker-target="error"><%= card.errors[:event_time].first %></div>
     </div>
   </div>
 

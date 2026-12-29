@@ -1,0 +1,10 @@
+<%# 순서 변경 손잡이와 블록 "사용/비사용" 스위치. block 이 없으면(아직 저장 전) 스위치만 비활성 상태로 보여준다 %>
+<div class="d-flex align-items-center gap-2">
+  <%= render "card_blocks/handle" if block %>
+  <%= render "card_blocks/switch",
+             id: block ? dom_id(block, :enabled) : "card_block_#{SecureRandom.hex(4)}_enabled",
+             url: (card_block_path(block) if block),
+             enabled: block ? block.enabled? : true,
+             on_label: t("common.use"),
+             off_label: t("common.unused") %>
+</div>

@@ -1,7 +1,9 @@
 ja:
   common:
+    reorder: "並べ替え(ドラッグまたは上下矢印キー)"
     apply: "適用"
     use: "使用"
+    unused: "未使用"
     insert_address: "住所を入力"
     delete: "削除"
     confirm: "保存"
@@ -31,6 +33,7 @@ ja:
       heading: "カードを作成"
       progress: "入力の進行状況"
     wizard:
+      time: "時間"
       steps:
         basic: "基本情報"
         place: "場所"
@@ -47,6 +50,8 @@ ja:
       submit: "カードを作成"
       not_entered: "未入力"
     edit:
+      view_actual: "実際の画面を見る"
+      event_time_style: "開催日時のスタイル"
       main: "メイン"
     show:
       event_time: "イベント時間"
@@ -61,6 +66,17 @@ ja:
     notice: "タイトルと内容"
     gallery: "ギャラリー"
     map: "アクセス"
+  maps:
+    empty: "位置または住所を入力すると地図が表示されます。"
+    lat: "緯度"
+    lng: "経度"
+    help: "地図をクリックするか、マーカーをドラッグして位置を指定してください。「37.5665, 126.9780」形式で貼り付けることもできます。"
+    from_address: "カードの住所から検索"
+    current: "現在地"
+    clear: "クリア"
+    not_found: "住所から座標が見つかりませんでした。"
+    geo_failed: "現在地を取得できませんでした。"
+    map_failed: "地図を読み込めませんでした。座標を直接入力してください。"
   notices:
     content_style: "内容のスタイル"
     title_style: "タイトルのスタイル"
@@ -119,6 +135,12 @@ ja:
       gallery_picture: "ギャラリー写真"
     attributes:
       card:
+        event_time_size: "開催日時のサイズ"
+        event_time_color: "開催日時の色"
+        event_time_align: "開催日時の配置"
+        title_size: "タイトルのサイズ"
+        title_color: "タイトルの色"
+        title_align: "タイトルの配置"
         title: "タイトル"
         event_time: "開催日時"
         place: "会場"
@@ -140,5 +162,7 @@ ja:
         title: "タイトル"
       map:
         title: "タイトル"
+        latitude: "緯度"
+        longitude: "経度"
       gallery_picture:
         alt: "写真の説明"

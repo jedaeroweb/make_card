@@ -5,6 +5,7 @@
     style="cursor: pointer;"
     data-action="click->collapse-icon#toggle"
   >
+    <%= render "card_blocks/toggle", block: local_assigns[:block] || (gallery.card_block if gallery.persisted?) %>
     <span class="fw-bold"><%= t("blocks.gallery") %></span>
 
     <span>

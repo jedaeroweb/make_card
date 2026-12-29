@@ -1,0 +1,3 @@
+<%= turbo_stream.replace dom_id(@card_block, :preview) do %>
+  <%= render "cards/block", block: @card_block, preview: true %>
+<% end %>

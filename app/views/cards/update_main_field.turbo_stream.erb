@@ -1,0 +1,3 @@
+<%= turbo_stream.update "preview_main_#{@field}" do %>
+  <%= render "cards/main_field", card: @card, field: @field, preview: true %>
+<% end %>

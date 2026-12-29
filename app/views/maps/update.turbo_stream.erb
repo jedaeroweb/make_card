@@ -1,0 +1,12 @@
+<%= turbo_stream.update dom_id(@map, :status) do %>
+  <% if @map.errors.any? %>
+    <span class="text-danger"><%= @map.errors.full_messages.to_sentence %></span>
+  <% else %>
+    <i class="bi bi-check-circle"></i> <%= t("flash.saved") %>
+  <% end %>
+<% end %>
+<% unless @map.errors.any? %>
+  <%= turbo_stream.replace dom_id(@map) do %>
+    <%= render "cards/map", map: @map, preview: true %>
+  <% end %>
+<% end %>

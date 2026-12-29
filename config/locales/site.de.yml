@@ -1,7 +1,9 @@
 de:
   common:
+    reorder: "Reihenfolge ändern (ziehen oder Pfeiltasten auf/ab)"
     apply: "Übernehmen"
     use: "Verwenden"
+    unused: "Nicht verwenden"
     insert_address: "Adresse suchen"
     delete: "Löschen"
     confirm: "Speichern"
@@ -31,6 +33,7 @@ de:
       heading: "Karte erstellen"
       progress: "Eingabefortschritt"
     wizard:
+      time: "Uhrzeit"
       steps:
         basic: "Basisinformationen"
         place: "Ort"
@@ -47,6 +50,8 @@ de:
       submit: "Karte erstellen"
       not_entered: "Nicht ausgefüllt"
     edit:
+      view_actual: "Echte Karte ansehen"
+      event_time_style: "Stil des Termins"
       main: "Hauptseite"
     show:
       event_time: "Veranstaltungszeit"
@@ -61,6 +66,17 @@ de:
     notice: "Titel und Nachricht"
     gallery: "Galerie"
     map: "Anfahrt"
+  maps:
+    empty: "Die Karte erscheint, sobald ein Standort oder eine Adresse angegeben ist."
+    lat: "Breitengrad"
+    lng: "Längengrad"
+    help: "Klicken Sie auf die Karte oder ziehen Sie die Markierung. Sie können auch \"37.5665, 126.9780\" einfügen."
+    from_address: "Aus Kartenadresse suchen"
+    current: "Aktueller Standort"
+    clear: "Löschen"
+    not_found: "Für die Adresse wurden keine Koordinaten gefunden."
+    geo_failed: "Aktueller Standort konnte nicht ermittelt werden."
+    map_failed: "Karte konnte nicht geladen werden. Bitte Koordinaten manuell eingeben."
   notices:
     content_style: "Nachrichtenstil"
     title_style: "Titelstil"
@@ -118,6 +134,12 @@ de:
       gallery_picture: "Galeriefoto"
     attributes:
       card:
+        event_time_size: "Größe des Termins"
+        event_time_color: "Farbe des Termins"
+        event_time_align: "Ausrichtung des Termins"
+        title_size: "Titelgröße"
+        title_color: "Titelfarbe"
+        title_align: "Titelausrichtung"
         title: "Titel"
         event_time: "Veranstaltungsdatum und -uhrzeit"
         place: "Veranstaltungsort"
@@ -139,5 +161,7 @@ de:
         title: "Titel"
       map:
         title: "Titel"
+        latitude: "Breitengrad"
+        longitude: "Längengrad"
       gallery_picture:
         alt: "Fotobeschreibung"

@@ -1,7 +1,8 @@
 <header class="site-header" data-controller="nav">
   <div class="site-header-inner">
     <%= link_to root_path, class: "site-brand" do %>
-      MakeCard
+      <%= image_tag "logo.svg", class: "site-brand-logo", alt: "", width: 36, height: 36 %>
+      <span class="site-brand-text">MakeCard</span>
     <% end %>
 
     <nav class="site-nav d-none d-sm-flex">

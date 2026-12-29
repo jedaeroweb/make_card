@@ -1,0 +1,9 @@
+<% if card.main_enabled? %>
+  <div id="card_main_fields">
+    <% card.main_fields.each do |field| %>
+      <div id="preview_main_<%= field %>">
+        <%= render "cards/main_field", card: card, field: field, preview: local_assigns[:preview] %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

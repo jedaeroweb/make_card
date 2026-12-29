@@ -5,10 +5,7 @@
     style="cursor: pointer;"
     data-action="click->collapse-icon#toggle"
   >
-    <div class="form-check form-switch">
-      <input class="form-check-input" type="checkbox" role="switch" id="switchCheckChecked" checked>
-      <label class="form-check-label" for="switchCheckChecked"><%= t("common.use") %></label>
-    </div>
+    <%= render "card_blocks/toggle", block: local_assigns[:block] || (map.card_block if map.persisted?) %>
     <span class="fw-bold"><%= t("blocks.map") %></span>
 
     <span>
@@ -33,6 +30,58 @@
         <%= f.label :title, class: "form-label" %>
         <%= f.text_field :title, class: "form-control" %>
       </div>
+
+      <div
+        class="mb-3"
+        data-controller="map-picker"
+        data-map-picker-search-url-value="<%= maps_search_path(card_id: card.id) if local_assigns[:card] %>"
+        data-map-picker-not-found-value="<%= t("maps.not_found") %>"
+        data-map-picker-geo-failed-value="<%= t("maps.geo_failed") %>"
+        data-map-picker-map-failed-value="<%= t("maps.map_failed") %>"
+      >
+        <div class="row g-2">
+          <div class="col-sm-6">
+            <%= f.label :latitude, class: "form-label" %>
+            <%= f.number_field :latitude,
+                               class: "form-control",
+                               step: "0.000001", min: -90, max: 90,
+                               inputmode: "decimal",
+                               placeholder: "37.566500",
+                               data: { map_picker_target: "latitude",
+                                       action: "change->map-picker#inputChanged paste->map-picker#paste" } %>
+          </div>
+          <div class="col-sm-6">
+            <%= f.label :longitude, class: "form-label" %>
+            <%= f.number_field :longitude,
+                               class: "form-control",
+                               step: "0.000001", min: -180, max: 180,
+                               inputmode: "decimal",
+                               placeholder: "126.978000",
+                               data: { map_picker_target: "longitude",
+                                       action: "change->map-picker#inputChanged paste->map-picker#paste" } %>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <% if local_assigns[:card] %>
+            <button type="button" class="btn btn-sm btn-outline-primary" data-action="map-picker#searchAddress">
+              <i class="bi bi-search"></i> <%= t("maps.from_address") %>
+            </button>
+          <% end %>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-action="map-picker#currentLocation">
+            <i class="bi bi-crosshair"></i> <%= t("maps.current") %>
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-danger" data-action="map-picker#clear">
+            <i class="bi bi-x-lg"></i> <%= t("maps.clear") %>
+          </button>
+        </div>
+
+        <div class="text-danger small mt-2 d-none" data-map-picker-target="message"></div>
+        <div class="rounded border mt-2" style="height: 280px;" data-map-picker-target="map"></div>
+        <div class="form-text"><%= t("maps.help") %></div>
+      </div>
+
+      <div id="<%= dom_id(map, :status) %>" class="text-success small mb-2"></div>
       <%= f.submit t("common.apply"), class: "btn btn-primary" %>
     <% end %>
   </div>

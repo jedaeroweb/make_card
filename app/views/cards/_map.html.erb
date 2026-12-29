@@ -1,0 +1,28 @@
+<%# 좌표가 없으면 카드 주소로 위치를 찾는다. preview 는 편집 화면의 미리보기일 때만 true %>
+<% located = map.latitude.present? && map.longitude.present? %>
+<% card = map.card_block&.card %>
+<% map_height = map.height.presence || 280 %>
+<section id="<%= dom_id(map) %>" class="map-section" style="padding: 20px 0;">
+  <% if map.title.present? %>
+    <h2 style="text-align: center;"><%= map.title %></h2>
+  <% end %>
+  <% if located %>
+    <div
+      data-controller="map-view"
+      data-map-view-latitude-value="<%= map.latitude %>"
+      data-map-view-longitude-value="<%= map.longitude %>"
+      style="height: <%= map_height %>px; border-radius: 8px; overflow: hidden;"
+    ></div>
+  <% elsif card&.address.present? %>
+    <div
+      data-controller="map-view"
+      data-map-view-search-url-value="<%= maps_search_path(card_id: card.id) %>"
+      data-map-view-failed-value="<%= t("maps.not_found") if local_assigns[:preview] %>"
+      style="height: <%= map_height %>px; border-radius: 8px; overflow: hidden;"
+    ></div>
+  <% elsif local_assigns[:preview] %>
+    <div class="map-empty" style="height: <%= map_height %>px;">
+      <span><i class="bi bi-geo-alt"></i> <%= t("maps.empty") %></span>
+    </div>
+  <% end %>
+</section>

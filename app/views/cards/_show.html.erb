@@ -1,13 +1,13 @@
 <section style="background:#fff;border:1px solid #ccc;border-radius:30px;box-sizing:border-box;color:#212529;margin:2rem auto;max-width:420px;padding:10px;width:100%">
-<h1><%= @card.title %></h1>
-<p><%= t("cards.show.event_time") %>: <%= @card.event_time.strftime("%Y-%m-%d %H:%M") %></p>
-
 <div id="card_blocks">
-  <% @card.card_blocks.each do |block| %>
-    <%= render "picture", picture: block.blockable if block.blockable_type == "CardPicture" %>
-    <%= render "notice", notice: block.blockable if block.blockable_type == "Notice" %>
-    <%= render "gallery", gallery: block.blockable if block.blockable_type == "Gallery" %>
-    <%= render "map", map: block.blockable if block.blockable_type == "Map" %>
+  <% card.sections.each do |section| %>
+    <% if section == :main %>
+      <div id="preview_card_block_main">
+        <%= render "cards/main", card: card, preview: local_assigns[:preview] %>
+      </div>
+    <% else %>
+      <%= render "cards/block", block: section, preview: local_assigns[:preview] %>
+    <% end %>
   <% end %>
 </div>
 </section>

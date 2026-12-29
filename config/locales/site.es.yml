@@ -1,7 +1,9 @@
 es:
   common:
+    reorder: "Reordenar (arrastra o usa las flechas arriba/abajo)"
     apply: "Aplicar"
     use: "Usar"
+    unused: "No usar"
     insert_address: "Buscar dirección"
     delete: "Eliminar"
     confirm: "Guardar"
@@ -31,6 +33,7 @@ es:
       heading: "Crear una tarjeta"
       progress: "Progreso de entrada"
     wizard:
+      time: "Hora"
       steps:
         basic: "Información básica"
         place: "Lugar"
@@ -47,6 +50,8 @@ es:
       submit: "Crear tarjeta"
       not_entered: "Sin completar"
     edit:
+      view_actual: "Ver la tarjeta real"
+      event_time_style: "Estilo de la fecha"
       main: "Principal"
     show:
       event_time: "Hora del evento"
@@ -61,6 +66,17 @@ es:
     notice: "Título y mensaje"
     gallery: "Galería"
     map: "Cómo llegar"
+  maps:
+    empty: "El mapa aparecerá cuando indiques una ubicación o dirección."
+    lat: "Latitud"
+    lng: "Longitud"
+    help: "Haz clic en el mapa o arrastra el marcador. También puedes pegar \"37.5665, 126.9780\"."
+    from_address: "Buscar por la dirección de la tarjeta"
+    current: "Ubicación actual"
+    clear: "Borrar"
+    not_found: "No se encontraron coordenadas para la dirección."
+    geo_failed: "No se pudo obtener la ubicación actual."
+    map_failed: "No se pudo cargar el mapa. Introduce las coordenadas manualmente."
   notices:
     content_style: "Estilo del mensaje"
     title_style: "Estilo del título"
@@ -118,6 +134,12 @@ es:
       gallery_picture: "Foto de galería"
     attributes:
       card:
+        event_time_size: "Tamaño de la fecha"
+        event_time_color: "Color de la fecha"
+        event_time_align: "Alineación de la fecha"
+        title_size: "Tamaño del título"
+        title_color: "Color del título"
+        title_align: "Alineación del título"
         title: "Título"
         event_time: "Fecha y hora del evento"
         place: "Lugar"
@@ -139,5 +161,7 @@ es:
         title: "Título"
       map:
         title: "Título"
+        latitude: "Latitud"
+        longitude: "Longitud"
       gallery_picture:
         alt: "Descripción de la foto"

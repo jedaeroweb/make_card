@@ -1,7 +1,9 @@
 ko:
   common:
+    reorder: "순서 변경 (끌거나 위/아래 화살표 키)"
     apply: "적용"
     use: "사용"
+    unused: "비사용"
     insert_address: "주소 입력"
     delete: "삭제"
     confirm: "확인"
@@ -31,6 +33,7 @@ ko:
       heading: "카드 만들기"
       progress: "입력 진행률"
     wizard:
+      time: "시간"
       steps:
         basic: "기본 정보"
         place: "장소"
@@ -47,6 +50,8 @@ ko:
       submit: "카드 만들기"
       not_entered: "미입력"
     edit:
+      view_actual: "실제 화면 보기"
+      event_time_style: "행사 일시 스타일"
       main: "메인"
     show:
       event_time: "이벤트 시간"
@@ -61,6 +66,17 @@ ko:
     notice: "제목과 내용"
     gallery: "갤러리"
     map: "오시는 길"
+  maps:
+    empty: "위치나 주소를 입력하면 지도가 표시됩니다."
+    lat: "위도"
+    lng: "경도"
+    help: "지도를 클릭하거나 마커를 끌어서 위치를 지정하세요. \"37.5665, 126.9780\" 형식으로 붙여넣어도 됩니다."
+    from_address: "카드 주소로 찾기"
+    current: "현재 위치"
+    clear: "지우기"
+    not_found: "주소로 좌표를 찾지 못했습니다."
+    geo_failed: "현재 위치를 가져오지 못했습니다."
+    map_failed: "지도를 불러오지 못했습니다. 좌표를 직접 입력하세요."
   notices:
     content_style: "내용 스타일"
     title_style: "제목 스타일"
@@ -118,6 +134,12 @@ ko:
       gallery_picture: "갤러리 사진"
     attributes:
       card:
+        event_time_size: "행사 일시 크기"
+        event_time_color: "행사 일시 색상"
+        event_time_align: "행사 일시 정렬"
+        title_size: "제목 크기"
+        title_color: "제목 색상"
+        title_align: "제목 정렬"
         title: "제목"
         event_time: "행사 일시"
         place: "행사장명"
@@ -139,5 +161,7 @@ ko:
         title: "제목"
       map:
         title: "제목"
+        latitude: "위도"
+        longitude: "경도"
       gallery_picture:
         alt: "사진 설명"

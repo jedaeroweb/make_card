@@ -1,0 +1,14 @@
+<div id="<%= dom_id(block, :preview) %>">
+  <% if block.enabled? %>
+    <% case block.blockable_type %>
+    <% when "CardPicture" %>
+      <%= render "cards/picture", picture: block.blockable %>
+    <% when "Notice" %>
+      <%= render "cards/notice", notice: block.blockable %>
+    <% when "Gallery" %>
+      <%= render "cards/gallery", gallery: block.blockable %>
+    <% when "Map" %>
+      <%= render "cards/map", map: block.blockable, preview: local_assigns[:preview] %>
+    <% end %>
+  <% end %>
+</div>

@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-    static targets = ["icon", "label"]
+    static targets = ["icon"]
 
     connect() {
         this.sync()
@@ -30,9 +30,5 @@ export default class extends Controller {
 
         this.iconTarget.classList.toggle("bi-moon-stars", !isDark)
         this.iconTarget.classList.toggle("bi-sun", isDark)
-
-        this.labelTarget.textContent = isDark
-            ? this.element.dataset.themeLabelLight
-            : this.element.dataset.themeLabelDark
     }
 }

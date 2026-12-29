@@ -1,7 +1,9 @@
 en:
   common:
+    reorder: "Reorder (drag, or use the up/down arrow keys)"
     apply: "Apply"
     use: "Use"
+    unused: "Unused"
     insert_address: "Search address"
     delete: "Delete"
     confirm: "Save"
@@ -31,6 +33,7 @@ en:
       heading: "Create a card"
       progress: "Input progress"
     wizard:
+      time: "Time"
       steps:
         basic: "Basic info"
         place: "Location"
@@ -47,6 +50,8 @@ en:
       submit: "Create card"
       not_entered: "Not entered"
     edit:
+      view_actual: "View actual card"
+      event_time_style: "Event date style"
       main: "Main"
     show:
       event_time: "Event time"
@@ -61,6 +66,17 @@ en:
     notice: "Title and message"
     gallery: "Gallery"
     map: "Directions"
+  maps:
+    empty: "The map appears once you set a location or address."
+    lat: "Latitude"
+    lng: "Longitude"
+    help: "Click the map or drag the marker to set the location. You can also paste \"37.5665, 126.9780\"."
+    from_address: "Find from card address"
+    current: "Current location"
+    clear: "Clear"
+    not_found: "Could not find coordinates for the address."
+    geo_failed: "Could not get your current location."
+    map_failed: "Could not load the map. Enter coordinates manually."
   notices:
     content_style: "Message style"
     title_style: "Title style"
@@ -118,6 +134,12 @@ en:
       gallery_picture: "Gallery photo"
     attributes:
       card:
+        event_time_size: "Event date size"
+        event_time_color: "Event date color"
+        event_time_align: "Event date alignment"
+        title_size: "Title size"
+        title_color: "Title color"
+        title_align: "Title alignment"
         title: "Title"
         event_time: "Event date & time"
         place: "Venue"
@@ -139,5 +161,7 @@ en:
         title: "Title"
       map:
         title: "Title"
+        latitude: "Latitude"
+        longitude: "Longitude"
       gallery_picture:
         alt: "Photo description"

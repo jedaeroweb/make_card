@@ -5,6 +5,7 @@
     style="cursor: pointer;"
     data-action="click->collapse-icon#toggle"
   >
+    <%= render "card_blocks/toggle", block: local_assigns[:block] || (card_picture.card_block if card_picture.persisted?) %>
     <span class="fw-bold"><%=t(:'activerecord.models.card_picture') %></span>
 
     <span>

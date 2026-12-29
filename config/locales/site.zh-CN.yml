@@ -1,7 +1,9 @@
 zh-CN:
   common:
+    reorder: "调整顺序(拖动或使用上下方向键)"
     apply: "应用"
     use: "使用"
+    unused: "不使用"
     insert_address: "搜索地址"
     delete: "删除"
     confirm: "保存"
@@ -31,6 +33,7 @@ zh-CN:
       heading: "创建卡片"
       progress: "输入进度"
     wizard:
+      time: "时间"
       steps:
         basic: "基本信息"
         place: "地点"
@@ -47,6 +50,8 @@ zh-CN:
       submit: "创建卡片"
       not_entered: "未输入"
     edit:
+      view_actual: "查看实际页面"
+      event_time_style: "活动时间样式"
       main: "主页"
     show:
       event_time: "活动时间"
@@ -61,6 +66,17 @@ zh-CN:
     notice: "标题和内容"
     gallery: "相册"
     map: "交通指南"
+  maps:
+    empty: "填写位置或地址后会显示地图。"
+    lat: "纬度"
+    lng: "经度"
+    help: "点击地图或拖动标记来设置位置。也可以粘贴“37.5665, 126.9780”格式。"
+    from_address: "按卡片地址查找"
+    current: "当前位置"
+    clear: "清除"
+    not_found: "未能根据地址找到坐标。"
+    geo_failed: "无法获取当前位置。"
+    map_failed: "无法加载地图，请手动输入坐标。"
   notices:
     content_style: "内容样式"
     title_style: "标题样式"
@@ -119,6 +135,12 @@ zh-CN:
       gallery_picture: "相册照片"
     attributes:
       card:
+        event_time_size: "活动时间大小"
+        event_time_color: "活动时间颜色"
+        event_time_align: "活动时间对齐"
+        title_size: "标题大小"
+        title_color: "标题颜色"
+        title_align: "标题对齐"
         title: "标题"
         event_time: "活动时间"
         place: "会场名称"
@@ -140,5 +162,7 @@ zh-CN:
         title: "标题"
       map:
         title: "标题"
+        latitude: "纬度"
+        longitude: "经度"
       gallery_picture:
         alt: "照片说明"

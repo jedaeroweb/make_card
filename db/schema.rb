@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_03_27_041909) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_030000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -64,6 +64,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_03_27_041909) do
     t.string "blockable_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "enabled", default: true, null: false
     t.index ["card_id"], name: "index_card_blocks_on_card_id"
   end
 
@@ -97,6 +98,17 @@ ActiveRecord::Schema[7.1].define(version: 2026_03_27_041909) do
     t.datetime "published_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "maps_count", default: 0, null: false
+    t.string "title_color"
+    t.integer "title_size"
+    t.string "title_align"
+    t.string "event_time_color"
+    t.integer "event_time_size"
+    t.string "event_time_align"
+    t.string "main_order"
+    t.integer "main_position", default: 0, null: false
+    t.string "main_hidden"
+    t.boolean "main_enabled", default: true, null: false
     t.index ["user_id"], name: "index_cards_on_user_id"
   end
 

@@ -46,7 +46,8 @@ class MapsController < ApplicationController
       end
     else
       respond_to do |format|
-        format.html { render :edit }
+        format.turbo_stream { render :update, status: :unprocessable_entity }
+        format.html { render :edit, status: :unprocessable_entity }
       end
     end
   end
@@ -67,6 +68,6 @@ class MapsController < ApplicationController
   end
 
   def map_params
-    params.require(:map).permit(:title, :title_size, :title_color, :title_align, :content, :content_size, :content_color, :content_align)
+    params.require(:map).permit(:title, :latitude, :longitude, :title_size, :title_color, :title_align, :content, :content_size, :content_color, :content_align)
   end
 end

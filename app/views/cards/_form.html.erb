@@ -1,5 +1,25 @@
 <%= form_with model: card, data: { turbo_frame: "_top" } do |f| %>
-
+  <div
+    data-controller="block-sort"
+    data-block-sort-url-value="<%= sort_main_card_path(card) %>"
+    data-block-sort-param-value="fields"
+    data-block-sort-preview-value="card_main_fields"
+    data-block-sort-preview-prefix-value="preview_main_"
+  >
+    <% card.main_fields.each do |field| %>
+      <div class="main-field" data-block-sort-target="item" data-block-id="<%= field %>">
+        <%= render "card_blocks/handle" %>
+        <div class="main-field-body">
+          <div class="main-field-switch">
+            <%= render "card_blocks/switch",
+                       id: "card_main_#{field}_visible",
+                       url: main_field_card_path(card, field),
+                       enabled: card.main_field_visible?(field),
+                       on_label: t("common.use"),
+                       off_label: t("common.unused") %>
+          </div>
+    <% case field %>
+    <% when "title" %>
       <div class="mb-3">
         <%= f.label :title, class: "form-label" %>
         <%= f.text_field :title,
@@ -14,11 +34,15 @@
         <% end %>
       </div>
 
+      <%= render "cards/style_option", f: f, field: :title, label: t("notices.title_style") %>
+
+    <% when "event_time" %>
       <div class="mb-3">
         <%= f.label :event_time, class: "form-label" %>
+        <%# 저장된 일시가 이미 지났으면 그 값까지는 허용해야 브라우저가 제출을 막지 않는다 %>
         <%= f.datetime_field :event_time,
                              class: "form-control form-control-lg #{'is-invalid' if card.errors[:event_time].any?}",
-                             min: Time.zone.tomorrow.beginning_of_day.strftime("%Y-%m-%dT%H:%M") %>
+                             min: [Time.zone.tomorrow.beginning_of_day, card.event_time_in_database].compact.min.strftime("%Y-%m-%dT%H:%M") %>
 
         <% if card.errors[:event_time].any? %>
           <div class="invalid-feedback d-block">
@@ -26,6 +50,10 @@
           </div>
         <% end %>
       </div>
+
+      <%= render "cards/style_option", f: f, field: :event_time, label: t("cards.edit.event_time_style") %>
+
+    <% when "place" %>
       <div class="mb-3">
       <%= f.label :place, class: "form-label" %>
       <%= f.text_field :place,
@@ -33,7 +61,9 @@
                    maxlength: 60,
                    placeholder: t("placeholders.place") %>
       </div>
-  <div class="mb-3">
+
+    <% when "address" %>
+      <div class="mb-3">
     <%= f.label :address, class: "form-label" %>
 
 
@@ -58,6 +88,11 @@
                      placeholder: t("placeholders.address_detail") %>
   </div>
 
+    <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
 
       <div class="d-flex gap-2">
         <%= f.submit t("common.apply"), class: "btn btn-primary" %>

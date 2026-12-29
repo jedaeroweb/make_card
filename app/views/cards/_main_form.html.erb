@@ -1,0 +1,30 @@
+<div class="card mb-3 shadow-sm" data-controller="collapse-icon">
+  <div
+    class="card-header d-flex justify-content-between align-items-center"
+    role="button"
+    style="cursor: pointer;"
+    data-action="click->collapse-icon#toggle"
+  >
+    <div class="d-flex align-items-center gap-2">
+      <%= render "card_blocks/handle" %>
+      <%= render "card_blocks/switch",
+                 id: "card_main_enabled",
+                 url: main_card_path(card),
+                 enabled: card.main_enabled?,
+                 on_label: t("common.use"),
+                 off_label: t("common.unused") %>
+    </div>
+    <span class="fw-bold"><%= t("cards.edit.main") %></span>
+
+    <span>
+  <i class="bi bi-eye-fill" data-collapse-icon-target="openIcon"></i>
+  <i class="bi bi-eye-slash-fill d-none" data-collapse-icon-target="closeIcon"></i>
+</span>
+  </div>
+
+  <div class="card-body<%= ' d-none' unless card.errors.any? %>" data-collapse-icon-target="body">
+    <%= turbo_frame_tag "new_notice" do %>
+<%= render 'form',:card=>card %>
+    <% end %>
+  </div>
+</div>

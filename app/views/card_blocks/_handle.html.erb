@@ -1,0 +1,8 @@
+<%# 순서 변경 손잡이 (block-sort 컨트롤러) %>
+<button
+  type="button"
+  class="block-handle"
+  title="<%= t("common.reorder") %>"
+  aria-label="<%= t("common.reorder") %>"
+  data-action="click->block-sort#stop keydown->block-sort#move"
+><i class="bi bi-grip-vertical"></i></button>
