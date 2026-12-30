@@ -1,0 +1,8 @@
+<%# 편집 화면에서 순서를 바꿀 수 있는 섹션 하나. section 은 블록이나 :main %>
+<div id="<%= section == :main ? "main_item" : dom_id(section, :item) %>" data-block-sort-target="item" data-block-id="<%= section == :main ? "main" : section.id %>">
+  <% if section == :main %>
+    <%= render "cards/main_form", card: card %>
+  <% else %>
+    <%= render "cards/block_form", block: section, card: card %>
+  <% end %>
+</div>

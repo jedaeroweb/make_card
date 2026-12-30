@@ -1,0 +1,5 @@
+<%# 화면 맨 아래 안내. text: 문장, label/path: 다른 안내 화면 링크 %>
+<div class="page-next">
+  <p><%= text %> <%= link_to label, path %></p>
+  <%= link_to t("home.new_card"), localized(new_card_path), class: "btn btn-primary" %>
+</div>

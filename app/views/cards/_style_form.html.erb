@@ -1,0 +1,50 @@
+<%= form_with model: card, url: style_card_path(card), method: :patch, id: "card_style_form", namespace: "card_style" do |f| %>
+  <% errors = %i[background_color text_color font_family font_scale].flat_map { |name| card.errors.full_messages_for(name) } %>
+  <div class="row g-3 mb-3" data-controller="font-sample">
+    <div class="col-6 col-md-3">
+      <%= f.label :background_color, t("cards.style.background_color"), class: "form-label" %>
+      <%= f.color_field :background_color, value: card.background_color.presence || "#ffffff", class: "form-control form-control-color w-100" %>
+    </div>
+    <div class="col-6 col-md-3">
+      <%= f.label :text_color, t("cards.style.text_color"), class: "form-label" %>
+      <%= f.color_field :text_color, value: card.text_color.presence || "#212529", class: "form-control form-control-color w-100" %>
+    </div>
+    <div class="col-12 col-md-6">
+      <%= f.label :font_family, t("cards.style.font_family"), class: "form-label" %>
+      <%= f.select :font_family,
+                   grouped_options_for_select(font_options, card.font_family),
+                   { include_blank: t("cards.style.fonts.default") },
+                   class: "form-select", data: { font_sample_target: "select", action: "font-sample#show" } %>
+      <%# 한글 글꼴이므로 화면 언어와 상관없이 한글 예시를 보여준다 %>
+      <div class="font-sample" lang="ko" data-font-sample-target="sample" hidden>소중한 분들을 초대합니다<br>2027년 5월 1일 ABC</div>
+    </div>
+    <div class="col-12">
+      <%# 저장하지 못한 값이면 다시 고칠 수 있게 그대로 보여준다 %>
+      <% scale = { min: Card::FONT_SCALE.min, max: Card::FONT_SCALE.max, value: card.font_scale } %>
+      <%= f.label :font_scale, t("cards.style.font_scale"), class: "form-label" %>
+      <div class="font-scale-row" data-controller="range-field" data-action="input->range-field#sync input->font-sample#resize">
+        <%= range_field_tag nil, scale[:value], **scale.slice(:min, :max), step: 5, id: nil, class: "form-range", tabindex: -1, "aria-hidden": true, data: { range_field_target: "input" } %>
+        <%= f.number_field :font_scale, **scale, required: true, inputmode: "numeric", class: "form-control form-control-sm", data: { range_field_target: "input", font_sample_target: "scale" } %>
+        <span class="text-muted small">%</span>
+      </div>
+      <div class="form-text"><%= t("cards.style.font_scale_help") %></div>
+    </div>
+  </div>
+  <div class="form-text mb-3"><%= t("cards.style.help") %></div>
+
+  <div class="form-label"><%= t("cards.style.section_spacing") %></div>
+  <div class="spacing-columns">
+    <%= render "cards/spacing_fields", spacing: card.section_spacing, id_prefix: "card_style_spacing",
+               name: ->(key) { "card[section_spacing][#{key}]" } %>
+  </div>
+  <div class="form-text mt-0 mb-3"><%= t("cards.style.section_spacing_help") %></div>
+
+  <% errors.each do |message| %>
+    <div class="text-danger small mb-2"><%= message %></div>
+  <% end %>
+
+  <%= f.submit t("common.apply"), class: "btn btn-primary" %>
+  <%= f.button t("cards.style.apply_all"), type: "submit", name: "apply_all", value: "1", class: "btn btn-outline-primary",
+               data: { turbo_confirm: t("cards.style.confirm_apply_all") } %>
+  <%= f.button t("cards.spacing.reset"), type: "submit", name: "reset", value: "1", class: "btn btn-outline-secondary" %>
+<% end %>

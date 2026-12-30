@@ -1,0 +1,103 @@
+fr:
+  nav:
+    brand: "Créateur de cartes"
+    manual: "Mode d'emploi"
+    faqs: "FAQ"
+  seo:
+    home:
+      title: "Créer une invitation en ligne"
+      description: "Créez sans inscription une invitation en ligne pour un mariage, un anniversaire ou une fête. Ajoutez photos, carte et style, puis partagez le lien."
+    faqs:
+      title: "Questions fréquentes"
+      description: "Réponses sur la création d'invitations en ligne : inscription, partage, modification après envoi, limites de photos, carte et visibilité."
+    manual:
+      title: "Comment créer une invitation en ligne"
+      description: "Créez une invitation en ligne en 6 étapes : titre et date, photos, carte, polices et couleurs, puis partage du lien."
+    new_card:
+      title: "Créer une carte d'invitation"
+      description: "Saisissez un titre et une date pour créer votre invitation en ligne. Le lieu et les photos peuvent être ajoutés plus tard."
+  home:
+    title: "Créez une invitation en ligne et envoyez-la aussitôt"
+    lead: "Mariage, anniversaire ou fête : créez votre invitation sans inscription. Saisissez un titre et une date, et votre carte est prête à être partagée par un lien."
+    see_manual: "Voir le mode d'emploi"
+    features_title: "Tout ce qu'il faut pour une invitation"
+    features:
+      - { icon: "phone", title: "Aperçu immédiat", text: "Voyez le rendu réel de la carte à chaque modification appliquée." }
+      - { icon: "images", title: "Galerie de photos", text: "Ajoutez plusieurs photos et réordonnez-les par glisser-déposer." }
+      - { icon: "geo-alt", title: "Plan d'accès", text: "Montrez le lieu de l'événement sur une carte." }
+      - { icon: "fonts", title: "%{fonts} polices coréennes", text: "Choisissez la police, les couleurs et la taille du texte." }
+      - { icon: "arrows-move", title: "Mise en page libre", text: "Ajoutez, déplacez et masquez les sections." }
+      - { icon: "link-45deg", title: "Partage par lien", text: "Envoyez l'adresse de la carte par messagerie ou SMS." }
+    steps_title: "Comment ça marche"
+    steps:
+      - "Saisissez un titre et une date."
+      - "Ajoutez des photos, un plan et votre style."
+      - "Copiez l'adresse de la carte et envoyez-la."
+    faqs_title: "Questions fréquentes"
+    more_faqs: "Voir toutes les questions"
+  manual:
+    lead: "Suivez les étapes, même si c'est la première fois. Il suffit d'un titre et d'une date."
+    toc: "Sommaire"
+    more_help: "D'autres questions ?"
+    steps:
+      - id: "create"
+        icon: "pencil-square"
+        title: "Créer une carte"
+        lead: "Un titre et une date suffisent pour créer votre carte."
+        items:
+          - "Choisissez la création de carte dans le menu en haut."
+          - "Saisissez le titre et la date. Ce sont les deux seuls champs obligatoires."
+          - "Vous pouvez laisser le lieu et l'adresse vides et les ajouter plus tard."
+      - id: "main"
+        icon: "card-heading"
+        title: "Modifier les informations de base"
+        lead: "Modifiez le titre, la date, le lieu et l'adresse dans la section principale de la page d'édition."
+        items:
+          - "Cliquez sur « Appliquer » pour voir la modification dans l'aperçu."
+          - "L'icône en forme d'œil affiche ou masque un élément."
+          - "Faites glisser la poignée de gauche pour changer l'ordre."
+      - id: "areas"
+        icon: "layout-text-window"
+        title: "Ajouter et déplacer des sections"
+        lead: "Ajoutez autant de messages, galeries, itinéraires et photos que nécessaire."
+        items:
+          - "Cliquez sur « Ajouter » en bas et choisissez une section."
+          - "Faites glisser la poignée pour réordonner, ou utilisez la corbeille pour supprimer."
+          - "Cliquez sur une section dans l'aperçu pour régler son espacement."
+      - id: "photos"
+        icon: "images"
+        title: "Ajouter des photos"
+        lead: "Chaque galerie contient jusqu'à %{pictures} photos de %{size} maximum."
+        items:
+          - "Les photos choisies apparaissent d'abord dans la liste, puis sont envoyées quand vous cliquez sur « Appliquer »."
+          - "Faites glisser les photos pour les réordonner et ajoutez une légende à chacune."
+          - "Utilisez la section photo pour afficher une seule grande image."
+      - id: "style"
+        icon: "palette"
+        title: "Choisir les polices et les couleurs"
+        lead: "Changez l'apparence de toute la carte dans la section de style, en haut."
+        items:
+          - "Choisissez le fond, la couleur du texte, la police, la taille et les espacements."
+          - "Quand vous choisissez une police, une phrase d'exemple en montre le rendu."
+          - "Réinitialisez pour revenir au style par défaut."
+      - id: "share"
+        icon: "send"
+        title: "Vérifier et partager"
+        lead: "Vérifiez ce que verront vos invités, puis envoyez l'adresse."
+        items:
+          - "Cliquez sur « Voir la carte réelle » sous l'aperçu."
+          - "Copiez l'adresse de la page ouverte et envoyez-la par messagerie ou SMS."
+          - "Conservez l'adresse de la page d'édition pour pouvoir modifier la carte plus tard."
+  faqs:
+    lead: "Les questions courantes sur la création et le partage d'invitations."
+    more_help: "Envie de suivre les étapes une par une ?"
+    items:
+      - { q: "Faut-il s'inscrire ?", a: "Non. Vous pouvez créer une carte tout de suite, sans compte. Il suffit de saisir un titre et une date." }
+      - { q: "Pour quels événements puis-je l'utiliser ?", a: "Pour tout événement daté : mariage, anniversaire, fête ou réunion. Tous les textes sont modifiables." }
+      - { q: "Comment envoyer mon invitation ?", a: "Cliquez sur « Voir la carte réelle » dans la page d'édition, copiez l'adresse de la page ouverte et envoyez-la par messagerie ou SMS. Vos invités n'ont aucune application à installer." }
+      - { q: "Puis-je modifier la carte après l'envoi ?", a: "Oui. Modifiez-la puis cliquez sur « Appliquer » : l'adresse déjà envoyée affichera la nouvelle version. Conservez l'adresse de la page d'édition pour la retrouver." }
+      - { q: "Combien de photos puis-je ajouter ?", a: "Jusqu'à %{pictures} photos par galerie, de %{size} maximum chacune. Pour en ajouter davantage, créez une autre section galerie." }
+      - { q: "Pourquoi ma photo ne s'envoie-t-elle pas ?", a: "Vérifiez que l'image est au format JPG, PNG ou WebP et ne dépasse pas %{size}. Si une photo HEIC d'iPhone ne passe pas, convertissez-la en JPG. Pensez à cliquer sur « Appliquer » après avoir choisi les photos." }
+      - { q: "Pourquoi le plan ne s'affiche-t-il pas ?", a: "Saisissez une adresse dans la section principale pour que le plan la recherche. La recherche fonctionne surtout avec les adresses coréennes. Si elle échoue, cliquez sur le plan dans « Itinéraire » pour placer le lieu vous-même." }
+      - { q: "Puis-je créer une carte sur mon téléphone ?", a: "Oui. Vous pouvez créer et modifier vos cartes dans le navigateur d'un téléphone, d'une tablette ou d'un ordinateur." }
+      - { q: "D'autres personnes peuvent-elles voir ma carte ?", a: "Une carte est une page publique que tout le monde peut consulter. Elle est configurée pour ne pas apparaître dans les résultats de recherche, mais évitez d'y mettre des informations sensibles comme un numéro de compte." }

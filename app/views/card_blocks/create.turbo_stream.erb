@@ -1,0 +1,7 @@
+<%= turbo_stream.append "block_forms" do %>
+  <%= render "cards/block_item", section: @card_block, card: @card %>
+<% end %>
+
+<%= turbo_stream.append "card_blocks" do %>
+  <%= render "cards/block", block: @card_block, preview: true %>
+<% end %>

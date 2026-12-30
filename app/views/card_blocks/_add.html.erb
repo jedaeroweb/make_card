@@ -1,0 +1,30 @@
+<%# "추가" 버튼과 요소 선택 팝업. 메인은 카드에 하나뿐이라 목록에 없다 %>
+<div data-controller="block-add" data-action="turbo:submit-end->block-add#added hidden.bs.modal->block-add#reveal">
+  <button type="button" class="btn btn-soft-primary w-100" data-bs-toggle="modal" data-bs-target="#block_add_modal">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i> <%= t("common.add") %>
+  </button>
+
+  <div class="modal fade" id="block_add_modal" tabindex="-1" aria-labelledby="block_add_title" aria-hidden="true" data-block-add-target="modal">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="block_add_title"><%= t("cards.edit.choose_section") %></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t("common.close") %>"></button>
+        </div>
+        <div class="modal-body block-add-options">
+          <% {
+               "Notice" => ["card-text", t("blocks.notice")],
+               "Gallery" => ["images", t("blocks.gallery")],
+               "Map" => ["geo-alt", t("blocks.map")],
+               "CardPicture" => ["image", CardPicture.model_name.human]
+             }.each do |type, (icon, label)| %>
+            <%= button_to card_card_blocks_path(card), params: { blockable_type: type }, class: "block-add-option" do %>
+              <i class="bi bi-<%= icon %>" aria-hidden="true"></i>
+              <span><%= label %></span>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

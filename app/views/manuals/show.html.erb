@@ -1,0 +1,29 @@
+<% steps = page_items("manual.steps") %>
+<div class="page py-5">
+  <%= render "pages/heading", name: t("nav.manual"), title: t("seo.manual.title"), lead: t("manual.lead") %>
+
+  <nav class="manual-toc" aria-label="<%= t("manual.toc") %>">
+    <ol>
+      <% steps.each do |step| %>
+        <li><a href="#<%= step[:id] %>"><%= step[:title] %></a></li>
+      <% end %>
+    </ol>
+  </nav>
+
+  <% steps.each.with_index(1) do |step, number| %>
+    <section id="<%= step[:id] %>" class="manual-step">
+      <i class="bi bi-<%= step[:icon] %> page-icon" aria-hidden="true"></i>
+      <div>
+        <h2><%= number %>. <%= step[:title] %></h2>
+        <p><%= step[:lead] %></p>
+        <ul>
+          <% step[:items].each do |item| %>
+            <li><%= item %></li>
+          <% end %>
+        </ul>
+      </div>
+    </section>
+  <% end %>
+
+  <%= render "pages/next", text: t("manual.more_help"), label: t("nav.faqs"), path: localized(faqs_path) %>
+</div>

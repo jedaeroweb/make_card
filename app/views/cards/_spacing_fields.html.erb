@@ -1,0 +1,17 @@
+<%# 바깥/안쪽 여백 입력칸. name 은 키를 받아 입력칸 이름을 만드는 lambda, id_prefix 는 한 화면에서 겹치지 않는 이름 %>
+<% SectionSpacing::KINDS.each do |kind| %>
+  <fieldset class="spacing-group">
+    <legend class="spacing-legend is-<%= kind %>"><%= t("cards.spacing.#{kind}") %></legend>
+    <% %w[top bottom left right].each do |side| %>
+      <% key = "#{kind}_#{side}" %>
+      <% max = SectionSpacing.max(key) %>
+      <% value = spacing[key].to_i %>
+      <div class="spacing-row" data-controller="range-field" data-action="input->range-field#sync">
+        <label for="<%= id_prefix %>_<%= key %>"><%= t("common.#{side}") %></label>
+        <input type="range" class="form-range" min="0" max="<%= max %>" value="<%= value %>" tabindex="-1" aria-hidden="true" data-key="<%= key %>" data-range-field-target="input">
+        <input type="number" class="form-control form-control-sm" id="<%= id_prefix %>_<%= key %>" name="<%= name.call(key) %>" min="0" max="<%= max %>" value="<%= value %>" inputmode="numeric" data-key="<%= key %>" data-range-field-target="input">
+        <span class="text-muted small">px</span>
+      </div>
+    <% end %>
+  </fieldset>
+<% end %>

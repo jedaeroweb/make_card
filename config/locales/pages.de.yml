@@ -1,0 +1,103 @@
+de:
+  nav:
+    brand: "Kartenmacher"
+    manual: "Anleitung"
+    faqs: "Häufige Fragen"
+  seo:
+    home:
+      title: "Online-Einladungen erstellen"
+      description: "Erstelle ohne Anmeldung eine Online-Einladung für Hochzeit, Geburtstag oder Feier. Füge Fotos, Karte und Stil hinzu und teile sie per Link."
+    faqs:
+      title: "Häufige Fragen"
+      description: "Antworten rund um Online-Einladungen: Anmeldung, Versand, spätere Änderungen, Anzahl und Größe der Fotos, Karte und Sichtbarkeit."
+    manual:
+      title: "So erstellst du eine Online-Einladung"
+      description: "In 6 Schritten zur Online-Einladung: Titel und Datum, Fotos, Karte, Schriften und Farben und das Teilen per Link."
+    new_card:
+      title: "Einladungskarte erstellen"
+      description: "Gib Titel und Datum ein, um deine Online-Einladung zu erstellen. Ort und Fotos kannst du später ergänzen."
+  home:
+    title: "Online-Einladung erstellen und gleich verschicken"
+    lead: "Erstelle Einladungen für Hochzeiten, Geburtstage und Feiern ohne Anmeldung. Gib Titel und Datum ein, und deine Karte lässt sich sofort per Link teilen."
+    see_manual: "Anleitung ansehen"
+    features_title: "Alles, was eine Einladung braucht"
+    features:
+      - { icon: "phone", title: "Direkte Vorschau", text: "Sieh nach jeder Änderung, wie die echte Karte aussieht." }
+      - { icon: "images", title: "Fotogalerie", text: "Lade mehrere Fotos hoch und ordne sie per Ziehen." }
+      - { icon: "geo-alt", title: "Karte zum Ort", text: "Zeige deinen Gästen, wo die Feier stattfindet." }
+      - { icon: "fonts", title: "%{fonts} koreanische Schriften", text: "Wähle Schrift, Farben und Textgröße." }
+      - { icon: "arrows-move", title: "Freie Anordnung", text: "Füge Bereiche hinzu, verschiebe oder verberge sie." }
+      - { icon: "link-45deg", title: "Per Link teilen", text: "Verschicke die Adresse der Karte per Messenger oder SMS." }
+    steps_title: "So funktioniert es"
+    steps:
+      - "Titel und Datum eingeben."
+      - "Mit Fotos, Karte und Stil gestalten."
+      - "Adresse der Karte kopieren und verschicken."
+    faqs_title: "Häufige Fragen"
+    more_faqs: "Alle Fragen ansehen"
+  manual:
+    lead: "Folge einfach den Schritten, auch beim ersten Mal. Du brauchst nur einen Titel und ein Datum."
+    toc: "Inhalt"
+    more_help: "Hast du weitere Fragen?"
+    steps:
+      - id: "create"
+        icon: "pencil-square"
+        title: "Karte erstellen"
+        lead: "Titel und Datum genügen, um eine Karte zu erstellen."
+        items:
+          - "Wähle oben im Menü das Erstellen einer Karte."
+          - "Gib Titel und Datum ein. Nur diese beiden Angaben sind Pflicht."
+          - "Ort und Adresse kannst du leer lassen und später ergänzen."
+      - id: "main"
+        icon: "card-heading"
+        title: "Grunddaten bearbeiten"
+        lead: "Bearbeite Titel, Datum, Ort und Adresse im Hauptbereich der Bearbeitungsseite."
+        items:
+          - "Klicke auf „Übernehmen“, um die Änderung in der Vorschau zu sehen."
+          - "Mit dem Augensymbol blendest du Angaben ein oder aus."
+          - "Ziehe am Griff links, um die Reihenfolge zu ändern."
+      - id: "areas"
+        icon: "layout-text-window"
+        title: "Bereiche hinzufügen und verschieben"
+        lead: "Füge so viele Nachrichten, Galerien, Anfahrten und Fotos hinzu, wie du brauchst."
+        items:
+          - "Klicke unten auf „Hinzufügen“ und wähle einen Bereich."
+          - "Ziehe am Griff, um Bereiche zu ordnen, oder lösche sie mit dem Papierkorb."
+          - "Klicke in der Vorschau auf einen Bereich, um die Abstände anzupassen."
+      - id: "photos"
+        icon: "images"
+        title: "Fotos hochladen"
+        lead: "Jede Galerie fasst bis zu %{pictures} Fotos mit jeweils höchstens %{size}."
+        items:
+          - "Ausgewählte Fotos erscheinen zuerst in der Liste und werden mit „Übernehmen“ hochgeladen."
+          - "Ziehe Fotos in die gewünschte Reihenfolge und gib jedem eine Beschreibung."
+          - "Für ein einzelnes großes Foto gibt es den Fotobereich."
+      - id: "style"
+        icon: "palette"
+        title: "Schriften und Farben wählen"
+        lead: "Ganz oben im Stilbereich änderst du das Aussehen der ganzen Karte."
+        items:
+          - "Wähle Hintergrund, Textfarbe, Schrift, Textgröße und Abstände."
+          - "Ein Beispielsatz zeigt dir, wie die gewählte Schrift aussieht."
+          - "Setze den Stil zurück, um zur Standardansicht zurückzukehren."
+      - id: "share"
+        icon: "send"
+        title: "Prüfen und teilen"
+        lead: "Prüfe, was deine Gäste sehen, und verschicke dann die Adresse."
+        items:
+          - "Klicke unter der Vorschau auf „Echte Karte ansehen“."
+          - "Kopiere die Adresse der geöffneten Seite und verschicke sie per Messenger oder SMS."
+          - "Speichere die Adresse der Bearbeitungsseite, damit du später noch etwas ändern kannst."
+  faqs:
+    lead: "Häufige Fragen zum Erstellen und Teilen von Einladungen."
+    more_help: "Lieber Schritt für Schritt?"
+    items:
+      - { q: "Muss ich mich anmelden?", a: "Nein. Du kannst ohne Konto sofort eine Karte erstellen. Gib einfach einen Titel und ein Datum ein." }
+      - { q: "Für welche Anlässe eignet es sich?", a: "Für jeden Anlass mit Datum, etwa Hochzeiten, Geburtstage, Feiern und Treffen. Alle Texte lassen sich ändern." }
+      - { q: "Wie verschicke ich meine Einladung?", a: "Klicke auf der Bearbeitungsseite auf „Echte Karte ansehen“, kopiere die Adresse der geöffneten Seite und verschicke sie per Messenger oder SMS. Deine Gäste müssen keine App installieren." }
+      - { q: "Kann ich die Karte nach dem Versand ändern?", a: "Ja. Bearbeite sie und klicke auf „Übernehmen“. Die bereits verschickte Adresse zeigt dann die neue Version. Speichere die Adresse der Bearbeitungsseite, damit du sie wiederfindest." }
+      - { q: "Wie viele Fotos kann ich hochladen?", a: "Bis zu %{pictures} Fotos pro Galerie mit jeweils höchstens %{size}. Wenn du mehr brauchst, füge einen weiteren Galeriebereich hinzu." }
+      - { q: "Warum lässt sich mein Foto nicht hochladen?", a: "Prüfe, ob es ein JPG-, PNG- oder WebP-Bild mit höchstens %{size} ist. Falls ein HEIC-Foto vom iPhone nicht funktioniert, wandle es in JPG um. Klicke nach der Auswahl auf „Übernehmen“." }
+      - { q: "Warum wird die Karte mit dem Ort nicht angezeigt?", a: "Gib im Hauptbereich eine Adresse ein, dann wird sie auf der Karte gesucht. Die Suche funktioniert vor allem mit koreanischen Adressen. Wird nichts gefunden, klicke unter „Anfahrt“ auf die Karte, um den Ort selbst festzulegen." }
+      - { q: "Kann ich eine Karte am Handy erstellen?", a: "Ja. Du kannst Karten im Browser auf Handy, Tablet und Computer erstellen und bearbeiten." }
+      - { q: "Können andere meine Karte sehen?", a: "Eine Karte ist eine öffentliche Seite, die jeder ansehen kann. Sie ist so eingestellt, dass sie nicht in Suchergebnissen erscheint. Sensible Angaben wie Kontonummern solltest du trotzdem weglassen." }

@@ -1,0 +1,103 @@
+es:
+  nav:
+    brand: "Creador de tarjetas"
+    manual: "Cómo usar"
+    faqs: "Preguntas"
+  seo:
+    home:
+      title: "Crear invitaciones en línea"
+      description: "Crea sin registrarte una invitación en línea para una boda, un cumpleaños o una fiesta. Añade fotos, un mapa y tu estilo, y compártela con un enlace."
+    faqs:
+      title: "Preguntas frecuentes"
+      description: "Respuestas sobre cómo crear invitaciones en línea: registro, envío, cambios después de enviar, límites de fotos, mapa y quién puede ver la tarjeta."
+    manual:
+      title: "Cómo hacer una invitación en línea"
+      description: "Haz una invitación en línea en 6 pasos: título y fecha, fotos, mapa, fuentes y colores, y envío del enlace."
+    new_card:
+      title: "Crear una tarjeta de invitación"
+      description: "Escribe un título y una fecha para crear tu invitación en línea. Puedes añadir el lugar y las fotos más tarde."
+  home:
+    title: "Crea una invitación en línea y envíala al momento"
+    lead: "Haz invitaciones para bodas, cumpleaños y fiestas sin registrarte. Escribe un título y una fecha, y la tarjeta estará lista para compartir con un enlace."
+    see_manual: "Ver cómo funciona"
+    features_title: "Todo lo que necesita una invitación"
+    features:
+      - { icon: "phone", title: "Vista previa", text: "Comprueba cómo queda la tarjeta real cada vez que aplicas un cambio." }
+      - { icon: "images", title: "Galería de fotos", text: "Sube varias fotos y arrástralas para ordenarlas." }
+      - { icon: "geo-alt", title: "Mapa del lugar", text: "Muestra a tus invitados dónde se celebra el evento." }
+      - { icon: "fonts", title: "%{fonts} fuentes coreanas", text: "Elige la fuente, los colores y el tamaño del texto." }
+      - { icon: "arrows-move", title: "Diseño flexible", text: "Añade, mueve y oculta secciones." }
+      - { icon: "link-45deg", title: "Comparte con un enlace", text: "Envía la dirección de la tarjeta por mensajería o SMS." }
+    steps_title: "Cómo funciona"
+    steps:
+      - "Escribe un título y la fecha del evento."
+      - "Añade fotos, un mapa y tu estilo."
+      - "Copia la dirección de la tarjeta y envíala."
+    faqs_title: "Preguntas frecuentes"
+    more_faqs: "Ver todas las preguntas"
+  manual:
+    lead: "Sigue los pasos aunque sea la primera vez. Solo necesitas un título y una fecha."
+    toc: "Contenido"
+    more_help: "¿Tienes más preguntas?"
+    steps:
+      - id: "create"
+        icon: "pencil-square"
+        title: "Crear una tarjeta"
+        lead: "Con un título y una fecha se crea la tarjeta."
+        items:
+          - "Elige la opción de crear tarjeta en el menú superior."
+          - "Escribe el título y la fecha del evento. Son los únicos datos obligatorios."
+          - "Puedes dejar el lugar y la dirección en blanco y añadirlos después."
+      - id: "main"
+        icon: "card-heading"
+        title: "Editar los datos básicos"
+        lead: "Edita el título, la fecha, el lugar y la dirección en la sección principal de la página de edición."
+        items:
+          - "Pulsa «Aplicar» después de editar para ver el cambio en la vista previa."
+          - "Usa el icono del ojo para mostrar u ocultar un elemento."
+          - "Arrastra el control de la izquierda para cambiar el orden."
+      - id: "areas"
+        icon: "layout-text-window"
+        title: "Añadir y mover secciones"
+        lead: "Añade todos los mensajes, galerías, mapas y fotos que necesites."
+        items:
+          - "Pulsa «Añadir» en la parte inferior y elige una sección."
+          - "Arrastra el control para reordenar o usa la papelera para eliminar."
+          - "Haz clic en una sección de la vista previa para ajustar su espaciado."
+      - id: "photos"
+        icon: "images"
+        title: "Subir fotos"
+        lead: "Cada galería admite hasta %{pictures} fotos de %{size} como máximo."
+        items:
+          - "Las fotos elegidas aparecen primero en la lista y se suben al pulsar «Aplicar»."
+          - "Arrastra las fotos para ordenarlas y añade una descripción a cada una."
+          - "Usa la sección de foto para mostrar una sola imagen grande."
+      - id: "style"
+        icon: "palette"
+        title: "Elegir fuentes y colores"
+        lead: "Cambia el aspecto de toda la tarjeta en la sección de estilo, arriba."
+        items:
+          - "Elige el color de fondo, el color del texto, la fuente, el tamaño y el espaciado."
+          - "Al elegir una fuente, una frase de ejemplo muestra cómo queda."
+          - "Restablece el estilo para volver al predeterminado."
+      - id: "share"
+        icon: "send"
+        title: "Revisar y enviar"
+        lead: "Comprueba lo que verán tus invitados y envía la dirección."
+        items:
+          - "Pulsa «Ver la tarjeta real» debajo de la vista previa."
+          - "Copia la dirección de la página que se abre y envíala por mensajería o SMS."
+          - "Guarda la dirección de la página de edición para poder hacer cambios más tarde."
+  faqs:
+    lead: "Preguntas habituales sobre cómo crear y compartir invitaciones."
+    more_help: "¿Prefieres verlo paso a paso?"
+    items:
+      - { q: "¿Tengo que registrarme?", a: "No. Puedes crear una tarjeta directamente, sin cuenta. Solo tienes que escribir un título y una fecha." }
+      - { q: "¿Para qué eventos sirve?", a: "Para cualquier evento con fecha, como bodas, cumpleaños, fiestas y reuniones. Puedes cambiar todos los textos." }
+      - { q: "¿Cómo envío mi invitación?", a: "Pulsa «Ver la tarjeta real» en la página de edición, copia la dirección de la página que se abre y envíala por mensajería o SMS. Tus invitados no tienen que instalar ninguna aplicación." }
+      - { q: "¿Puedo cambiar la tarjeta después de enviarla?", a: "Sí. Edítala y pulsa «Aplicar»: la dirección que ya enviaste mostrará la nueva versión. Guarda la dirección de la página de edición para volver a encontrarla." }
+      - { q: "¿Cuántas fotos puedo subir?", a: "Hasta %{pictures} fotos por galería, de %{size} como máximo cada una. Si necesitas más, añade otra sección de galería." }
+      - { q: "¿Por qué no se sube mi foto?", a: "Comprueba que la imagen sea JPG, PNG o WebP y que no supere %{size}. Si una foto HEIC de iPhone no se sube, conviértela a JPG. Recuerda pulsar «Aplicar» después de elegir las fotos." }
+      - { q: "¿Por qué no aparece el mapa?", a: "Escribe una dirección en la sección principal y el mapa la buscará. La búsqueda funciona sobre todo con direcciones de Corea. Si no la encuentra, haz clic en el mapa de «Cómo llegar» para fijar el lugar tú mismo." }
+      - { q: "¿Puedo crear una tarjeta desde el móvil?", a: "Sí. Puedes crear y editar tarjetas en el navegador de un móvil, una tableta o un ordenador." }
+      - { q: "¿Pueden otras personas ver mi tarjeta?", a: "Una tarjeta es una página pública que cualquiera puede ver. Está configurada para no aparecer en los resultados de búsqueda, pero es mejor no incluir datos sensibles como números de cuenta." }

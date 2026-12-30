@@ -1,0 +1,23 @@
+<%# 미리보기에서 누른 영역의 여백을 고치는 레이어 팝업 %>
+<form
+  class="spacing-panel"
+  role="dialog"
+  aria-labelledby="spacing_panel_title"
+  data-section-spacing-target="panel"
+  data-action="submit->section-spacing#save input->section-spacing#change"
+  hidden
+>
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <strong id="spacing_panel_title"><span data-section-spacing-target="label"></span> <%= t("cards.spacing.title") %></strong>
+    <button type="button" class="btn-close" aria-label="<%= t("common.close") %>" data-action="section-spacing#close"></button>
+  </div>
+
+  <%= render "cards/spacing_fields", spacing: {}, id_prefix: "spacing", name: ->(key) { key } %>
+
+  <div class="text-danger small mb-2" role="alert" data-section-spacing-target="error" hidden><%= t("cards.spacing.failed") %></div>
+
+  <div class="d-flex justify-content-between">
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-action="section-spacing#reset"><%= t("cards.spacing.reset") %></button>
+    <button type="submit" class="btn btn-sm btn-primary" data-section-spacing-target="submit"><%= t("common.apply") %></button>
+  </div>
+</form>

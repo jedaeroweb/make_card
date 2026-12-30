@@ -1,0 +1,9 @@
+<%= turbo_stream.replace "card_style_form" do %>
+  <%= render "cards/style_form", card: @card %>
+<% end %>
+<%# 저장에 실패하면 미리보기는 그대로 둔다 %>
+<% if @card.errors.empty? %>
+  <%= turbo_stream.replace "card_style" do %>
+    <%= render "cards/style", card: @card, spacing_cleared: @spacing_cleared %>
+  <% end %>
+<% end %>

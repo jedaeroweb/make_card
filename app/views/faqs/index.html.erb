@@ -1,0 +1,7 @@
+<% items = page_items("faqs.items") %>
+<% content_for :json_ld, json_ld_script(json_ld_for_faqs(items)) %>
+<div class="page py-5">
+  <%= render "pages/heading", name: t("nav.faqs"), title: t("seo.faqs.title"), lead: t("faqs.lead") %>
+  <%= render "pages/faq_list", items: items %>
+  <%= render "pages/next", text: t("faqs.more_help"), label: t("nav.manual"), path: localized(manual_path) %>
+</div>

@@ -1,0 +1,103 @@
+en:
+  nav:
+    brand: "MakeCard"
+    manual: "How to use"
+    faqs: "FAQ"
+  seo:
+    home:
+      title: "Create Online Invitations"
+      description: "Create an online invitation for a wedding, birthday or party without signing up. Add a photo gallery, a map and your own style, then share it with a link."
+    faqs:
+      title: "Frequently Asked Questions"
+      description: "Answers about creating online invitations: signing up, sharing, editing after sending, photo limits, maps and who can see your card."
+    manual:
+      title: "How to Make an Online Invitation"
+      description: "Make an online invitation in 6 steps: enter the title and date, add photos and a map, choose fonts and colors, and share the link."
+    new_card:
+      title: "Create an Invitation Card"
+      description: "Enter a title and an event date to create your online invitation. You can add the venue and photos later."
+  home:
+    title: "Make an online invitation and send it right away"
+    lead: "Create invitations for weddings, birthdays and parties without signing up. Enter a title and a date, and your card is ready to share with a link."
+    see_manual: "See how it works"
+    features_title: "Everything an invitation needs"
+    features:
+      - { icon: "phone", title: "Live preview", text: "See how the real card looks each time you apply a change." }
+      - { icon: "images", title: "Photo gallery", text: "Upload several photos and drag them into order." }
+      - { icon: "geo-alt", title: "Map to the venue", text: "Show guests where the event takes place." }
+      - { icon: "fonts", title: "%{fonts} Korean fonts", text: "Choose fonts, colors and text size for the whole card." }
+      - { icon: "arrows-move", title: "Flexible layout", text: "Add, move and hide sections as you like." }
+      - { icon: "link-45deg", title: "Share with a link", text: "Send the card's address by messenger or text." }
+    steps_title: "How it works"
+    steps:
+      - "Enter a title and an event date."
+      - "Add photos, a map and your style."
+      - "Copy the card's address and send it."
+    faqs_title: "Frequently asked questions"
+    more_faqs: "See all questions"
+  manual:
+    lead: "Follow along even if it is your first time. All you need is a title and a date."
+    toc: "Contents"
+    more_help: "Have more questions?"
+    steps:
+      - id: "create"
+        icon: "pencil-square"
+        title: "Create a card"
+        lead: "Enter a title and an event date to create your card."
+        items:
+          - "Choose “Create card” in the menu at the top."
+          - "Enter the title and the event date. Only these two are required."
+          - "You can leave the venue and address blank and add them later."
+      - id: "main"
+        icon: "card-heading"
+        title: "Edit the basic details"
+        lead: "Edit the title, date, venue and address under “Main” on the edit page."
+        items:
+          - "Press “Apply” after editing to see the change in the preview."
+          - "Use the eye icon to show or hide an item."
+          - "Drag the handle on the left to change the order."
+      - id: "areas"
+        icon: "layout-text-window"
+        title: "Add and move sections"
+        lead: "Add as many messages, galleries, maps and photos as you need."
+        items:
+          - "Press “Add” at the bottom and choose a section."
+          - "Drag the handle to reorder sections, or use the trash icon to delete one."
+          - "Click a section in the preview to adjust its spacing."
+      - id: "photos"
+        icon: "images"
+        title: "Upload photos"
+        lead: "Each gallery holds up to %{pictures} photos of up to %{size} each."
+        items:
+          - "Photos you choose appear in the gallery list first and are uploaded when you press “Apply”."
+          - "Drag photos to reorder them and add a caption to each one."
+          - "Use the photo section to show a single large photo."
+      - id: "style"
+        icon: "palette"
+        title: "Choose fonts and colors"
+        lead: "Change the look of the whole card under “Style” at the top."
+        items:
+          - "Choose the background color, text color, font, text size and spacing."
+          - "When you pick a font, a sample sentence shows how it looks."
+          - "Press “Reset” to go back to the default style."
+      - id: "share"
+        icon: "send"
+        title: "Check and share"
+        lead: "Check what your guests will see, then send the address."
+        items:
+          - "Press “View actual card” below the preview."
+          - "Copy the address of the page that opens and send it by messenger or text."
+          - "Save the address of the edit page so you can make changes later."
+  faqs:
+    lead: "Common questions about creating and sharing invitations."
+    more_help: "Want to go through it step by step?"
+    items:
+      - { q: "Do I need to sign up?", a: "No. You can create a card right away without an account. Just enter a title and an event date." }
+      - { q: "What kinds of events can I use it for?", a: "Any event with a date, such as weddings, first birthdays, birthday parties and gatherings. You can change all of the text." }
+      - { q: "How do I send my invitation?", a: "Press “View actual card” on the edit page, copy the address of the page that opens, and send it by messenger or text. Your guests do not need to install an app." }
+      - { q: "Can I edit the card after sending it?", a: "Yes. Edit it and press “Apply”, and the address you already sent will show the new version. Save the address of the edit page so you can find it again." }
+      - { q: "How many photos can I upload?", a: "Up to %{pictures} photos per gallery, each up to %{size}. If you need more, add another gallery section." }
+      - { q: "Why won't my photo upload?", a: "Check that it is a JPG, PNG or WebP image and no larger than %{size}. If a HEIC photo from an iPhone does not upload, convert it to JPG. Remember to press “Apply” after choosing photos." }
+      - { q: "Why is the map not showing?", a: "Enter an address under “Main” and the map will look for it. Address search works best with Korean addresses. If it is not found, click the map under “Directions” to set the location yourself." }
+      - { q: "Can I make a card on my phone?", a: "Yes. You can create and edit cards in a web browser on a phone, tablet or computer." }
+      - { q: "Can other people see my card?", a: "A card is a public page that anyone can view. It is set not to appear in search results, but we recommend leaving out sensitive information such as bank account numbers." }

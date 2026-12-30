@@ -1,0 +1,18 @@
+<%# 카드 전체 스타일 섹션. 맨 위에 고정이라 순서 변경·숨기기·삭제가 없다 %>
+<div id="card_style_section" class="card mb-3 shadow-sm" data-controller="collapse-icon">
+  <div
+    class="card-header d-flex justify-content-between align-items-center"
+    role="button"
+    style="cursor: pointer;"
+    data-action="click->collapse-icon#toggle"
+  >
+    <i class="bi bi-palette fs-5 lh-1 p-1" aria-hidden="true"></i>
+    <span class="fw-bold"><%= t("cards.style.title") %></span>
+
+    <span class="collapse-caret" aria-hidden="true"></span>
+  </div>
+
+  <div class="card-body d-none" data-collapse-icon-target="body">
+    <%= render "cards/style_form", card: card %>
+  </div>
+</div>

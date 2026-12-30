@@ -1,0 +1,7 @@
+<%# 누르면 삭제로 표시만 하고, 폼을 적용할 때 지운다. 감싸는 요소에 picture-edit-item 클래스가 있어야 한다 %>
+<%= check_box_tag name, value, local_assigns.fetch(:checked, false), id: id, class: "btn-check", autocomplete: "off" %>
+<%= label_tag id, class: "btn btn-sm btn-outline-danger mt-2" do %>
+  <span class="picture-edit-keep"><%= t("common.delete") %></span>
+  <span class="picture-edit-undo"><%= t("common.undo_delete") %></span>
+<% end %>
+<div class="picture-edit-undo form-text"><%= t("common.delete_on_apply") %></div>

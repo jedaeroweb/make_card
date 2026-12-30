@@ -1,0 +1,12 @@
+<%# 사용법과 질문 화면의 위쪽. name: 메뉴 이름, title: h1, lead: 소개 문장 %>
+<% content_for :json_ld, json_ld_script(json_ld_for_breadcrumb(name)) %>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb small mb-3">
+    <li class="breadcrumb-item"><%= link_to t("nav.home"), localized(root_path) %></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= name %></li>
+  </ol>
+</nav>
+<header class="page-heading">
+  <h1><%= title %></h1>
+  <p><%= lead %></p>
+</header>
