@@ -1,5 +1,9 @@
 de:
   common:
+    top: "Oben"
+    bottom: "Unten"
+    add: "Hinzufügen"
+    close: "Schließen"
     reorder: "Reihenfolge ändern (ziehen oder Pfeiltasten auf/ab)"
     apply: "Übernehmen"
     use: "Verwenden"
@@ -11,6 +15,10 @@ de:
     next: "Weiter"
     upload_image: "Bild hochladen"
     select_multiple: "Du kannst mehrere Bilder auswählen"
+    image_size_limit: "Jedes Bild darf bis zu %{max} groß sein."
+    uploading_images: "Bilder werden hochgeladen (%{count})…"
+    undo_delete: "Löschen rückgängig"
+    delete_on_apply: "Wird beim Anwenden gelöscht."
     error_count: "%{count} Fehler"
     left: "Links"
     center: "Mitte"
@@ -49,10 +57,38 @@ de:
         address: "Adresse"
       submit: "Karte erstellen"
       not_entered: "Nicht ausgefüllt"
+      past_event_time: "Dieser Zeitpunkt liegt bereits in der Vergangenheit. Du kannst die Karte trotzdem erstellen."
     edit:
       view_actual: "Echte Karte ansehen"
       event_time_style: "Stil des Termins"
       main: "Hauptseite"
+      choose_section: "Wähle einen Abschnitt zum Hinzufügen"
+      confirm_delete_section: "Diesen Abschnitt löschen? Inhalt und hochgeladene Bilder werden endgültig gelöscht."
+    style:
+      title: "Stil"
+      background_color: "Hintergrundfarbe"
+      text_color: "Textfarbe"
+      font_family: "Schriftart"
+      font_scale: "Schriftgröße"
+      font_scale_help: "Vergrößert oder verkleinert den gesamten Text der Karte im gleichen Verhältnis. Standard ist 100 %."
+      help: "Gilt für die ganze Karte. Texte mit eigener Farbe behalten diese."
+      section_spacing: "Abstände der Abschnitte"
+      section_spacing_help: "Gilt für alle Abschnitte. In der Vorschau einzeln geänderte Werte bleiben erhalten."
+      apply_all: "Auf alle Abschnitte gleich anwenden"
+      confirm_apply_all: "Einzeln gesetzte Abstände verwerfen und überall diese Werte verwenden?"
+      fonts:
+        default: "Standard"
+      font_groups:
+        gothic: "Serifenlos"
+        serif: "Serifen"
+        handwriting: "Handschrift"
+        display: "Überschriften"
+    spacing:
+      title: "Abstände"
+      margin: "Außenabstand (margin)"
+      padding: "Innenabstand (padding)"
+      reset: "Zurücksetzen"
+      failed: "Speichern fehlgeschlagen. Bitte versuche es erneut."
     show:
       event_time: "Veranstaltungszeit"
   placeholders:
@@ -89,11 +125,15 @@ de:
     confirm_delete: "Löschen?"
   card_pictures:
     uploaded_image: "Hochgeladenes Bild"
-    confirm_delete: "Dieses Bild löschen?"
     empty: "Noch kein Bild hochgeladen."
   gallery_pictures:
     no_image: "Kein Bild"
-    confirm_delete: "Dieses Bild löschen?"
+    move: "Bild verschieben"
+    sort_hint: "Ziehe Bilder, um sie neu anzuordnen. Die Reihenfolge wird beim Anwenden gespeichert."
+    unpick: "Auswahl aufheben"
+    upload_on_apply: "Wird beim Anwenden hochgeladen."
+    limit: "Maximal %{max} Bilder"
+    over_limit: "Eine Galerie kann höchstens %{max} Bilder enthalten. Bitte entferne %{over}."
   flash:
     card_created: "Karte erstellt."
     card_updated: "Karte aktualisiert."
@@ -101,10 +141,7 @@ de:
     gallery_created: "Galerie erstellt."
     saved: "Gespeichert."
     deleted: "Gelöscht."
-    image_uploaded: "Bild hochgeladen."
     image_updated: "Bild aktualisiert."
-    image_deleted: "Bild gelöscht."
-    image_upload_failed: "Bild konnte nicht hochgeladen werden."
   defaults:
     gallery_title: "Galerie"
     notice_title: "Wir laden euch ein"
@@ -122,8 +159,10 @@ de:
     messages:
       invalid_html_color: "muss eine gültige HTML-Farbe sein"
       must_be_positive: "muss größer als 0 sein"
+      max_size_error: "darf höchstens %{max_size} groß sein"
+      min_size_error: "ist eine leere Datei"
+      processing_error: "konnte nicht verarbeitet werden. Bitte prüfe, ob es eine Bilddatei ist"
       content_required: "darf nicht leer sein"
-      event_time_must_be_tomorrow_or_later: "muss morgen oder später sein"
   activerecord:
     models:
       card: "Karte"
@@ -135,6 +174,7 @@ de:
     attributes:
       card:
         event_time_size: "Größe des Termins"
+        font_scale: "Schriftgröße"
         event_time_color: "Farbe des Termins"
         event_time_align: "Ausrichtung des Termins"
         title_size: "Titelgröße"
@@ -148,6 +188,7 @@ de:
         address_detail: "Adresszusatz"
       card_picture:
         alt: "Bildbeschreibung"
+        picture: "Bild"
       notice:
         title: "Titel"
         content: "Nachricht"
@@ -165,3 +206,12 @@ de:
         longitude: "Längengrad"
       gallery_picture:
         alt: "Fotobeschreibung"
+        picture: "Bild"
+  number:
+    human:
+      storage_units:
+        format: "%n %u"
+        units:
+          byte: "B"
+          kb: "KB"
+          mb: "MB"

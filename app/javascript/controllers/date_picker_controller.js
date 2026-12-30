@@ -11,18 +11,17 @@ const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), da
 // datetime-local 입력을 달력 + 시간 입력으로 대체한다.
 // 실제 값은 원래 입력(input 타깃)에 그대로 저장되며, JS가 없으면 원래 입력이 보인다.
 export default class extends Controller {
-    static targets = ["input", "picker", "month", "weekdays", "days", "prevButton", "time", "error"]
+    static targets = ["input", "picker", "month", "weekdays", "days", "time", "error", "pastWarning"]
 
     connect() {
         this.locale = document.documentElement.lang || "ko"
-        this.minKey = this.inputTarget.min.slice(0, 10)
 
         const [date, time] = this.inputTarget.value.split("T")
         this.selectedKey = date || null
         if (time) this.timeTarget.value = time.slice(0, 5)
 
         // 화살표 키로 이동할 때 기준이 되는 날짜
-        this.focusedKey = this.selectedKey || this.minKey || toKey(new Date())
+        this.focusedKey = this.selectedKey || toKey(new Date())
 
         this.inputTarget.classList.add("visually-hidden")
         this.inputTarget.tabIndex = -1
@@ -30,6 +29,7 @@ export default class extends Controller {
 
         this.renderWeekdays()
         this.render()
+        this.updatePastWarning()
     }
 
     prevMonth() {
@@ -54,6 +54,13 @@ export default class extends Controller {
         this.inputTarget.dispatchEvent(new Event("change", { bubbles: true }))
 
         if (this.inputTarget.value) this.errorTarget.textContent = ""
+        this.updatePastWarning()
+    }
+
+    // 지난 일시도 고를 수 있고, 알려 주기만 한다
+    updatePastWarning() {
+        const value = this.inputTarget.value
+        this.pastWarningTarget.hidden = !value || new Date(value) >= new Date()
     }
 
     // 숨겨진 입력에는 브라우저 말풍선을 띄울 수 없으므로 달력 아래에 표시한다
@@ -90,13 +97,13 @@ export default class extends Controller {
         }
 
         event.preventDefault()
-        this.focusedKey = this.clamp(toKey(target))
+        this.focusedKey = toKey(target)
         this.render()
         this.focusDay()
     }
 
     moveMonth(offset) {
-        this.focusedKey = this.clamp(toKey(this.shiftMonth(fromKey(this.focusedKey), offset)))
+        this.focusedKey = toKey(this.shiftMonth(fromKey(this.focusedKey), offset))
         this.render()
     }
 
@@ -104,10 +111,6 @@ export default class extends Controller {
     shiftMonth(date, offset) {
         const lastDay = new Date(date.getFullYear(), date.getMonth() + offset + 1, 0)
         return new Date(lastDay.getFullYear(), lastDay.getMonth(), Math.min(date.getDate(), lastDay.getDate()))
-    }
-
-    clamp(key) {
-        return key < this.minKey ? this.minKey : key
     }
 
     get firstDay() {
@@ -140,7 +143,6 @@ export default class extends Controller {
             year: "numeric",
             month: "long"
         }).format(first)
-        this.prevButtonTarget.disabled = toKey(first) <= this.minKey
 
         const days = Array.from({ length: dayCount }, (_, index) => {
             const date = addDays(first, index)
@@ -153,7 +155,6 @@ export default class extends Controller {
             button.textContent = index + 1
             button.dataset.date = key
             button.dataset.action = "date-picker#select"
-            button.disabled = key < this.minKey
             button.tabIndex = key === this.focusedKey ? 0 : -1
             button.setAttribute("aria-label", labelFormat.format(date))
             button.setAttribute("aria-pressed", selected)

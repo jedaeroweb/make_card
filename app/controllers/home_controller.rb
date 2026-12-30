@@ -1,9 +1,5 @@
 class HomeController < ApplicationController
   def index
-    set_meta_tags canonical: root_url
-
-    condition = { enable: true }
-
   end
 
   def feed

@@ -1,1 +1,6 @@
 # See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+# 개인 카드는 막지 않고 화면의 noindex 로 뺀다. 여기서 막으면 검색엔진이 noindex 를 읽지 못한다
+User-agent: *
+Allow: /
+
+Sitemap: https://card.jedaeroweb.co.kr/sitemap.xml.gz

@@ -26,4 +26,12 @@ module ApplicationHelper
   def locale_flag(locale)
     LOCALE_FLAGS.fetch(locale.to_s, "un")
   end
+
+  def image_size_limit_text
+    t("common.image_size_limit", max: number_to_human_size(ImageSizeLimit::MAX))
+  end
+
+  def gallery_over_limit_text(over)
+    t("gallery_pictures.over_limit", max: Gallery::MAX_PICTURES, over: over)
+  end
 end

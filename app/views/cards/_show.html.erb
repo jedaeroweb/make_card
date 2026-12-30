@@ -1,4 +1,5 @@
-<section style="background:#fff;border:1px solid #ccc;border-radius:30px;box-sizing:border-box;color:#212529;margin:2rem auto;max-width:420px;padding:10px;width:100%">
+<%= render "cards/style", card: card %>
+<section class="card-frame">
 <div id="card_blocks">
   <% card.sections.each do |section| %>
     <% if section == :main %>
@@ -9,5 +10,9 @@
       <%= render "cards/block", block: section, preview: local_assigns[:preview] %>
     <% end %>
   <% end %>
+</div>
+<%# 블록 목록 밖에 둬서 순서를 바꿔도 항상 맨 아래에 있다 %>
+<div class="card-credit">
+  <%= render "layouts/address" %>
 </div>
 </section>

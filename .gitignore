@@ -79,3 +79,6 @@ yarn-debug.log*
 /node_modules
 
 /config/master.key
+
+# 배포할 때 sitemap:refresh 로 만든다
+/public/sitemap*.xml.gz

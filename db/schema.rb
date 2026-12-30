@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_030000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_060000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -65,6 +65,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_030000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "enabled", default: true, null: false
+    t.json "spacing", default: {}, null: false
     t.index ["card_id"], name: "index_card_blocks_on_card_id"
   end
 
@@ -76,7 +77,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_030000) do
   end
 
   create_table "card_pictures", force: :cascade do |t|
-    t.string "picture", null: false
+    t.string "picture"
     t.string "alt"
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
@@ -109,6 +110,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_030000) do
     t.integer "main_position", default: 0, null: false
     t.string "main_hidden"
     t.boolean "main_enabled", default: true, null: false
+    t.json "main_spacing", default: {}, null: false
+    t.string "background_color"
+    t.string "text_color"
+    t.string "font_family"
+    t.json "section_spacing", default: {}, null: false
+    t.integer "font_scale", default: 100, null: false
     t.index ["user_id"], name: "index_cards_on_user_id"
   end
 
@@ -138,6 +145,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_030000) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "position", default: 0, null: false
     t.index ["gallery_id"], name: "index_gallery_pictures_on_gallery_id"
   end
 

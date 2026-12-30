@@ -1,5 +1,9 @@
 en:
   common:
+    top: "Top"
+    bottom: "Bottom"
+    add: "Add"
+    close: "Close"
     reorder: "Reorder (drag, or use the up/down arrow keys)"
     apply: "Apply"
     use: "Use"
@@ -11,6 +15,10 @@ en:
     next: "Next"
     upload_image: "Upload image"
     select_multiple: "You can select multiple images"
+    image_size_limit: "Each image can be up to %{max}."
+    uploading_images: "Uploading images (%{count})…"
+    undo_delete: "Undo delete"
+    delete_on_apply: "Will be deleted when you apply."
     error_count: "%{count} error(s)"
     left: "Left"
     center: "Center"
@@ -49,10 +57,38 @@ en:
         address: "Address"
       submit: "Create card"
       not_entered: "Not entered"
+      past_event_time: "This date and time has already passed. You can still create the card."
     edit:
       view_actual: "View actual card"
       event_time_style: "Event date style"
       main: "Main"
+      choose_section: "Choose a section to add"
+      confirm_delete_section: "Delete this section? Its content and uploaded images will be permanently deleted."
+    style:
+      title: "Style"
+      background_color: "Background color"
+      text_color: "Text color"
+      font_family: "Font"
+      font_scale: "Font size"
+      font_scale_help: "Scales all text on the card by the same ratio. 100% is the default."
+      help: "Applies to the whole card. Text with its own color keeps that color."
+      section_spacing: "Section spacing"
+      section_spacing_help: "Applies to every section. Values you changed for a single section in the preview are kept."
+      apply_all: "Apply equally to all sections"
+      confirm_apply_all: "Discard the spacing set for individual sections and use these values everywhere?"
+      fonts:
+        default: "Default"
+      font_groups:
+        gothic: "Sans serif"
+        serif: "Serif"
+        handwriting: "Handwriting"
+        display: "Display"
+    spacing:
+      title: "Spacing"
+      margin: "Outer spacing (margin)"
+      padding: "Inner spacing (padding)"
+      reset: "Reset"
+      failed: "Could not save. Please try again."
     show:
       event_time: "Event time"
   placeholders:
@@ -89,11 +125,15 @@ en:
     confirm_delete: "Delete this?"
   card_pictures:
     uploaded_image: "Uploaded image"
-    confirm_delete: "Delete this image?"
     empty: "No image uploaded yet."
   gallery_pictures:
     no_image: "No image"
-    confirm_delete: "Delete this image?"
+    move: "Reorder image"
+    sort_hint: "Drag images to reorder them. The order is saved when you apply."
+    unpick: "Unselect"
+    upload_on_apply: "Will be uploaded when you apply."
+    limit: "Up to %{max} images"
+    over_limit: "A gallery can have up to %{max} images. Please remove %{over}."
   flash:
     card_created: "Card created."
     card_updated: "Card updated."
@@ -101,10 +141,7 @@ en:
     gallery_created: "Gallery created."
     saved: "Saved."
     deleted: "Deleted."
-    image_uploaded: "Image uploaded."
     image_updated: "Image updated."
-    image_deleted: "Image deleted."
-    image_upload_failed: "Failed to upload the image."
   defaults:
     gallery_title: "Gallery"
     notice_title: "You are invited"
@@ -122,8 +159,10 @@ en:
     messages:
       invalid_html_color: "must be a valid HTML color"
       must_be_positive: "must be greater than 0"
+      max_size_error: "can be up to %{max_size}"
+      min_size_error: "file is empty"
+      processing_error: "could not be processed. Please check that it is an image file"
       content_required: "can't be blank"
-      event_time_must_be_tomorrow_or_later: "must be tomorrow or later"
   activerecord:
     models:
       card: "Card"
@@ -135,6 +174,7 @@ en:
     attributes:
       card:
         event_time_size: "Event date size"
+        font_scale: "Font size"
         event_time_color: "Event date color"
         event_time_align: "Event date alignment"
         title_size: "Title size"
@@ -148,6 +188,7 @@ en:
         address_detail: "Address detail"
       card_picture:
         alt: "Image description"
+        picture: "Image"
       notice:
         title: "Title"
         content: "Message"
@@ -165,3 +206,12 @@ en:
         longitude: "Longitude"
       gallery_picture:
         alt: "Photo description"
+        picture: "Image"
+  number:
+    human:
+      storage_units:
+        format: "%n %u"
+        units:
+          byte: "B"
+          kb: "KB"
+          mb: "MB"

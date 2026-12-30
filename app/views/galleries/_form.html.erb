@@ -8,14 +8,22 @@
     <%= render "card_blocks/toggle", block: local_assigns[:block] || (gallery.card_block if gallery.persisted?) %>
     <span class="fw-bold"><%= t("blocks.gallery") %></span>
 
-    <span>
-      <i class="bi bi-eye-fill" data-collapse-icon-target="openIcon"></i>
-      <i class="bi bi-eye-slash-fill d-none" data-collapse-icon-target="closeIcon"></i>
-    </span>
+    <%= render "card_blocks/actions", block: local_assigns[:block] || (gallery.card_block if gallery.persisted?) %>
   </div>
 
   <div class="card-body" data-collapse-icon-target="body">
-    <%= form_with model: gallery, local: false do |f| %>
+    <div id="<%= dom_id(gallery, :form_errors) %>"></div>
+
+    <%= form_with model: gallery,
+                  multipart: true,
+                  namespace: dom_id(gallery),
+                  data: {
+                    controller: "gallery-upload",
+                    action: "turbo:submit-start->gallery-upload#start turbo:submit-end->gallery-upload#finish change->gallery-upload#checkCount submit->gallery-upload#checkCount",
+                    gallery_upload_max_value: Gallery::MAX_PICTURES,
+                    gallery_upload_over_text_value: gallery_over_limit_text("OVER"),
+                    gallery_upload_text_value: t("common.uploading_images", count: "COUNT")
+                  } do |f| %>
       <div class="mb-3">
         <%= f.label :title, class: "form-label fw-semibold mb-2" %>
         <%= f.text_field :title,
@@ -25,8 +33,43 @@
 
       <%= render "notices/title_option", f:f %>
 
-      <%= f.submit t("common.apply") %>
+      <div id="<%= dom_id(gallery, :pictures_list) %>" class="row mt-3" data-gallery-upload-target="list">
+        <%= render gallery.gallery_pictures %>
+      </div>
+
+      <div class="picture-sort-hint form-text mb-3"><%= t("gallery_pictures.sort_hint") %></div>
+
+      <%# 골랐지만 아직 적용하지 않은 사진. 고르면 위 목록 끝에 붙는다 %>
+      <template data-gallery-upload-target="template">
+        <div class="picture-pending-item col-6 col-md-4 mb-3">
+          <div class="card h-100">
+            <%= render "gallery_pictures/sort_handle", value: "new" %>
+            <img class="card-img-top d-block w-100" style="height: 180px; object-fit: cover;" alt="">
+            <div class="card-body p-2">
+              <div class="small text-truncate" data-name></div>
+              <button type="button" class="btn btn-sm btn-outline-secondary mt-2" data-action="gallery-upload#unpick"><%= t("gallery_pictures.unpick") %></button>
+              <div class="form-text"><%= t("gallery_pictures.upload_on_apply") %></div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <div id="<%= dom_id(gallery, :upload_form) %>">
+        <%= render "gallery_pictures/upload_form", gallery: gallery %>
+      </div>
+
+      <div class="alert alert-danger" role="alert" data-gallery-upload-target="overLimit" hidden></div>
+
+      <div role="status">
+        <div class="upload-overlay" data-gallery-upload-target="progress" hidden>
+          <div class="upload-overlay-content">
+            <div class="spinner-border text-primary" aria-hidden="true"></div>
+            <div class="fw-semibold mt-3" data-gallery-upload-target="progressText"></div>
+          </div>
+        </div>
+      </div>
+
+      <%= f.submit t("common.apply"), class: "btn btn-primary" %>
     <% end %>
-    <%= render "gallery_pictures/form", gallery: gallery %>
   </div>
 </div>

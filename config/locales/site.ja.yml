@@ -1,5 +1,9 @@
 ja:
   common:
+    top: "上"
+    bottom: "下"
+    add: "追加"
+    close: "閉じる"
     reorder: "並べ替え(ドラッグまたは上下矢印キー)"
     apply: "適用"
     use: "使用"
@@ -11,6 +15,10 @@ ja:
     next: "次へ"
     upload_image: "画像をアップロード"
     select_multiple: "複数の画像を選択できます"
+    image_size_limit: "画像は1枚につき%{max}までアップロードできます。"
+    uploading_images: "画像を%{count}枚アップロード中です…"
+    undo_delete: "削除を取り消す"
+    delete_on_apply: "適用を押すと削除されます。"
     error_count: "エラー %{count}件"
     left: "左"
     center: "中央"
@@ -49,10 +57,38 @@ ja:
         address: "住所"
       submit: "カードを作成"
       not_entered: "未入力"
+      past_event_time: "すでに過ぎた日時です。このままでもカードを作成できます。"
     edit:
       view_actual: "実際の画面を見る"
       event_time_style: "開催日時のスタイル"
       main: "メイン"
+      choose_section: "追加する項目を選択してください"
+      confirm_delete_section: "このセクションを削除しますか？入力内容とアップロードした画像も削除され、元に戻せません。"
+    style:
+      title: "スタイル"
+      background_color: "背景色"
+      text_color: "文字色"
+      font_family: "フォント"
+      font_scale: "文字サイズ"
+      font_scale_help: "カード内のすべての文字が同じ比率で拡大・縮小されます。標準は100%です。"
+      help: "カード全体に適用されます。個別に色を指定した文字はそのままです。"
+      section_spacing: "セクションの余白"
+      section_spacing_help: "すべてのセクションに適用されます。プレビューで個別に変更した値はそのままです。"
+      apply_all: "すべてのセクションに同じ値を適用"
+      confirm_apply_all: "セクションごとに変更した余白をすべて消して、この値に揃えますか？"
+      fonts:
+        default: "標準"
+      font_groups:
+        gothic: "ゴシック"
+        serif: "明朝"
+        handwriting: "手書き"
+        display: "見出し・個性派"
+    spacing:
+      title: "余白設定"
+      margin: "外側の余白 (margin)"
+      padding: "内側の余白 (padding)"
+      reset: "リセット"
+      failed: "保存できませんでした。もう一度お試しください。"
     show:
       event_time: "イベント時間"
   placeholders:
@@ -89,11 +125,15 @@ ja:
     confirm_delete: "削除しますか？"
   card_pictures:
     uploaded_image: "アップロード画像"
-    confirm_delete: "この画像を削除しますか？"
     empty: "まだ画像がアップロードされていません。"
   gallery_pictures:
     no_image: "画像なし"
-    confirm_delete: "この画像を削除しますか？"
+    move: "写真の順番を変更"
+    sort_hint: "写真をドラッグして順番を変えられます。適用を押すと反映されます。"
+    unpick: "選択を解除"
+    upload_on_apply: "適用を押すとアップロードされます。"
+    limit: "最大%{max}枚"
+    over_limit: "写真は1つのギャラリーに最大%{max}枚まで登録できます。%{over}枚減らしてください。"
   flash:
     card_created: "カードを作成しました。"
     card_updated: "カードを更新しました。"
@@ -101,10 +141,7 @@ ja:
     gallery_created: "ギャラリーを作成しました。"
     saved: "保存しました。"
     deleted: "削除しました。"
-    image_uploaded: "画像をアップロードしました。"
     image_updated: "画像を更新しました。"
-    image_deleted: "画像を削除しました。"
-    image_upload_failed: "画像のアップロードに失敗しました。"
   defaults:
     gallery_title: "ギャラリー"
     notice_title: "ご招待"
@@ -123,8 +160,10 @@ ja:
     messages:
       invalid_html_color: "は有効なHTMLカラーである必要があります"
       must_be_positive: "は0より大きい数値である必要があります"
+      max_size_error: "のサイズは%{max_size}までです"
+      min_size_error: "ファイルが空です"
+      processing_error: "を処理できませんでした。画像ファイルか確認してください"
       content_required: "は必須です"
-      event_time_must_be_tomorrow_or_later: "は明日以降の日時である必要があります"
   activerecord:
     models:
       card: "カード"
@@ -136,6 +175,7 @@ ja:
     attributes:
       card:
         event_time_size: "開催日時のサイズ"
+        font_scale: "文字サイズ"
         event_time_color: "開催日時の色"
         event_time_align: "開催日時の配置"
         title_size: "タイトルのサイズ"
@@ -149,6 +189,7 @@ ja:
         address_detail: "住所の詳細"
       card_picture:
         alt: "画像の説明"
+        picture: "画像"
       notice:
         title: "タイトル"
         content: "内容"
@@ -166,3 +207,12 @@ ja:
         longitude: "経度"
       gallery_picture:
         alt: "写真の説明"
+        picture: "画像"
+  number:
+    human:
+      storage_units:
+        format: "%n%u"
+        units:
+          byte: "B"
+          kb: "KB"
+          mb: "MB"

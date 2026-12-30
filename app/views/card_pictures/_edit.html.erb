@@ -8,10 +8,7 @@
     <%= render "card_blocks/toggle", block: local_assigns[:block] || (card_picture.card_block if card_picture.persisted?) %>
     <span class="fw-bold"><%=t(:'activerecord.models.card_picture') %></span>
 
-    <span>
-      <i class="bi bi-eye-fill" data-collapse-icon-target="openIcon"></i>
-      <i class="bi bi-eye-slash-fill d-none" data-collapse-icon-target="closeIcon"></i>
-    </span>
+    <%= render "card_blocks/actions", block: local_assigns[:block] || (card_picture.card_block if card_picture.persisted?) %>
   </div>
 
   <div class="card-body" data-collapse-icon-target="body">

@@ -2,8 +2,14 @@
 
 one:
   title: MyString
-  event_day: 2026-03-22 15:02:26
+  event_time: 2026-03-22 15:02:26
+  place: MyString
+  zipcode: "00000"
+  address: MyString
 
 two:
   title: MyString
-  event_day: 2026-03-22 15:02:26
+  event_time: 2026-03-22 15:02:26
+  place: MyString
+  zipcode: "00000"
+  address: MyString

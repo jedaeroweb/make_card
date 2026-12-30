@@ -8,14 +8,11 @@
     <%= render "card_blocks/toggle", block: local_assigns[:block] || (notice.card_block if notice.persisted?) %>
     <span class="fw-bold"><%= t("blocks.notice") %></span>
 
-    <span>
-      <i class="bi bi-eye-fill" data-collapse-icon-target="openIcon"></i>
-      <i class="bi bi-eye-slash-fill d-none" data-collapse-icon-target="closeIcon"></i>
-    </span>
+    <%= render "card_blocks/actions", block: local_assigns[:block] || (notice.card_block if notice.persisted?) %>
   </div>
 
   <div class="card-body" data-collapse-icon-target="body">
-    <%= form_with model: notice, local: false do |f| %>
+    <%= form_with model: notice, local: false, namespace: dom_id(notice) do |f| %>
       <% if notice.errors.any? %>
         <div class="alert alert-danger mb-3">
           <h6 class="fw-bold mb-2"><%= t("common.error_count", count: notice.errors.count) %></h6>

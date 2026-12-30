@@ -23,9 +23,9 @@
 
         <div class="site-language-options">
           <% I18n.available_locales.each do |locale| %>
-            <%= link_to url_for(locale: locale),
+            <%= link_to language_path(locale),
                         class: "site-language-option #{'active' if I18n.locale == locale}",
-                        lang: locale do %>
+                        lang: locale, hreflang: locale, data: { turbo: false } do %>
               <span class="fi fi-<%= locale_flag(locale) %> site-language-flag" aria-hidden="true"></span>
               <span><%= locale_label(locale) %></span>
             <% end %>
@@ -34,9 +34,6 @@
       </details>
     </div>
 
-    <address class="site-footer-address">
-      <a href="https://www.jedaeroweb.co.kr" target="_blank" rel="noopener noreferrer">Jedaeroweb</a>
-      <span class="mx-2">|</span>Copyleft © 2020 Jedaeroweb. All wrongs reserved.
-    </address>
+    <%= render "layouts/address" %>
   </div>
 </footer>

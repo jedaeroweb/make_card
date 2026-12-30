@@ -1,6 +1,6 @@
-<%# 켜고 끄면 바로 저장되는 스위치. url 이 없으면(아직 저장 전) 비활성 상태로 보여준다 %>
+<%# 누르면 바로 저장되는 눈(사용)/눈x(비사용) 아이콘 스위치. url 이 없으면(아직 저장 전) 비활성 상태로 보여준다 %>
 <div
-  class="form-check form-switch mb-0"
+  class="eye-switch"
   data-controller="block-toggle"
   data-action="click->block-toggle#stop"
   data-block-toggle-url-value="<%= url %>"
@@ -8,7 +8,7 @@
   data-block-toggle-off-label-value="<%= off_label %>"
 >
   <input
-    class="form-check-input"
+    class="eye-switch-input visually-hidden"
     type="checkbox"
     role="switch"
     id="<%= id %>"
@@ -17,5 +17,9 @@
     data-block-toggle-target="input"
     data-action="change->block-toggle#toggle"
   >
-  <label class="form-check-label" for="<%= id %>" data-block-toggle-target="label"><%= enabled ? on_label : off_label %></label>
+  <label class="eye-switch-label" for="<%= id %>" title="<%= enabled ? on_label : off_label %>" data-block-toggle-target="label">
+    <i class="bi bi-eye-fill eye-switch-on" aria-hidden="true"></i>
+    <i class="bi bi-eye-slash-fill eye-switch-off" aria-hidden="true"></i>
+    <span class="visually-hidden"><%= on_label %></span>
+  </label>
 </div>

@@ -1,5 +1,5 @@
 class CardsController < ApplicationController
-  before_action :set_card, only: %i[show edit update destroy sort_blocks sort_main update_main update_main_field]
+  before_action :set_card, only: %i[show edit update destroy sort_blocks sort_main update_main update_main_field main_spacing style]
 
   def index
     @cards = Card.order(created_at: :desc)
@@ -86,6 +86,30 @@ class CardsController < ApplicationController
     end
   end
 
+  def main_spacing
+    @card.main_spacing = SectionSpacing.overrides(params.permit(*SectionSpacing::KEYS), @card.section_spacing)
+    @card.save!(validate: false)
+
+    head :no_content
+  end
+
+  # 카드 전체 스타일. "초기화"는 기본 모양으로 돌리고, "모든 영역에 똑같이 적용"은 영역마다 정한 여백을 지운다
+  def style
+    values = params.require(:card).permit(:background_color, :text_color, :font_family, :font_scale, section_spacing: SectionSpacing::KEYS)
+    values[:section_spacing] = SectionSpacing.clean(values[:section_spacing]) if values.key?(:section_spacing)
+    values = { background_color: nil, text_color: nil, font_family: nil, font_scale: 100, section_spacing: {} } if params[:reset]
+    @spacing_cleared = params[:apply_all].present?
+    values[:main_spacing] = {} if @spacing_cleared
+    saved = Card.transaction do
+      @card.update(values) && (@spacing_cleared ? @card.card_blocks.each { |block| block.update!(spacing: {}) } : true)
+    end
+
+    respond_to do |format|
+      format.turbo_stream { render :style, status: saved ? :ok : :unprocessable_content }
+      format.html { redirect_to edit_card_path(@card) }
+    end
+  end
+
   def destroy
     @card.destroy
     redirect_to cards_path, notice: t("flash.card_deleted")
@@ -95,68 +119,11 @@ class CardsController < ApplicationController
 
   # 편집 화면에 필요한 값. 저장에 실패해 다시 그릴 때도 쓴다
   def prepare_edit
-    existing_types = @card.card_blocks.pluck(:blockable_type)
-
-    @new_card_picture = CardPicture.new unless existing_types.include?("CardPicture")
-    create_notice_block_for(@card)  unless existing_types.include?("Notice")
-    create_gallery_block_for(@card) unless existing_types.include?("Gallery")
-    create_map_block_for(@card)     unless existing_types.include?("Map")
-
     @card.card_blocks.reset
     ActiveRecord::Associations::Preloader.new(records: @card.card_blocks.to_a, associations: :blockable).call
 
     # 저장하지 못한 값(빈 일시 등)이 아니라 저장되어 있는 카드를 미리보기에 보여준다
     @preview_card = @card.errors.any? ? Card.find(@card.id) : @card
-  end
-
-  def create_gallery_block_for(card)
-    gallery = Gallery.create!(title: t("defaults.gallery_title"))
-    card.card_blocks.create!(
-      blockable: gallery,
-      position: next_position(card)
-    )
-    gallery
-  end
-
-  def create_notice_block_for(card)
-    content_html = ApplicationController.helpers.simple_format(t("defaults.notice_body"))
-
-    notice = Notice.create!(
-      title: t("defaults.notice_title"),
-      content: content_html,
-      title_color: "#333333",
-      content_color: "#333333"
-    )
-
-    card.card_blocks.create!(
-      blockable: notice,
-      position: next_position(card)
-    )
-    notice
-  end
-
-  def create_map_block_for(card)
-    map = Map.create!(title: t("defaults.map_title"))
-    card.card_blocks.create!(
-      blockable: map,
-      position: next_position(card)
-    )
-    map
-  end
-
-  def build_card_picture_block_for(card)
-    card_picture = card.card_pictures.build
-
-    card.card_blocks.build(
-      blockable: card_picture,
-      position: next_position(card)
-    )
-
-    card_picture
-  end
-
-  def next_position(card)
-    (card.card_blocks.maximum(:position) || 0) + 1
   end
 
   def set_card

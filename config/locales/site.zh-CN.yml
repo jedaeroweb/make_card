@@ -1,5 +1,9 @@
 zh-CN:
   common:
+    top: "上"
+    bottom: "下"
+    add: "添加"
+    close: "关闭"
     reorder: "调整顺序(拖动或使用上下方向键)"
     apply: "应用"
     use: "使用"
@@ -11,6 +15,10 @@ zh-CN:
     next: "下一步"
     upload_image: "上传图片"
     select_multiple: "可多选"
+    image_size_limit: "每张图片最大可上传 %{max}。"
+    uploading_images: "正在上传 %{count} 张图片…"
+    undo_delete: "取消删除"
+    delete_on_apply: "点击应用后将被删除。"
     error_count: "%{count} 个错误"
     left: "左"
     center: "居中"
@@ -49,10 +57,38 @@ zh-CN:
         address: "地址"
       submit: "创建卡片"
       not_entered: "未输入"
+      past_event_time: "该日期和时间已过，但仍可以创建卡片。"
     edit:
       view_actual: "查看实际页面"
       event_time_style: "活动时间样式"
       main: "主页"
+      choose_section: "请选择要添加的内容"
+      confirm_delete_section: "要删除此部分吗？其中的内容和已上传的图片也会一并删除，且无法恢复。"
+    style:
+      title: "样式"
+      background_color: "背景颜色"
+      text_color: "文字颜色"
+      font_family: "字体"
+      font_scale: "字号"
+      font_scale_help: "卡片上的所有文字按相同比例缩放，默认为 100%。"
+      help: "应用于整张卡片。单独设置过颜色的文字保持不变。"
+      section_spacing: "部分间距"
+      section_spacing_help: "应用于所有部分。在预览中单独修改过的值保持不变。"
+      apply_all: "统一应用于所有部分"
+      confirm_apply_all: "要清除各部分单独设置的间距，并统一使用这些值吗？"
+      fonts:
+        default: "默认"
+      font_groups:
+        gothic: "黑体"
+        serif: "宋体"
+        handwriting: "手写体"
+        display: "标题·个性"
+    spacing:
+      title: "间距设置"
+      margin: "外边距 (margin)"
+      padding: "内边距 (padding)"
+      reset: "重置"
+      failed: "保存失败，请重试。"
     show:
       event_time: "活动时间"
   placeholders:
@@ -89,11 +125,15 @@ zh-CN:
     confirm_delete: "要删除吗？"
   card_pictures:
     uploaded_image: "已上传图片"
-    confirm_delete: "要删除这张图片吗？"
     empty: "尚未上传图片。"
   gallery_pictures:
     no_image: "没有图片"
-    confirm_delete: "要删除这张图片吗？"
+    move: "调整图片顺序"
+    sort_hint: "拖动图片可调整顺序，点击应用后生效。"
+    unpick: "取消选择"
+    upload_on_apply: "点击应用后将上传。"
+    limit: "最多 %{max} 张"
+    over_limit: "每个相册最多可上传 %{max} 张图片，请减少 %{over} 张。"
   flash:
     card_created: "卡片已创建。"
     card_updated: "卡片已修改。"
@@ -101,10 +141,7 @@ zh-CN:
     gallery_created: "相册已创建。"
     saved: "已保存。"
     deleted: "已删除。"
-    image_uploaded: "图片已上传。"
     image_updated: "图片已修改。"
-    image_deleted: "图片已删除。"
-    image_upload_failed: "图片上传失败。"
   defaults:
     gallery_title: "相册"
     notice_title: "诚挚邀请"
@@ -123,8 +160,10 @@ zh-CN:
     messages:
       invalid_html_color: "必须是有效的 HTML 颜色值"
       must_be_positive: "必须大于 0"
+      max_size_error: "大小不能超过 %{max_size}"
+      min_size_error: "文件为空"
+      processing_error: "无法处理，请确认是否为图片文件"
       content_required: "不能为空"
-      event_time_must_be_tomorrow_or_later: "必须为明天或之后"
   activerecord:
     models:
       card: "卡片"
@@ -136,6 +175,7 @@ zh-CN:
     attributes:
       card:
         event_time_size: "活动时间大小"
+        font_scale: "字号"
         event_time_color: "活动时间颜色"
         event_time_align: "活动时间对齐"
         title_size: "标题大小"
@@ -149,6 +189,7 @@ zh-CN:
         address_detail: "详细地址"
       card_picture:
         alt: "图片说明"
+        picture: "图片"
       notice:
         title: "标题"
         content: "内容"
@@ -166,3 +207,12 @@ zh-CN:
         longitude: "经度"
       gallery_picture:
         alt: "照片说明"
+        picture: "图片"
+  number:
+    human:
+      storage_units:
+        format: "%n%u"
+        units:
+          byte: "B"
+          kb: "KB"
+          mb: "MB"

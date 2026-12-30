@@ -1,9 +1,25 @@
 <%= turbo_stream.replace dom_id(@gallery, :title) do %>
   <h2 id="<%= dom_id(@gallery, :title) %>" style="
-  <%= "color: #{@gallery.title_color};" if @gallery.title_color.present? %>
-    <%= "font-size: #{@gallery.title_size}px;" if @gallery.title_size.present? %>
+  <%= "color: #{card_text_color(@gallery.title_color)};" if @gallery.title_color.present? %>
+    <%= "font-size: #{card_font_size(@gallery.title_size)};" if @gallery.title_size.present? %>
     <%= "text-align: #{@gallery.title_align};" if @gallery.title_align.present? %>
   ">
     <%= @gallery.title %>
   </h2>
+<% end %>
+
+<%= turbo_stream.update dom_id(@gallery, :form_errors) do %>
+  <%= render "gallery_pictures/errors", messages: @upload_errors if @upload_errors.any? %>
+<% end %>
+
+<%= turbo_stream.update dom_id(@gallery, :upload_form) do %>
+  <%= render "gallery_pictures/upload_form", gallery: @gallery %>
+<% end %>
+
+<%= turbo_stream.update dom_id(@gallery, :pictures_list) do %>
+  <%= render @gallery.gallery_pictures %>
+<% end %>
+
+<%= turbo_stream.replace dom_id(@gallery, :display_list) do %>
+  <%= render "gallery_pictures/display_list", gallery: @gallery %>
 <% end %>

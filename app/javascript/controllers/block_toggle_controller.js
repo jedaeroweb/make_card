@@ -38,7 +38,8 @@ export default class extends Controller {
         }
     }
 
+    // 아이콘은 체크 상태에 따라 CSS 가 바꾸고, 여기서는 툴팁만 맞춘다
     syncLabel(enabled) {
-        this.labelTarget.textContent = enabled ? this.onLabelValue : this.offLabelValue
+        this.labelTarget.title = enabled ? this.onLabelValue : this.offLabelValue
     }
 }

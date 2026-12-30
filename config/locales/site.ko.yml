@@ -1,5 +1,9 @@
 ko:
   common:
+    top: "위"
+    bottom: "아래"
+    add: "추가"
+    close: "닫기"
     reorder: "순서 변경 (끌거나 위/아래 화살표 키)"
     apply: "적용"
     use: "사용"
@@ -11,6 +15,10 @@ ko:
     next: "다음"
     upload_image: "이미지 업로드"
     select_multiple: "여러 장 선택 가능"
+    image_size_limit: "이미지 한 장에 %{max}까지 올릴 수 있습니다."
+    uploading_images: "이미지 %{count}장을 올리는 중입니다…"
+    undo_delete: "삭제 취소"
+    delete_on_apply: "적용을 누르면 삭제됩니다."
     error_count: "오류 %{count}개"
     left: "왼쪽"
     center: "가운데"
@@ -49,10 +57,38 @@ ko:
         address: "주소"
       submit: "카드 만들기"
       not_entered: "미입력"
+      past_event_time: "이미 지난 일시예요. 이대로도 카드를 만들 수 있어요."
     edit:
       view_actual: "실제 화면 보기"
       event_time_style: "행사 일시 스타일"
       main: "메인"
+      choose_section: "추가할 요소를 선택하세요"
+      confirm_delete_section: "이 영역을 삭제할까요? 입력한 내용과 올린 이미지도 함께 지워지고 되돌릴 수 없습니다."
+    style:
+      title: "스타일"
+      background_color: "배경색"
+      text_color: "글자색"
+      font_family: "글꼴"
+      font_scale: "글자 크기"
+      font_scale_help: "카드의 모든 글자가 같은 비율로 커지거나 작아집니다. 100%가 기본입니다."
+      help: "카드 전체에 적용됩니다. 제목처럼 색을 따로 정한 글자는 그대로 유지됩니다."
+      section_spacing: "영역 여백"
+      section_spacing_help: "모든 영역에 적용됩니다. 미리보기에서 영역을 눌러 따로 바꾼 값은 그대로 유지됩니다."
+      apply_all: "모든 영역에 똑같이 적용"
+      confirm_apply_all: "영역마다 따로 바꾼 여백을 모두 지우고 이 값으로 맞출까요?"
+      fonts:
+        default: "기본"
+      font_groups:
+        gothic: "고딕"
+        serif: "명조"
+        handwriting: "손글씨"
+        display: "제목·개성"
+    spacing:
+      title: "여백 설정"
+      margin: "바깥 여백 (margin)"
+      padding: "안쪽 여백 (padding)"
+      reset: "초기화"
+      failed: "저장하지 못했습니다. 다시 시도해주세요."
     show:
       event_time: "이벤트 시간"
   placeholders:
@@ -89,11 +125,15 @@ ko:
     confirm_delete: "삭제할까요?"
   card_pictures:
     uploaded_image: "업로드 이미지"
-    confirm_delete: "이미지를 삭제할까요?"
     empty: "아직 업로드된 이미지가 없습니다."
   gallery_pictures:
     no_image: "이미지 없음"
-    confirm_delete: "이미지를 삭제할까요?"
+    move: "사진 순서 바꾸기"
+    sort_hint: "사진을 끌어 순서를 바꿀 수 있습니다. 적용을 누르면 반영됩니다."
+    unpick: "선택 취소"
+    upload_on_apply: "적용을 누르면 올라갑니다."
+    limit: "최대 %{max}장"
+    over_limit: "사진은 갤러리 하나에 최대 %{max}장까지 올릴 수 있습니다. %{over}장을 줄여주세요."
   flash:
     card_created: "카드가 생성되었습니다."
     card_updated: "카드가 수정되었습니다."
@@ -101,10 +141,7 @@ ko:
     gallery_created: "갤러리가 생성되었습니다."
     saved: "저장되었습니다."
     deleted: "삭제되었습니다."
-    image_uploaded: "이미지가 업로드되었습니다."
     image_updated: "이미지가 수정되었습니다."
-    image_deleted: "이미지가 삭제되었습니다."
-    image_upload_failed: "이미지 업로드에 실패했습니다."
   defaults:
     gallery_title: "갤러리"
     notice_title: "초대합니다"
@@ -122,8 +159,10 @@ ko:
     messages:
       invalid_html_color: "는 올바른 HTML 색상값이어야 합니다"
       must_be_positive: "는 0보다 큰 숫자여야 합니다"
+      max_size_error: "크기는 %{max_size}까지 올릴 수 있습니다"
+      min_size_error: "파일이 비어 있습니다"
+      processing_error: "파일을 처리하지 못했습니다. 이미지 파일인지 확인해주세요"
       content_required: "를 입력해주세요"
-      event_time_must_be_tomorrow_or_later: "내일 이후 날짜/시간만 선택할 수 있습니다."
   activerecord:
     models:
       card: "카드"
@@ -135,6 +174,7 @@ ko:
     attributes:
       card:
         event_time_size: "행사 일시 크기"
+        font_scale: "글자 크기"
         event_time_color: "행사 일시 색상"
         event_time_align: "행사 일시 정렬"
         title_size: "제목 크기"
@@ -148,6 +188,7 @@ ko:
         address_detail: "상세주소"
       card_picture:
         alt: "이미지 설명"
+        picture: "이미지"
       notice:
         title: "제목"
         content: "내용"
@@ -165,3 +206,12 @@ ko:
         longitude: "경도"
       gallery_picture:
         alt: "사진 설명"
+        picture: "이미지"
+  number:
+    human:
+      storage_units:
+        format: "%n%u"
+        units:
+          byte: "B"
+          kb: "KB"
+          mb: "MB"

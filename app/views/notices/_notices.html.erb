@@ -7,10 +7,7 @@
   >
     <span class="fw-bold"><%= notice.title.presence || t("notices.untitled") %></span>
 
-    <span>
-      <i class="bi bi-eye-fill" data-collapse-icon-target="openIcon"></i>
-      <i class="bi bi-eye-slash-fill d-none" data-collapse-icon-target="closeIcon"></i>
-    </span>
+    <span class="collapse-caret" aria-hidden="true"></span>
   </div>
 
   <div class="card-body" data-collapse-icon-target="body">

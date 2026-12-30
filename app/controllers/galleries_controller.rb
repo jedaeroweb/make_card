@@ -32,14 +32,26 @@ class GalleriesController < ApplicationController
   end
 
   def update
-    if @gallery.update(gallery_params)
+    over = @gallery.pictures_over_limit(params[:gallery_pictures], remove_ids: params[:remove_picture_ids])
+    @gallery.assign_attributes(gallery_params)
+
+    if over.zero? && @gallery.save
+      @gallery.edit_pictures(alts: picture_alts, remove_ids: params[:remove_picture_ids])
+      @upload_errors = @gallery.add_pictures(params[:gallery_pictures], order: params[:picture_order])
+
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to @gallery, notice: t("flash.saved") }
       end
     else
       respond_to do |format|
-        format.turbo_stream { render turbo_stream: turbo_stream.replace(dom_id(@gallery), partial: "form", locals: { gallery: @gallery }) }
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.update(
+            helpers.dom_id(@gallery, :form_errors),
+            partial: "gallery_pictures/errors",
+            locals: { messages: over.zero? ? @gallery.errors.full_messages : [helpers.gallery_over_limit_text(over)] }
+          ), status: :unprocessable_content
+        end
         format.html { render :edit }
       end
     end
@@ -58,6 +70,11 @@ class GalleriesController < ApplicationController
 
   def set_gallery
     @gallery = Gallery.find(params[:id])
+  end
+
+  # 사진 번호 => 설명
+  def picture_alts
+    params.fetch(:picture_alts, {}).permit!.to_h
   end
 
   def gallery_params

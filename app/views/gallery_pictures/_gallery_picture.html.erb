@@ -1,7 +1,10 @@
-<div id="<%= dom_id(gallery_picture) %>" class="col-6 col-md-4  mb-3">
+<div id="<%= dom_id(gallery_picture) %>" class="picture-edit-item col-6 col-md-4 mb-3">
   <div class="card h-100 shadow-sm">
+    <%= render "gallery_pictures/sort_handle", value: gallery_picture.id %>
     <% if gallery_picture.picture.present? && gallery_picture.picture.url.present? %>
-      <%= image_tag gallery_picture.picture.url,
+      <%= image_tag gallery_picture.picture.medium_thumb.url,
+                    alt: gallery_picture.alt.to_s,
+                    loading: "lazy",
                     class: "card-img-top img-fluid d-block w-100",
                     style: "height: 180px; object-fit: cover; background: #f8f9fa;" %>
     <% else %>
@@ -11,35 +14,16 @@
       </div>
     <% end %>
 
+    <%# 설명과 삭제 표시는 갤러리의 적용 버튼을 누를 때 함께 저장된다 %>
     <div class="card-body p-2">
-      <div style="font-size: 11px; color: #666; word-break: break-all;">
-        <%= form_with url: gallery_gallery_picture_path(gallery_picture.gallery, gallery_picture),
-                      method: :patch do %>
+      <%= text_field_tag "picture_alts[#{gallery_picture.id}]",
+                         gallery_picture.alt,
+                         id: dom_id(gallery_picture, :alt),
+                         class: "form-control",
+                         "aria-label": t("placeholders.photo_description"),
+                         placeholder: t("placeholders.photo_description") %>
 
-          <div class="input-group mb-3">
-            <%= text_field_tag :alt,
-                               gallery_picture.alt,
-                               class: "form-control",
-                               placeholder: t("placeholders.photo_description") %>
-
-            <%= submit_tag t("common.confirm"),
-                           class: "btn btn-outline-primary" %>
-          </div>
-
-        <% end %>
-      </div>
-
-      <div class="d-grid mt-2">
-        <%= button_to t("common.delete"),
-                      gallery_gallery_picture_path(gallery_picture.gallery, gallery_picture),
-                      method: :delete,
-                      form: {
-                        data: {
-                          turbo_confirm: t("gallery_pictures.confirm_delete")
-                        }
-                      },
-                      class: "btn btn-sm btn-outline-danger" %>
-      </div>
+      <%= render "shared/remove_toggle", name: "remove_picture_ids[]", value: gallery_picture.id, id: dom_id(gallery_picture, :remove) %>
     </div>
   </div>
 </div>

@@ -31,6 +31,76 @@ trix-toolbar .trix-button-group:not(:first-child) {
     margin-left: 0.5em;
 }
 
+/* 내용 편집기 버튼. Trix 기본 아이콘은 흐린 검은색이라 다크 모드에서 보이지 않는다 */
+trix-toolbar .trix-button-group {
+    background-color: var(--bs-tertiary-bg);
+    border-color: var(--bs-border-color);
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+trix-toolbar .trix-button {
+    border-bottom: 0;
+    color: var(--bs-body-color);
+}
+
+trix-toolbar .trix-button:not(:first-child) {
+    border-left-color: var(--bs-border-color);
+}
+
+trix-toolbar .trix-button--icon {
+    height: 2.25rem;
+    width: 2.75rem;
+}
+
+trix-toolbar .trix-button--icon::before {
+    background-size: 1.375rem;
+    opacity: 0.9;
+}
+
+[data-bs-theme="dark"] trix-toolbar .trix-button--icon::before {
+    filter: invert(1);
+}
+
+trix-toolbar .trix-button:hover:not(:disabled) {
+    background-color: var(--site-hover);
+}
+
+trix-toolbar .trix-button:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: -2px;
+}
+
+trix-toolbar .trix-button.trix-active,
+trix-toolbar .trix-button.trix-active:hover:not(:disabled) {
+    background-color: var(--bs-primary);
+    color: #ffffff;
+}
+
+trix-toolbar .trix-button--icon.trix-active::before {
+    filter: invert(1);
+}
+
+trix-toolbar .trix-button:disabled {
+    color: var(--bs-secondary-color);
+}
+
+trix-toolbar .trix-button--icon:disabled::before {
+    opacity: 0.35;
+}
+
+trix-toolbar .trix-dialog {
+    background-color: var(--bs-body-bg);
+    border-top-color: var(--bs-border-color);
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.3);
+}
+
+trix-toolbar .trix-input--dialog {
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
+}
+
 .transition-icon {
     transition: transform 0.25s ease;
 }
@@ -43,15 +113,16 @@ trix-toolbar .trix-button-group:not(:first-child) {
     --site-surface: #ffffff;
     --site-border: #e2e8f0;
     --site-text: #0f172a;
-    --site-muted: #64748b;
+    --site-muted: #475569;
     --site-footer-link: #334155;
-    --site-brand: #facc15;
-    --site-accent: #0284c7;
+    --site-brand: #a16207;
+    --site-accent: #0369a1;
     --site-hover: rgb(15 23 42 / 0.06);
     --site-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 [data-bs-theme="dark"] {
+    --site-brand: #facc15;
     --site-bg: #18181b;
     --site-surface: #27272a;
     --site-border: #3f3f46;
@@ -320,6 +391,38 @@ trix-toolbar .trix-button-group:not(:first-child) {
     color: var(--site-accent);
 }
 
+.site-footer-divider {
+    margin: 0 0.5rem;
+}
+
+/* 카드 틀. 배경색·글자색·글꼴은 cards/_style 이 덮어쓴다 */
+.card-frame {
+    background: var(--card-background, #ffffff);
+    border: 1px solid #cccccc;
+    border-radius: 30px;
+    box-sizing: border-box;
+    color: var(--card-text, #212529);
+    margin: 2rem auto;
+    max-width: 420px;
+    padding: 10px;
+    width: 100%;
+}
+
+/* 카드 맨 아래 제작사 표시. 카드는 사이트의 다크 모드를 따르지 않으므로 밝은 화면 색을 쓴다 */
+.card-credit {
+    --site-accent: #0369a1;
+    --site-footer-link: var(--card-muted, #334155);
+    --site-muted: var(--card-muted, #64748b);
+    border-top: 1px solid #e2e8f0;
+    margin-top: 1rem;
+    padding: 0.75rem 0;
+}
+
+.card-credit .site-footer-address {
+    font-size: 0.75rem;
+    text-align: center;
+}
+
 .site-brand:focus-visible,
 .site-nav-link:focus-visible,
 .site-menu-button:focus-visible,
@@ -410,12 +513,8 @@ trix-toolbar .trix-button-group:not(:first-child) {
     color: #60a5fa;
 }
 
-.date-picker-day:hover:not(:disabled) {
+.date-picker-day:hover {
     background-color: var(--site-hover);
-}
-
-.date-picker-day:disabled {
-    opacity: 0.35;
 }
 
 .date-picker .date-picker-day.is-selected,
@@ -505,6 +604,417 @@ trix-toolbar .trix-button-group:not(:first-child) {
     outline: 2px solid var(--site-accent);
 }
 
+/* 사용(눈)/비사용(눈x) 스위치 */
+.eye-switch {
+    position: relative;
+}
+
+.eye-switch-label {
+    border-radius: 0.25rem;
+    color: var(--site-text);
+    cursor: pointer;
+    display: block;
+    font-size: 1.125rem;
+    line-height: 1;
+    padding: 0.25rem;
+}
+
+.eye-switch-input:not(:checked) + .eye-switch-label {
+    color: var(--site-muted);
+}
+
+.eye-switch-input:checked + .eye-switch-label .eye-switch-off,
+.eye-switch-input:not(:checked) + .eye-switch-label .eye-switch-on {
+    display: none;
+}
+
+.eye-switch-label:hover {
+    background-color: var(--site-hover);
+}
+
+.eye-switch-input:focus-visible + .eye-switch-label {
+    outline: 2px solid var(--site-accent);
+}
+
+.eye-switch-input:disabled + .eye-switch-label {
+    cursor: default;
+    opacity: 0.5;
+}
+
+/* 접기/펼치기 화살표: 접히면 아래, 펴지면 위를 가리킨다 */
+.collapse-caret {
+    border-bottom: 2px solid var(--bs-secondary-color);
+    border-right: 2px solid var(--bs-secondary-color);
+    flex: none;
+    height: 0.6rem;
+    margin-right: 0.25rem;
+    transform: rotate(-135deg);
+    transition: transform 0.15s;
+    width: 0.6rem;
+}
+
+.card-header:has(+ .card-body.d-none) .collapse-caret {
+    transform: rotate(45deg);
+}
+
+/* 영역 공통 여백. 값은 cards/_style 이 정하고, 바깥 div 가 margin, 안쪽 div 가 padding 이다 */
+.card-section {
+    padding: var(--section-margin-top, 0) var(--section-margin-right, 0) var(--section-margin-bottom, 0) var(--section-margin-left, 0);
+}
+
+.card-section-box {
+    padding: var(--section-padding-top, 0) var(--section-padding-right, 0) var(--section-padding-bottom, 0) var(--section-padding-left, 0);
+}
+
+/* 스타일 섹션의 공통 여백 입력칸 */
+.spacing-columns {
+    column-gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+/* 미리보기의 영역 표시와 여백 팝업 */
+#preview {
+    position: relative;
+}
+
+.card-section.is-editable {
+    cursor: pointer;
+}
+
+.is-editable > .card-section-box {
+    outline: 1px dashed #94a3b8;
+    position: relative;
+}
+
+.is-editable:hover > .card-section-box {
+    outline-color: #0284c7;
+}
+
+/* 고치는 동안 바깥 여백은 주황, 안쪽 여백은 초록으로 보여준다 */
+.is-editable.is-selected {
+    background-color: #fed7aa;
+}
+
+.is-editable.is-selected > .card-section-box {
+    background: linear-gradient(var(--card-background, #ffffff), var(--card-background, #ffffff)) content-box, #bbf7d0;
+    outline: 2px dashed #0284c7;
+}
+
+.card-section-button {
+    background-color: #0284c7;
+    border: 0;
+    border-radius: 0.25rem;
+    color: #ffffff;
+    font-size: 0.875rem;
+    line-height: 1;
+    opacity: 0;
+    padding: 0.25rem;
+    position: absolute;
+    right: 0.25rem;
+    top: 0.25rem;
+    z-index: 1001; /* 지도(Leaflet) 위 */
+}
+
+.is-editable:hover .card-section-button,
+.is-editable.is-selected .card-section-button,
+.card-section-button:focus-visible {
+    opacity: 1;
+}
+
+.spacing-panel {
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.3);
+    color: var(--bs-body-color);
+    padding: 1rem;
+    position: absolute;
+    width: 20rem;
+    z-index: 1030;
+}
+
+.spacing-group {
+    margin-bottom: 0.75rem;
+}
+
+.spacing-legend {
+    align-items: center;
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.spacing-legend::before {
+    background-color: #fed7aa;
+    border: 1px solid #fb923c;
+    border-radius: 0.2rem;
+    content: "";
+    height: 0.75rem;
+    width: 0.75rem;
+}
+
+.spacing-legend.is-padding::before {
+    background-color: #bbf7d0;
+    border-color: #4ade80;
+}
+
+.spacing-row {
+    align-items: center;
+    display: grid;
+    font-size: 0.875rem;
+    gap: 0.5rem;
+    grid-template-columns: 3.5rem 1fr 4.25rem auto;
+    margin-bottom: 0.25rem;
+}
+
+@media (max-width: 991.98px) {
+    .spacing-panel {
+        border-radius: 0.75rem 0.75rem 0 0;
+        bottom: 0;
+        left: 0;
+        max-height: 55vh;
+        overflow-y: auto;
+        position: fixed;
+        right: 0;
+        width: auto;
+    }
+}
+
+/* 섹션 삭제 */
+.block-delete {
+    background: transparent;
+    border: 0;
+    border-radius: 0.25rem;
+    color: var(--site-muted);
+    display: block;
+    line-height: 1;
+    padding: 0.25rem;
+}
+
+.block-delete:hover {
+    color: var(--bs-danger);
+}
+
+.block-delete:focus-visible {
+    outline: 2px solid var(--site-accent);
+}
+
+/* 추가할 요소 선택 팝업 */
+.block-add-options {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.block-add-option {
+    align-items: center;
+    background-color: transparent;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.75rem;
+    color: var(--bs-body-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.25rem 0.75rem;
+    width: 100%;
+}
+
+.block-add-option .bi {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.block-add-option:hover {
+    background-color: var(--site-hover);
+    border-color: var(--site-accent);
+}
+
+.block-add-option:focus-visible {
+    outline: 2px solid var(--site-accent);
+}
+
+.block-add-option:disabled {
+    opacity: 0.5;
+}
+
+/* 실제 카드 화면에는 Bootstrap 이 없으므로 이미지가 카드 폭을 넘지 않게 여기서 정한다 */
+.card-frame .picture-section img,
+.card-frame .gallery-section img {
+    border-radius: 0.375rem;
+    height: auto;
+    max-width: 100%;
+}
+
+/* 사진을 올리는 동안 갤러리 영역(.card) 전체를 덮는다 */
+.upload-overlay:not([hidden]) {
+    background: rgba(var(--bs-body-bg-rgb), 0.8);
+    border-radius: inherit;
+    cursor: progress;
+    display: grid;
+    inset: 0;
+    place-items: center;
+    position: absolute;
+    z-index: 5;
+}
+
+/* 영역이 화면보다 길어도 도는 표시가 보이는 곳에 머문다 */
+.upload-overlay-content {
+    bottom: 40vh;
+    padding: 1rem;
+    position: sticky;
+    text-align: center;
+    top: 40vh;
+}
+
+.upload-overlay .spinner-border {
+    height: 3rem;
+    width: 3rem;
+}
+
+/* 실제 카드에는 Bootstrap 이 없고 미리보기에는 있다. 두 화면이 똑같이 보이게 Bootstrap 의 기본 모양을 여기서도 정한다.
+   :where 는 우선순위를 높이지 않아, 글꼴·갤러리·본문(Trix) 등 따로 정한 스타일이 그대로 이긴다 */
+.card-frame {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    /* 크기를 따로 정한 글자에는 card_font_size 가 같은 비율을 곱한다 */
+    font-size: calc(1rem * var(--card-font-scale, 1));
+    line-height: 1.5;
+    /* 카드는 사이트의 다크 모드를 따르지 않으므로 링크도 밝은 화면 색을 쓴다 */
+    --bs-link-color-rgb: 13, 110, 253;
+    --bs-link-hover-color-rgb: 10, 88, 202;
+}
+
+:where(.card-frame) a {
+    color: rgb(var(--bs-link-color-rgb));
+}
+
+:where(.card-frame) a:hover {
+    color: rgb(var(--bs-link-hover-color-rgb));
+}
+
+:where(.card-frame) *,
+:where(.card-frame) *::before,
+:where(.card-frame) *::after {
+    box-sizing: border-box;
+}
+
+:where(.card-frame) :is(h1, h2) {
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+}
+
+:where(.card-frame) p,
+:where(.card-frame) address {
+    margin: 0 0 1rem;
+}
+
+:where(.card-frame) img {
+    vertical-align: middle;
+}
+
+/* 크기를 따로 정하지 않은 제목 */
+.card-frame h1:not(.trix-content *) {
+    font-size: calc(2.5rem * var(--card-font-scale, 1));
+}
+
+.card-frame h2:not(.trix-content *) {
+    font-size: calc(2rem * var(--card-font-scale, 1));
+}
+
+.font-scale-row {
+    align-items: center;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr 5rem auto;
+}
+
+/* 스타일 영역에서 고른 글꼴의 예시 문장 */
+.font-sample {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.375rem;
+    font-size: calc(1.5rem * var(--card-font-scale, 1));
+    line-height: 1.4;
+    margin-top: 0.5rem;
+    overflow-wrap: anywhere;
+    padding: 0.5rem 0.75rem;
+}
+
+/* 갤러리 사진 순서 바꾸기 */
+.picture-edit-item img,
+.picture-pending-item img {
+    cursor: grab;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.picture-sort-handle {
+    background: rgba(0, 0, 0, 0.6);
+    border: 0;
+    border-radius: 0.375rem;
+    color: #fff;
+    cursor: grab;
+    height: 2rem;
+    left: 0.5rem;
+    position: absolute;
+    top: 0.5rem;
+    touch-action: none;
+    width: 2rem;
+    z-index: 1;
+}
+
+.picture-sort-handle:focus-visible {
+    outline: 3px solid var(--site-accent);
+    outline-offset: 2px;
+}
+
+/* 옮길 사진이 두 장은 있어야 안내한다 */
+form:not(:has(.picture-edit-item ~ .picture-edit-item, .picture-edit-item ~ .picture-pending-item, .picture-pending-item ~ .picture-edit-item, .picture-pending-item ~ .picture-pending-item)) .picture-sort-hint {
+    display: none;
+}
+
+/* 골랐지만 아직 적용하지 않은 갤러리 사진 */
+.picture-pending-item .card {
+    border: 2px dashed var(--bs-primary);
+}
+
+/* 편집 화면에서 삭제로 표시한 사진. 적용을 누르면 지워진다 */
+.picture-edit-item img {
+    transition: opacity 0.15s;
+}
+
+.picture-edit-item:has(.btn-check:checked) img {
+    filter: grayscale(1);
+    opacity: 0.35;
+}
+
+.picture-edit-item:has(.btn-check:checked) .picture-edit-keep,
+.picture-edit-item:not(:has(.btn-check:checked)) .picture-edit-undo {
+    display: none;
+}
+
+/* 카드 사진 아래 설명 */
+.picture-caption {
+    color: var(--card-muted, #64748b);
+    font-size: 0.875em;
+    margin: 0.5rem 0 1rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* 미리보기에서 아직 올리지 않은 사진 자리 */
+.picture-empty {
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.5rem;
+    color: var(--card-muted, #64748b);
+    margin: 0.5rem 0;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
 /* 끄는 동안에는 헤더만 남겨 긴 블록 사이도 쉽게 옮긴다 */
 #block_forms.is-sorting .card-body {
     display: none;
@@ -567,4 +1077,207 @@ trix-toolbar .trix-button-group:not(:first-child) {
     --bs-btn-bg: #1c3f75;
     --bs-btn-border-color: #2f5fa8;
     --bs-btn-color: #dbe9ff;
+}
+
+/* 다크 모드에서 어두운 배경에 묻히는 Bootstrap 색을 밝게 바꾼다 (명암비 4.5:1 이상) */
+[data-bs-theme="dark"] .btn-outline-secondary {
+    --bs-btn-border-color: #8b949e;
+    --bs-btn-color: #dee2e6;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+    --bs-btn-border-color: #6ea8fe;
+    --bs-btn-color: #6ea8fe;
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+    --bs-btn-border-color: #ea868f;
+    --bs-btn-color: #ea868f;
+}
+
+[data-bs-theme="dark"] .text-danger,
+[data-bs-theme="dark"] .block-delete:hover {
+    color: #ea868f !important;
+}
+
+[data-bs-theme="dark"] .text-success {
+    color: #75b798 !important;
+}
+
+
+/* 홈, 사용법, 자주 묻는 질문 */
+.page {
+    margin: 0 auto;
+    max-width: 48rem;
+    overflow-wrap: anywhere;
+}
+
+/* 한국어만 낱말 단위로 줄을 바꾼다. 일본어와 중국어는 띄어쓰기가 없어 줄이 들쭉날쭉해진다 */
+.page:lang(ko) {
+    word-break: keep-all;
+}
+
+.page-wide {
+    max-width: 64rem;
+}
+
+.page-heading {
+    margin-bottom: 2.5rem;
+}
+
+.page-heading h1 {
+    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+    font-weight: 700;
+    text-wrap: balance;
+}
+
+.page-heading p {
+    color: var(--site-muted);
+    font-size: 1.125rem;
+    margin: 0;
+    max-width: 42rem;
+}
+
+.page-section {
+    margin-top: 3.5rem;
+}
+
+.page-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.page-icon {
+    color: var(--site-accent);
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+.home-features {
+    display: grid;
+    gap: 1.75rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.home-features li {
+    display: flex;
+    gap: 0.875rem;
+}
+
+.home-features h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.home-features p,
+.manual-step p,
+.faq-item p {
+    color: var(--site-muted);
+    margin: 0;
+}
+
+.home-steps {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.home-steps li::marker {
+    color: var(--site-accent);
+    font-weight: 700;
+}
+
+.faq-list {
+    border-top: 1px solid var(--site-border);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--site-border);
+}
+
+.faq-item summary {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    font-weight: 600;
+    gap: 1rem;
+    justify-content: space-between;
+    list-style: none;
+    padding: 1rem 0.25rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary:hover {
+    color: var(--site-accent);
+}
+
+.faq-item summary i {
+    transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary i {
+    transform: rotate(180deg);
+}
+
+.faq-item p {
+    padding: 0 0.25rem 1.25rem;
+}
+
+.manual-toc {
+    border-bottom: 1px solid var(--site-border);
+    border-top: 1px solid var(--site-border);
+    padding: 1rem 0;
+}
+
+.manual-toc ol {
+    columns: 2 14rem;
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.manual-toc li {
+    padding: 0.2rem 0;
+}
+
+.manual-step {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    scroll-margin-top: 1rem;
+}
+
+.manual-step h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+}
+
+.manual-step ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.manual-step li {
+    padding: 0.2rem 0;
+}
+
+.page-next {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-top: 3rem;
+}
+
+.page-next p {
+    margin: 0;
 }

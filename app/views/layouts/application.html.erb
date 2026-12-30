@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
-    <title>MakeCard</title>
+    <meta charset="utf-8">
+    <%= display_meta_tags(default_meta_tags) %>
+    <% if public_page %>
+    <meta name="robots" content="max-image-preview:large">
+    <% end %>
+    <%= yield :json_ld %>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">

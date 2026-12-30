@@ -28,7 +28,6 @@
       <%= f.datetime_field :event_time,
                            required: true,
                            class: "form-control form-control-lg #{'is-invalid' if card.errors[:event_time].any?}",
-                           min: Time.zone.tomorrow.beginning_of_day.strftime("%Y-%m-%dT%H:%M"),
                            data: {
                              wizard_target: "eventTimeInput",
                              wizard_required: "true",
@@ -45,7 +44,6 @@
           <button type="button"
                   class="btn btn-sm btn-outline-secondary"
                   aria-label="<%= t("common.previous") %>"
-                  data-date-picker-target="prevButton"
                   data-action="date-picker#prevMonth">
             <i class="bi bi-chevron-left"></i>
           </button>
@@ -71,6 +69,13 @@
                  value="12:00"
                  data-date-picker-target="time"
                  data-action="input->date-picker#updateInput">
+        </div>
+      </div>
+
+      <%# 지난 일시도 저장할 수 있고, 알려 주기만 한다 %>
+      <div role="status">
+        <div class="alert alert-warning small mt-2 mb-0 py-2" data-date-picker-target="pastWarning" hidden>
+          <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> <%= t("cards.wizard.past_event_time") %>
         </div>
       </div>
 

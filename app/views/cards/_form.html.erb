@@ -39,10 +39,8 @@
     <% when "event_time" %>
       <div class="mb-3">
         <%= f.label :event_time, class: "form-label" %>
-        <%# 저장된 일시가 이미 지났으면 그 값까지는 허용해야 브라우저가 제출을 막지 않는다 %>
         <%= f.datetime_field :event_time,
-                             class: "form-control form-control-lg #{'is-invalid' if card.errors[:event_time].any?}",
-                             min: [Time.zone.tomorrow.beginning_of_day, card.event_time_in_database].compact.min.strftime("%Y-%m-%dT%H:%M") %>
+                             class: "form-control form-control-lg #{'is-invalid' if card.errors[:event_time].any?}" %>
 
         <% if card.errors[:event_time].any? %>
           <div class="invalid-feedback d-block">

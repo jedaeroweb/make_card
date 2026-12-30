@@ -2,6 +2,9 @@
   <%= render "card_pictures/form", card: @card, card_picture: @card_picture %>
 <% end %>
 
-<%= turbo_stream.replace dom_id(@card_picture, :picture_show) do %>
-  <%= render "cards/picture", card: @card, picture: @card_picture %>
+<%# 저장에 실패하면 미리보기는 그대로 둔다 %>
+<% if @card_picture.errors.empty? %>
+<%= turbo_stream.replace dom_id(@card_picture.card_block, :preview) do %>
+  <%= render "cards/block", block: @card_picture.card_block, preview: true %>
+<% end %>
 <% end %>

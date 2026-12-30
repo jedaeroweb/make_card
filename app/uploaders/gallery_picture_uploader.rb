@@ -1,20 +1,13 @@
 class GalleryPictureUploader < CarrierWave::Uploader::Base
-  # Include RMagick or MiniMagick support:
-  include CarrierWave::RMagick
-  #include CarrierWave::MiniMagick
+  include WebpImage
+  include ImageSizeLimit
 
   storage :file
-  process convert: "jpg"
-
 
   # Override the directory where uploaded uploads will be stored.
   # This is a sensible default for uploaders that are meant to be mounted:
   def store_dir
     return "uploads/#{model.class.to_s.underscore}/#{model.id}"
-  end
-
-  def size_range
-    1.byte..5.megabytes
   end
 
   # Provide a default URL as a default if there hasn't been a file uploaded:
@@ -73,12 +66,11 @@ class GalleryPictureUploader < CarrierWave::Uploader::Base
                              .downcase
 
                          normalized = "file" if normalized.blank?
-                         ext = ".jpg" if ext.blank?
 
                          if Rails.env.production?
-                           "#{normalized}_#{secure_token}#{ext.downcase}"
+                           "#{normalized}_#{secure_token}#{EXTENSION}"
                          else
-                           "#{base}#{ext}" # 로컬은 한글 그대로
+                           "#{base}#{EXTENSION}" # 로컬은 한글 그대로
                          end
                        end
   end

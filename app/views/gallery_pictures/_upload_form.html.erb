@@ -1,6 +1,6 @@
 <% input_id = "#{dom_id(gallery)}_pictures_input" %>
 
-<div class="mb-3">
+<%= tag.div class: "mb-3", data: { controller: "file-size", file_size_max_value: ImageSizeLimit::MAX, file_size_text_value: image_size_limit_text } do %>
   <%= label_tag input_id, t("common.upload_image"), class: "form-label" %>
 
   <%= file_field_tag "gallery_pictures[]",
@@ -9,9 +9,10 @@
                      accept: "image/*",
                      class: "form-control",
                      data: {
-                       action: "change->gallery-upload#submit",
+                       action: "change->file-size#check change->gallery-upload#pick",
                        gallery_upload_target: "input"
                      } %>
 
-  <div class="form-text"><%= t("common.select_multiple") %></div>
-</div>
+  <div class="form-text"><%= t("common.select_multiple") %> · <%= t("gallery_pictures.limit", max: Gallery::MAX_PICTURES) %> · <%= image_size_limit_text %></div>
+  <div class="alert alert-danger mt-2 mb-0" role="alert" data-file-size-target="message" hidden></div>
+<% end %>

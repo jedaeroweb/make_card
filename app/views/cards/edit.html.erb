@@ -1,7 +1,8 @@
 <div class="py-5">
   <div class="row justify-content-center">
-  <section id="preview" class="col-12 col-lg-6 col-xl-5 col-xxl-4">
+  <section id="preview" data-controller="section-spacing" data-action="keydown.esc->section-spacing#close" class="col-12 col-lg-6 col-xl-5 col-xxl-4">
     <%= render 'show', card: @preview_card, preview: true %>
+    <%= render "cards/spacing_panel" %>
     <a
       href="<%= card_path(@card, preview: 1) %>"
       target="_blank"
@@ -15,19 +16,13 @@
     </a>
   </section>
   <section class="col-12 col-lg-6 col-xl-7 col-xxl-8">
+    <%= render "cards/style_section", card: @card %>
     <div id="block_forms" data-controller="block-sort" data-block-sort-url-value="<%= sort_blocks_card_path(@card) %>">
       <% @card.sections.each do |section| %>
-        <div data-block-sort-target="item" data-block-id="<%= section == :main ? "main" : section.id %>">
-          <% if section == :main %>
-            <%= render "cards/main_form", card: @card %>
-          <% else %>
-            <%= render "cards/block_form", block: section, card: @card %>
-          <% end %>
-        </div>
+        <%= render "cards/block_item", section: section, card: @card %>
       <% end %>
     </div>
-    <%# 사진은 업로드해야 블록이 생기므로 그 전에는 순서를 바꿀 수 없다 %>
-    <%= render "card_pictures/edit", card: @card, card_picture: @new_card_picture if @new_card_picture %>
+    <%= render "card_blocks/add", card: @card %>
   </section>
   </div>
 </div>

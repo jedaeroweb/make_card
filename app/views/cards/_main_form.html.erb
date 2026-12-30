@@ -16,10 +16,7 @@
     </div>
     <span class="fw-bold"><%= t("cards.edit.main") %></span>
 
-    <span>
-  <i class="bi bi-eye-fill" data-collapse-icon-target="openIcon"></i>
-  <i class="bi bi-eye-slash-fill d-none" data-collapse-icon-target="closeIcon"></i>
-</span>
+    <span class="collapse-caret" aria-hidden="true"></span>
   </div>
 
   <div class="card-body<%= ' d-none' unless card.errors.any? %>" data-collapse-icon-target="body">

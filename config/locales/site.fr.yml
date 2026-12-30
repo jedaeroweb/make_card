@@ -1,5 +1,9 @@
 fr:
   common:
+    top: "Haut"
+    bottom: "Bas"
+    add: "Ajouter"
+    close: "Fermer"
     reorder: "Réorganiser (glisser ou flèches haut/bas)"
     apply: "Appliquer"
     use: "Utiliser"
@@ -11,6 +15,10 @@ fr:
     next: "Suivant"
     upload_image: "Téléverser une image"
     select_multiple: "Vous pouvez sélectionner plusieurs images"
+    image_size_limit: "Chaque image peut faire jusqu'à %{max}."
+    uploading_images: "Téléversement des images en cours (%{count})…"
+    undo_delete: "Annuler la suppression"
+    delete_on_apply: "Sera supprimée lors de l'application."
     error_count: "%{count} erreur(s)"
     left: "Gauche"
     center: "Centre"
@@ -49,10 +57,38 @@ fr:
         address: "Adresse"
       submit: "Créer une carte"
       not_entered: "Non renseigné"
+      past_event_time: "Cette date est déjà passée. Vous pouvez quand même créer la carte."
     edit:
       view_actual: "Voir la carte réelle"
       event_time_style: "Style de la date"
       main: "Principal"
+      choose_section: "Choisissez une section à ajouter"
+      confirm_delete_section: "Supprimer cette section ? Son contenu et ses images seront définitivement supprimés."
+    style:
+      title: "Style"
+      background_color: "Couleur de fond"
+      text_color: "Couleur du texte"
+      font_family: "Police"
+      font_scale: "Taille du texte"
+      font_scale_help: "Agrandit ou réduit tout le texte de la carte dans la même proportion. 100 % par défaut."
+      help: "S'applique à toute la carte. Les textes ayant leur propre couleur la conservent."
+      section_spacing: "Espacement des sections"
+      section_spacing_help: "S'applique à toutes les sections. Les valeurs modifiées pour une section dans l'aperçu sont conservées."
+      apply_all: "Appliquer à toutes les sections"
+      confirm_apply_all: "Effacer les espacements propres à chaque section et utiliser ces valeurs partout ?"
+      fonts:
+        default: "Par défaut"
+      font_groups:
+        gothic: "Sans empattement"
+        serif: "Avec empattement"
+        handwriting: "Manuscrite"
+        display: "Titre"
+    spacing:
+      title: "Espacement"
+      margin: "Marge extérieure (margin)"
+      padding: "Marge intérieure (padding)"
+      reset: "Réinitialiser"
+      failed: "Échec de l'enregistrement. Veuillez réessayer."
     show:
       event_time: "Heure de l'événement"
   placeholders:
@@ -89,11 +125,15 @@ fr:
     confirm_delete: "Supprimer ?"
   card_pictures:
     uploaded_image: "Image téléversée"
-    confirm_delete: "Supprimer cette image ?"
     empty: "Aucune image téléversée pour le moment."
   gallery_pictures:
     no_image: "Aucune image"
-    confirm_delete: "Supprimer cette image ?"
+    move: "Déplacer l'image"
+    sort_hint: "Faites glisser les images pour les réordonner. L'ordre est enregistré lors de l'application."
+    unpick: "Désélectionner"
+    upload_on_apply: "Sera téléversée lors de l'application."
+    limit: "%{max} images maximum"
+    over_limit: "Une galerie peut contenir %{max} images maximum. Veuillez en retirer %{over}."
   flash:
     card_created: "Carte créée."
     card_updated: "Carte mise à jour."
@@ -101,10 +141,7 @@ fr:
     gallery_created: "Galerie créée."
     saved: "Enregistré."
     deleted: "Supprimé."
-    image_uploaded: "Image téléversée."
     image_updated: "Image mise à jour."
-    image_deleted: "Image supprimée."
-    image_upload_failed: "Échec du téléversement de l'image."
   defaults:
     gallery_title: "Galerie"
     notice_title: "Vous êtes invités"
@@ -122,8 +159,10 @@ fr:
     messages:
       invalid_html_color: "doit être une couleur HTML valide"
       must_be_positive: "doit être supérieur à 0"
+      max_size_error: "ne doit pas dépasser %{max_size}"
+      min_size_error: "est un fichier vide"
+      processing_error: "n'a pas pu être traitée. Vérifiez qu'il s'agit bien d'une image"
       content_required: "ne peut pas être vide"
-      event_time_must_be_tomorrow_or_later: "doit être demain ou plus tard"
   activerecord:
     models:
       card: "Carte"
@@ -135,6 +174,7 @@ fr:
     attributes:
       card:
         event_time_size: "Taille de la date"
+        font_scale: "Taille du texte"
         event_time_color: "Couleur de la date"
         event_time_align: "Alignement de la date"
         title_size: "Taille du titre"
@@ -148,6 +188,7 @@ fr:
         address_detail: "Complément d'adresse"
       card_picture:
         alt: "Description de l'image"
+        picture: "Image"
       notice:
         title: "Titre"
         content: "Message"
@@ -165,3 +206,12 @@ fr:
         longitude: "Longitude"
       gallery_picture:
         alt: "Description de la photo"
+        picture: "Image"
+  number:
+    human:
+      storage_units:
+        format: "%n %u"
+        units:
+          byte: "B"
+          kb: "KB"
+          mb: "MB"

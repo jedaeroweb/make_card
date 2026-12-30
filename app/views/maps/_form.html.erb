@@ -8,14 +8,11 @@
     <%= render "card_blocks/toggle", block: local_assigns[:block] || (map.card_block if map.persisted?) %>
     <span class="fw-bold"><%= t("blocks.map") %></span>
 
-    <span>
-      <i class="bi bi-eye-fill d-none" data-collapse-icon-target="openIcon"></i>
-      <i class="bi bi-eye-slash-fill" data-collapse-icon-target="closeIcon"></i>
-    </span>
+    <%= render "card_blocks/actions", block: local_assigns[:block] || (map.card_block if map.persisted?) %>
   </div>
 
   <div class="card-body d-none" data-collapse-icon-target="body">
-    <%= form_with model: map do |f| %>
+    <%= form_with model: map, namespace: dom_id(map) do |f| %>
       <% if map.errors.any? %>
         <div style="color:red; margin-bottom:16px;">
           <h3><%= t("common.error_count", count: map.errors.count) %></h3>

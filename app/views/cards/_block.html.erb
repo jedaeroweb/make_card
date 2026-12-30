@@ -1,14 +1,17 @@
 <div id="<%= dom_id(block, :preview) %>">
   <% if block.enabled? %>
-    <% case block.blockable_type %>
-    <% when "CardPicture" %>
-      <%= render "cards/picture", picture: block.blockable %>
-    <% when "Notice" %>
-      <%= render "cards/notice", notice: block.blockable %>
-    <% when "Gallery" %>
-      <%= render "cards/gallery", gallery: block.blockable %>
-    <% when "Map" %>
-      <%= render "cards/map", map: block.blockable, preview: local_assigns[:preview] %>
+    <%= render layout: "cards/section",
+               locals: { spacing: block.spacing, url: spacing_card_block_path(block), label: block_label(block.blockable_type), preview: local_assigns[:preview] } do %>
+      <% case block.blockable_type %>
+      <% when "CardPicture" %>
+        <%= render "cards/picture", picture: block.blockable, preview: local_assigns[:preview] %>
+      <% when "Notice" %>
+        <%= render "cards/notice", notice: block.blockable %>
+      <% when "Gallery" %>
+        <%= render "cards/gallery", gallery: block.blockable %>
+      <% when "Map" %>
+        <%= render "cards/map", map: block.blockable, preview: local_assigns[:preview] %>
+      <% end %>
     <% end %>
   <% end %>
 </div>
