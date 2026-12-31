@@ -1,0 +1,11 @@
+super_administrator:
+  title: 최고관리자
+  role: super_administrator
+
+administrator:
+  title: 카드관리자
+  role: administrator
+
+reader:
+  title: 열람자
+  role: reader

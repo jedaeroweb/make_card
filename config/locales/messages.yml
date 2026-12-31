@@ -1,0 +1,104 @@
+# 입력 오류, 페이지 넘김, 숫자 표기. 한국어는 ko.yml 에, 영어는 gem 에 들어 있다
+ja:
+  errors:
+    messages:
+      blank: "を入力してください"
+      taken: "はすでに使われています"
+      too_short: "は%{count}文字以上で入力してください"
+      too_long: "は%{count}文字以内で入力してください"
+      invalid: "が正しくありません"
+      inclusion: "は一覧にない値です"
+  views:
+    pagination:
+      first: "最初"
+      last: "最後"
+      previous: "前へ"
+      next: "次へ"
+      truncate: "&hellip;"
+  number:
+    format:
+      delimiter: ","
+      separator: "."
+zh-CN:
+  errors:
+    messages:
+      blank: "不能为空"
+      taken: "已被使用"
+      too_short: "至少需要%{count}个字符"
+      too_long: "不能超过%{count}个字符"
+      invalid: "不正确"
+      inclusion: "不在可选范围内"
+  views:
+    pagination:
+      first: "首页"
+      last: "末页"
+      previous: "上一页"
+      next: "下一页"
+      truncate: "&hellip;"
+  number:
+    format:
+      delimiter: ","
+      separator: "."
+de:
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "muss ausgefüllt werden"
+      taken: "ist bereits vergeben"
+      too_short: "muss mindestens %{count} Zeichen haben"
+      too_long: "darf höchstens %{count} Zeichen haben"
+      invalid: "ist ungültig"
+      inclusion: "ist kein gültiger Wert"
+  views:
+    pagination:
+      first: "Erste"
+      last: "Letzte"
+      previous: "Zurück"
+      next: "Weiter"
+      truncate: "&hellip;"
+  number:
+    format:
+      delimiter: "."
+      separator: ","
+es:
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "no puede estar en blanco"
+      taken: "ya está en uso"
+      too_short: "debe tener al menos %{count} caracteres"
+      too_long: "debe tener como máximo %{count} caracteres"
+      invalid: "no es válido"
+      inclusion: "no es un valor de la lista"
+  views:
+    pagination:
+      first: "Primera"
+      last: "Última"
+      previous: "Anterior"
+      next: "Siguiente"
+      truncate: "&hellip;"
+  number:
+    format:
+      delimiter: "."
+      separator: ","
+fr:
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "doit être rempli"
+      taken: "est déjà utilisé"
+      too_short: "doit comporter au moins %{count} caractères"
+      too_long: "doit comporter au plus %{count} caractères"
+      invalid: "n'est pas valide"
+      inclusion: "n'est pas une valeur de la liste"
+  views:
+    pagination:
+      first: "Première"
+      last: "Dernière"
+      previous: "Précédent"
+      next: "Suivant"
+      truncate: "&hellip;"
+  number:
+    format:
+      delimiter: " "
+      separator: ","

@@ -78,6 +78,17 @@
         <div class="form-text"><%= t("maps.help") %></div>
       </div>
 
+      <fieldset class="mb-3">
+        <legend class="form-label fs-6"><%= t("maps.links") %></legend>
+        <% Map::LINK_APPS.each do |app| %>
+          <div class="form-check form-switch">
+            <%= f.check_box "#{app}_link", class: "form-check-input", role: "switch" %>
+            <%= f.label "#{app}_link", t("maps.show_link", name: t("maps.#{app}")), class: "form-check-label" %>
+          </div>
+        <% end %>
+        <div class="form-text"><%= t("maps.links_help") %></div>
+      </fieldset>
+
       <div id="<%= dom_id(map, :status) %>" class="text-success small mb-2"></div>
       <%= f.submit t("common.apply"), class: "btn btn-primary" %>
     <% end %>

@@ -1,0 +1,22 @@
+<% content_for :title, t("admin.sessions.title") %>
+<div class="narrow">
+  <h1><%= t("admin.sessions.title") %></h1>
+  <%= render "layouts/admin/notice" %>
+  <div class="panel">
+    <%= form_with scope: :user, url: user_session_path, id: "sl_login_form", data: { turbo: false } do |f| %>
+      <div class="mb-3">
+        <%= f.label :email, Admin.human_attribute_name(:email), class: "form-label" %>
+        <%= f.email_field :email, autofocus: true, class: "form-control form-control-lg", required: true, autocomplete: "username" %>
+      </div>
+      <div class="mb-3">
+        <%= f.label :password, Admin.human_attribute_name(:password), class: "form-label" %>
+        <%= f.password_field :password, class: "form-control form-control-lg", required: true, autocomplete: "current-password" %>
+      </div>
+      <div class="form-check mb-3">
+        <%= f.check_box :remember_me, class: "form-check-input" %>
+        <%= f.label :remember_me, t("admin.sessions.remember_me"), class: "form-check-label" %>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg w-100"><%= t("admin.sessions.login") %></button>
+    <% end %>
+  </div>
+</div>

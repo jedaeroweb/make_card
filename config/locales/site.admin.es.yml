@@ -1,0 +1,96 @@
+es:
+  admin:
+    menu:
+      title: "Menú de administración"
+      home: "Panel"
+      cards: "Tarjetas"
+      admins: "Administradores"
+      admin_login_logs: "Historial de accesos"
+      profiles: "Mi cuenta"
+      site: "Ver el sitio"
+    sessions:
+      title: "Acceso de administrador"
+      login: "Iniciar sesión"
+      logout: "Cerrar sesión"
+      remember_me: "Mantener la sesión iniciada"
+      login_first: "Primero inicia sesión."
+      signed_out: "Has cerrado sesión."
+      invalid: "El correo o la contraseña no son correctos."
+      rate_limited: "Demasiados intentos de acceso. Inténtalo de nuevo más tarde."
+      blocked:
+        "R": "Esta cuenta es de una persona que ya no trabaja aquí."
+        "L": "Esta cuenta está de baja temporal."
+        deleted: "Esta cuenta se ha eliminado."
+    roles:
+      super_administrator: "Superadministrador"
+      administrator: "Administrador de tarjetas"
+      reader: "Lector"
+    role_hints:
+      super_administrator: "también gestiona las cuentas de administrador"
+      administrator: "ver, editar y eliminar tarjetas"
+      reader: "solo ver tarjetas"
+    statuses:
+      "H": "En activo"
+      "R": "Ya no trabaja"
+      "L": "De baja"
+    home:
+      total: "Todas las tarjetas"
+      today: "Creadas hoy"
+      week: "Últimos 7 días"
+      upcoming: "Próximos eventos"
+      recent: "Tarjetas recientes"
+      next_events: "Eventos más cercanos"
+    cards:
+      search_hint: "Buscar título, lugar, dirección"
+      open: "Ver"
+      info: "Datos de la tarjeta"
+      address: "Enlace para compartir"
+      preview: "Vista previa"
+      delete_confirm: "¿Eliminar la tarjeta «%{title}»? También se borran sus fotos y no se puede deshacer."
+    admins:
+      new: "Añadir administrador"
+      edit: "Editar administrador"
+      account: "Cuenta de acceso"
+      password_rule: "Usa al menos 8 caracteres."
+      password_keep: "Rellénalo solo para cambiarla, con al menos 8 caracteres."
+      status_hint: "Quien ya no trabaja o está de baja no puede iniciar sesión."
+      own_delete: "No puedes eliminarte a ti mismo."
+      deleted: "Se ha eliminado a %{name}."
+      delete_confirm: "¿Eliminar al administrador %{name}?"
+    profile:
+      new_password: "Nueva contraseña"
+      wrong_password: "La contraseña actual no es correcta."
+    login_logs:
+      time: "Fecha de acceso"
+    total: "%{count} en total"
+    per_page: "%{count} por página"
+    per_page_label: "Elementos por página"
+    empty: "Todavía no hay datos."
+    search: "Buscar"
+    manage: "Gestionar"
+    edit: "Editar"
+    list: "Volver a la lista"
+    save: "Guardar"
+    created_at: "Creada"
+    updated_at: "Modificada"
+  activerecord:
+    attributes:
+      admin:
+        name: "Nombre"
+        email: "Correo electrónico"
+        password: "Contraseña"
+        current_password: "Contraseña actual"
+        phone: "Teléfono"
+        role_id: "Rol"
+        status: "Estado"
+        registration_date: "Fecha de alta"
+    models:
+      admin: "Administrador"
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: "no se puede cambiar uno mismo"
+            status:
+              own: "no se puede cambiar uno mismo"

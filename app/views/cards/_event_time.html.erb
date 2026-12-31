@@ -1,0 +1,57 @@
+<%# 행사 일시. style 은 Card::EVENT_TIME_STYLES 중 하나, clock 이 false 면 시각을 넣지 않는다.
+    편집 화면의 예시는 시각까지 그려 두고 event-time-clock 을 숨겨 보여 준다 %>
+<%= tag.div class: "event-time is-#{style.dasherize}", style: css do %>
+  <% case style %>
+  <% when "basic" %>
+    <%= event_time_text(time, :date) %><% if clock %><span class="event-time-clock"> <%= event_time_spoken_clock(time) %></span><% end %>
+
+  <% when "text" %>
+    <%= event_time_text(time, :date) %> <%= event_time_text(time, :weekday) %><% if clock %><span class="event-time-clock"> <%= event_time_text(time, :time) %></span><% end %>
+
+  <% when "two_lines" %>
+    <div class="event-time-main"><%= event_time_text(time, :date) %></div>
+    <div><%= event_time_text(time, :weekday) %><% if clock %><span class="event-time-clock"> <%= event_time_text(time, :time) %></span><% end %></div>
+
+  <% when "dots" %>
+    <%# 화면 언어와 상관없이 영문으로 쓰는 모양 %>
+    <div class="event-time-main"><%= time.strftime("%Y. %m. %d") %></div>
+    <div class="event-time-sub"><%= time.strftime("%^a") %><% if clock %><span class="event-time-clock"> · <%= time.strftime("%p %-I:%M") %></span><% end %></div>
+
+  <% when "columns" %>
+    <div class="event-time-columns">
+      <span><%= event_time_text(time, :month) %></span>
+      <span class="event-time-main"><%= time.day %></span>
+      <span><%= event_time_text(time, :weekday) %></span>
+    </div>
+    <% if clock %><div class="event-time-clock"><%= event_time_text(time, :time) %></div><% end %>
+
+  <% when "calendar" %>
+    <table class="event-time-calendar">
+      <caption><%= event_time_text(time, :year_month) %></caption>
+      <thead><tr><% t("date.abbr_day_names").each do |name| %><th scope="col"><%= name %></th><% end %></tr></thead>
+      <tbody>
+        <% event_time_weeks(time).each do |week| %>
+          <tr><% week.each do |day| %><td><% if day == time.to_date %><strong class="event-time-day"><span><%= day.day %></span></strong><% else %><%= day&.day %><% end %></td><% end %></tr>
+        <% end %>
+      </tbody>
+    </table>
+    <div><%= event_time_text(time, :date) %> <%= event_time_text(time, :weekday) %><% if clock %><span class="event-time-clock"> <%= event_time_text(time, :time) %></span><% end %></div>
+
+  <% when "dday", "countdown" %>
+    <%# 숫자는 app/javascript/countdown.js 가 채운다. 시각을 숨기면 HTML 에도 넣지 않고 날짜로만 센다 %>
+    <%= tag.div data: { controller: "countdown", countdown: style, at: (time.iso8601 if clock), date: time.to_date.iso8601, time_zone: Time.zone.tzinfo.name } do %>
+      <% if style == "dday" %>
+        <div class="event-time-main" data-dday>D-DAY</div>
+      <% else %>
+        <div class="event-time-units" role="timer" data-units>
+          <% %w[days hours minutes seconds].each do |unit| %>
+            <% next if unit != "days" && !clock %>
+            <span class="event-time-unit<%= " event-time-clock" if unit != "days" %>"><b data-unit="<%= unit %>">0</b><small><%= t("cards.event_time.#{unit}") %></small></span>
+          <% end %>
+        </div>
+        <div class="event-time-main" data-started hidden><%= t("cards.event_time.started") %></div>
+      <% end %>
+    <% end %>
+    <div><%= event_time_text(time, :date) %> <%= event_time_text(time, :weekday) %><% if clock %><span class="event-time-clock"> <%= event_time_text(time, :time) %></span><% end %></div>
+  <% end %>
+<% end %>

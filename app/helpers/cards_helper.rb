@@ -2,6 +2,13 @@ module CardsHelper
   # 색상 입력칸은 비워 둘 수 없어, 고르지 않아도 저장되는 기본색
   DEFAULT_TEXT_COLORS = %w[#000000 #212529 #333333].freeze
 
+  MAP_APP_URLS = {
+    "kakao" => "https://map.kakao.com/",
+    "naver" => "https://map.naver.com/",
+    "google" => "https://www.google.com/maps",
+    "apple" => "https://maps.apple.com/"
+  }.freeze
+
   # 기본색 그대로인 글자는 스타일 섹션에서 정한 카드 글자색을 따른다
   def card_text_color(color)
     DEFAULT_TEXT_COLORS.include?(color.downcase) ? "var(--card-text, #{color})" : color
@@ -21,6 +28,26 @@ module CardsHelper
       ("font-size: #{card_font_size(size)};" if size),
       ("text-align: #{align};" if align)
     ].compact.join(" ").presence
+  end
+
+  def event_time_style(card)
+    card.event_time_style.presence || Card::EVENT_TIME_STYLES.first
+  end
+
+  # 화면 언어에 맞춘 날짜와 시각. part 는 cards.event_time.formats 의 이름
+  def event_time_text(time, part)
+    l(time, format: t("cards.event_time.formats.#{part}"))
+  end
+
+  # "오후 1시 5분"처럼 말하듯 쓴 시각. 정각이면 분을 쓰지 않는다
+  def event_time_spoken_clock(time)
+    event_time_text(time, time.min.zero? ? :spoken_hour : :spoken_time)
+  end
+
+  # 달력 모양에 쓰는 그 달의 주들. 다른 달의 날은 nil
+  def event_time_weeks(time)
+    first = time.to_date.beginning_of_month
+    [*Array.new(first.wday), *(first..first.end_of_month)].in_groups_of(7)
   end
 
   def block_label(type)
@@ -56,9 +83,39 @@ module CardsHelper
     return unless card.main_enabled?
 
     [
-      (card.event_time.strftime("%Y-%m-%d %H:%M") if card.main_field_visible?("event_time")),
+      ([event_time_text(card.event_time, :date), (event_time_spoken_clock(card.event_time) if card.event_time_clock?)].compact.join(" ") if card.main_field_visible?("event_time")),
       (card.place.presence if card.main_field_visible?("place"))
     ].compact.join(" · ").presence
+  end
+
+  # 보이기로 정한 지도 앱 버튼들: [[종류, 이름, 주소], ...]. 찍어 둔 위치, 카드 주소, 행사장명 순으로 찾아 열고,
+  # 모두 비어 있으면 지도 첫 화면을 연다
+  def map_links(map, card)
+    apps = Map::LINK_APPS.select { |app| map.public_send("#{app}_link?") }
+    return [] if apps.empty?
+
+    if map.latitude.present? && map.longitude.present?
+      point = "#{map.latitude},#{map.longitude}"
+      name = ERB::Util.url_encode((map.title.presence || t("defaults.map_title")).tr(",", " "))
+      paths = { "kakao" => "link/map/#{name},#{point}", "naver" => "p/search/#{point}",
+                "google" => "/search/?api=1&query=#{point}", "apple" => "?ll=#{point}&q=#{name}" }
+    elsif (query = card&.address.presence || card&.place.presence)
+      query = ERB::Util.url_encode(query)
+      paths = { "kakao" => "link/search/#{query}", "naver" => "p/search/#{query}",
+                "google" => "/search/?api=1&query=#{query}", "apple" => "?q=#{query}" }
+    end
+
+    apps.map { |app| [app, t("maps.#{app}"), "#{MAP_APP_URLS[app]}#{paths&.fetch(app)}"] }
+  end
+
+  def map_app_logo(app)
+    data = File.binread(Rails.root.join("app/assets/images/map_apps/#{app}.png"))
+    "data:image/png;base64,#{Base64.strict_encode64(data)}"
+  end
+
+  def qr_png_data_uri(text)
+    png = RQRCode::QRCode.new(text, level: :m).as_png(module_px_size: 12, border_modules: 4)
+    "data:image/png;base64,#{Base64.strict_encode64(png.to_blob)}"
   end
 
   def card_share_picture(card)

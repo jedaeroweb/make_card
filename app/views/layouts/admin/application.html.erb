@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <%= render "layouts/admin/head" %>
+</head>
+<body>
+<div class="admin-layout">
+  <%= render "layouts/admin/aside" %>
+  <div class="admin-body">
+    <%= render "layouts/admin/header" %>
+    <main class="sub-main">
+      <%= render "layouts/admin/notice" %>
+      <%= yield %>
+    </main>
+    <%= render "layouts/admin/footer" %>
+  </div>
+</div>
+</body>
+</html>

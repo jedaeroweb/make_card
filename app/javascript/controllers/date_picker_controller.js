@@ -20,8 +20,8 @@ export default class extends Controller {
         this.selectedKey = date || null
         if (time) this.timeTarget.value = time.slice(0, 5)
 
-        // 화살표 키로 이동할 때 기준이 되는 날짜
-        this.focusedKey = this.selectedKey || toKey(new Date())
+        // 처음 보여 줄 달과 화살표 키로 이동할 때 기준이 되는 날짜. 고른 날짜가 없으면 내일
+        this.focusedKey = this.selectedKey || toKey(addDays(new Date(), 1))
 
         this.inputTarget.classList.add("visually-hidden")
         this.inputTarget.tabIndex = -1

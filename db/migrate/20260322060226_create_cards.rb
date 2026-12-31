@@ -14,6 +14,9 @@ class CreateCards < ActiveRecord::Migration[7.1]
       t.integer :status, null: false, default: 0
       t.datetime :published_at
       t.timestamps
+      # 받는 사람에게 보내는 주소(/cards/토큰)에 숫자 id 대신 쓰는 난수 문자열
+      t.string :token, null: false
+      t.index :token, unique: true
     end
   end
 end

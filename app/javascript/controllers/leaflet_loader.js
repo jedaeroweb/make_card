@@ -25,5 +25,9 @@ export function loadLeaflet() {
     return leafletPromise
 }
 
+// 위치를 정하지 않았을 때 보여 줄 곳(서울시청). 내려받는 카드는 StaticMap 이 같은 값을 쓴다
+export const DEFAULT_CENTER = [37.5665, 126.9780]
+export const DEFAULT_ZOOM = 16
+
 export const TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
 export const TILE_OPTIONS = { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }

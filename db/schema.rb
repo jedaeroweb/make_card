@@ -49,6 +49,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_060000) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "admin_login_logs", force: :cascade do |t|
+    t.integer "admin_id", null: false
+    t.string "client_ip", limit: 45, null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_id"], name: "index_admin_login_logs_on_admin_id"
+  end
+
+  create_table "admins", force: :cascade do |t|
+    t.string "name", limit: 60, null: false
+    t.string "phone"
+    t.date "registration_date", null: false
+    t.string "status", limit: 1, default: "H", null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.check_constraint "status IN ('H', 'R', 'L')", name: "admins_status_check"
+  end
+
   create_table "bank_accounts", force: :cascade do |t|
     t.string "title"
     t.boolean "hidden", default: true, null: false
@@ -116,6 +136,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_060000) do
     t.string "font_family"
     t.json "section_spacing", default: {}, null: false
     t.integer "font_scale", default: 100, null: false
+    t.string "token", null: false
+    t.string "event_time_style"
+    t.boolean "event_time_clock", default: true, null: false
+    t.index ["token"], name: "index_cards_on_token", unique: true
     t.index ["user_id"], name: "index_cards_on_user_id"
   end
 
@@ -168,6 +192,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_060000) do
     t.boolean "enable", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "kakao_link", default: false, null: false
+    t.boolean "naver_link", default: false, null: false
+    t.boolean "google_link", default: false, null: false
+    t.boolean "apple_link", default: false, null: false
   end
 
   create_table "notice_links", force: :cascade do |t|
@@ -211,6 +239,37 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_060000) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "role_admins", force: :cascade do |t|
+    t.integer "role_id", null: false
+    t.integer "admin_id", null: false
+    t.index ["admin_id"], name: "index_role_admins_on_admin_id"
+    t.index ["role_id"], name: "index_role_admins_on_role_id"
+  end
+
+  create_table "roles", force: :cascade do |t|
+    t.string "title", limit: 60, null: false
+    t.string "role", limit: 60, null: false
+    t.boolean "enable", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "user_admins", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "admin_id", null: false
+    t.index ["admin_id"], name: "index_user_admins_on_admin_id"
+    t.index ["user_id"], name: "index_user_admins_on_user_id"
+  end
+
   create_table "user_pictures", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "picture", null: false
@@ -232,7 +291,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_060000) do
   create_table "users", force: :cascade do |t|
     t.string "email", limit: 200, null: false
     t.string "name"
-    t.string "encrypted_password", limit: 60, null: false
+    t.string "password_digest", limit: 60, null: false
     t.datetime "remember_created_at"
     t.integer "sign_in_count", default: 0
     t.datetime "current_sign_in_at"

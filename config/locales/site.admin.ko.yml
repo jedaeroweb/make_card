@@ -1,0 +1,96 @@
+ko:
+  admin:
+    menu:
+      title: "관리자 메뉴"
+      home: "대시보드"
+      cards: "카드"
+      admins: "관리자"
+      admin_login_logs: "로그인 기록"
+      profiles: "내 정보"
+      site: "사이트 보기"
+    sessions:
+      title: "관리자 로그인"
+      login: "로그인"
+      logout: "로그아웃"
+      remember_me: "로그인 상태 유지"
+      login_first: "로그인이 필요합니다."
+      signed_out: "로그아웃했습니다."
+      invalid: "이메일이나 비밀번호가 올바르지 않습니다."
+      rate_limited: "로그인을 너무 많이 시도했습니다. 잠시 후 다시 해주세요."
+      blocked:
+        "R": "퇴사 처리된 계정입니다."
+        "L": "휴직 중인 계정입니다."
+        deleted: "삭제된 계정입니다."
+    roles:
+      super_administrator: "최고관리자"
+      administrator: "카드관리자"
+      reader: "열람자"
+    role_hints:
+      super_administrator: "관리자 계정까지 관리"
+      administrator: "카드 보기, 수정, 삭제"
+      reader: "카드 보기만"
+    statuses:
+      "H": "재직"
+      "R": "퇴사"
+      "L": "휴직"
+    home:
+      total: "전체 카드"
+      today: "오늘 만든 카드"
+      week: "최근 7일"
+      upcoming: "다가오는 행사"
+      recent: "최근에 만든 카드"
+      next_events: "곧 열리는 행사"
+    cards:
+      search_hint: "제목, 장소, 주소 검색"
+      open: "보기"
+      info: "카드 정보"
+      address: "보내는 주소"
+      preview: "미리보기"
+      delete_confirm: "'%{title}' 카드를 삭제할까요? 사진까지 지워지고 되돌릴 수 없습니다."
+    admins:
+      new: "관리자 등록"
+      edit: "관리자 수정"
+      account: "로그인 계정"
+      password_rule: "8자 이상으로 입력해주세요."
+      password_keep: "바꿀 때만 8자 이상으로 입력해주세요."
+      status_hint: "퇴사, 휴직이면 로그인할 수 없습니다."
+      own_delete: "자기 자신은 삭제할 수 없습니다."
+      deleted: "%{name} 관리자를 삭제했습니다."
+      delete_confirm: "%{name} 관리자를 삭제할까요?"
+    profile:
+      new_password: "새 비밀번호"
+      wrong_password: "현재 비밀번호가 올바르지 않습니다."
+    login_logs:
+      time: "로그인 시각"
+    total: "전체 %{count}개"
+    per_page: "%{count}개씩"
+    per_page_label: "한 번에 볼 개수"
+    empty: "자료가 없습니다."
+    search: "검색"
+    manage: "관리"
+    edit: "수정"
+    list: "목록"
+    save: "저장"
+    created_at: "만든 때"
+    updated_at: "고친 때"
+  activerecord:
+    attributes:
+      admin:
+        name: "이름"
+        email: "이메일"
+        password: "비밀번호"
+        current_password: "현재 비밀번호"
+        phone: "전화번호"
+        role_id: "역할"
+        status: "상태"
+        registration_date: "등록일"
+    models:
+      admin: "관리자"
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: "은 스스로 바꿀 수 없습니다"
+            status:
+              own: "는 스스로 바꿀 수 없습니다"

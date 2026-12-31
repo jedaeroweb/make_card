@@ -1,1 +1,2 @@
 <%= render 'show', card: @card %>
+<%= render 'share', card: @card if params[:preview].present? %>

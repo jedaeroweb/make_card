@@ -2,7 +2,7 @@ class MapsController < ApplicationController
   before_action :set_map, only: %i[show edit update destroy]
 
   def search
-    @card =Card.find(params[:card_id])
+    @card = Card.find_shared(params[:card_id])
     render json: KakaoAddressService.search(@card.address)
   rescue => e
     render json: { error: e.message }, status: :unprocessable_entity
@@ -68,6 +68,6 @@ class MapsController < ApplicationController
   end
 
   def map_params
-    params.require(:map).permit(:title, :latitude, :longitude, :title_size, :title_color, :title_align, :content, :content_size, :content_color, :content_align)
+    params.require(:map).permit(:title, :latitude, :longitude, *Map::LINK_APPS.map { |app| :"#{app}_link" }, :title_size, :title_color, :title_align, :content, :content_size, :content_color, :content_align)
   end
 end

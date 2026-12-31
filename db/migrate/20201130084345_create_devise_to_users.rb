@@ -3,7 +3,7 @@ class CreateDeviseToUsers < ActiveRecord::Migration[7.1]
     create_table :users do |t|
       t.string :email, null:false, limit: 200
       t.string :name
-      t.string :encrypted_password, null: false, limit: 60
+      t.string :password_digest, null: false, limit: 60
 
       ## Recoverable
       # t.string   :reset_password_token, :limit=>150

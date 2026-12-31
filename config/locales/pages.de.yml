@@ -86,7 +86,7 @@ de:
         lead: "Prüfe, was deine Gäste sehen, und verschicke dann die Adresse."
         items:
           - "Klicke unter der Vorschau auf „Echte Karte ansehen“."
-          - "Kopiere die Adresse der geöffneten Seite und verschicke sie per Messenger oder SMS."
+          - "Klicke ganz unten auf der geöffneten Seite auf „Adresse kopieren“ und verschicke sie per Messenger oder SMS. Du kannst auch einen QR-Code herunterladen."
           - "Speichere die Adresse der Bearbeitungsseite, damit du später noch etwas ändern kannst."
   faqs:
     lead: "Häufige Fragen zum Erstellen und Teilen von Einladungen."
@@ -94,7 +94,7 @@ de:
     items:
       - { q: "Muss ich mich anmelden?", a: "Nein. Du kannst ohne Konto sofort eine Karte erstellen. Gib einfach einen Titel und ein Datum ein." }
       - { q: "Für welche Anlässe eignet es sich?", a: "Für jeden Anlass mit Datum, etwa Hochzeiten, Geburtstage, Feiern und Treffen. Alle Texte lassen sich ändern." }
-      - { q: "Wie verschicke ich meine Einladung?", a: "Klicke auf der Bearbeitungsseite auf „Echte Karte ansehen“, kopiere die Adresse der geöffneten Seite und verschicke sie per Messenger oder SMS. Deine Gäste müssen keine App installieren." }
+      - { q: "Wie verschicke ich meine Einladung?", a: "Klicke auf der Bearbeitungsseite auf „Echte Karte ansehen“, dann ganz unten auf der geöffneten Seite auf „Adresse kopieren“, und verschicke sie per Messenger oder SMS. Du kannst auch einen QR-Code herunterladen. Deine Gäste müssen keine App installieren." }
       - { q: "Kann ich die Karte nach dem Versand ändern?", a: "Ja. Bearbeite sie und klicke auf „Übernehmen“. Die bereits verschickte Adresse zeigt dann die neue Version. Speichere die Adresse der Bearbeitungsseite, damit du sie wiederfindest." }
       - { q: "Wie viele Fotos kann ich hochladen?", a: "Bis zu %{pictures} Fotos pro Galerie mit jeweils höchstens %{size}. Wenn du mehr brauchst, füge einen weiteren Galeriebereich hinzu." }
       - { q: "Warum lässt sich mein Foto nicht hochladen?", a: "Prüfe, ob es ein JPG-, PNG- oder WebP-Bild mit höchstens %{size} ist. Falls ein HEIC-Foto vom iPhone nicht funktioniert, wandle es in JPG um. Klicke nach der Auswahl auf „Übernehmen“." }

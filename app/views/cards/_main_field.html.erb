@@ -4,7 +4,8 @@
 <% when "title" %>
   <%= tag.h1 card.title, style: text_style(card, :title) %>
 <% when "event_time" %>
-  <%= tag.p "#{t("cards.show.event_time")}: #{card.event_time.strftime("%Y-%m-%d %H:%M")}", style: text_style(card, :event_time) %>
+  <%= render "cards/event_time", time: card.event_time, style: event_time_style(card),
+                                 clock: card.event_time_clock?, css: text_style(card, :event_time) %>
 <% when "place", "address" %>
   <% value = field == "place" ? card.place : card.full_address %>
   <% if value.present? %>

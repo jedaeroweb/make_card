@@ -1,12 +1,24 @@
 class CardsController < ApplicationController
-  before_action :set_card, only: %i[show edit update destroy sort_blocks sort_main update_main update_main_field main_spacing style]
+  before_action :set_shared_card, only: %i[show download]
+  before_action :set_card, only: %i[edit update destroy sort_blocks sort_main update_main update_main_field main_spacing style]
 
   def index
     @cards = Card.order(created_at: :desc)
   end
 
+  # 받는 사람이 보는 화면이라 사이트 메뉴 없이 카드만 보여준다. preview=1 이면 만든 사람이 쓸 공유 도구를 아래에 붙인다
   def show
-    render :show, layout: "card" if params[:preview].present?
+    render :show, layout: "card"
+  end
+
+  # 카드를 사진, 스타일, 글꼴까지 담은 ZIP 으로 내려받는다
+  def download
+    @card_file = true
+    html = render_to_string(:download, layout: false, formats: [:html])
+
+    response.headers["X-Robots-Tag"] = "noindex"
+    send_data CardArchive.new(@card, html, site_url: root_url(locale: nil)).to_zip,
+              filename: "#{ActiveStorage::Filename.new(@card.title).sanitized}.zip", type: "application/zip"
   end
 
   def new
@@ -126,6 +138,12 @@ class CardsController < ApplicationController
     @preview_card = @card.errors.any? ? Card.find(@card.id) : @card
   end
 
+  # 예전에 보낸 숫자 주소는 난수 주소로 옮긴다
+  def set_shared_card
+    @card = Card.find_shared(params[:id])
+    redirect_to({ id: @card.token, preview: params[:preview].presence }) if params[:id] != @card.token
+  end
+
   def set_card
     @card = Card.find(params[:id])
   end
@@ -133,6 +151,7 @@ class CardsController < ApplicationController
   def card_params
     params.require(:card).permit(:title, :place, :zipcode, :address, :address_detail, :event_time,
                                  :title_size, :title_color, :title_align,
-                                 :event_time_size, :event_time_color, :event_time_align)
+                                 :event_time_size, :event_time_color, :event_time_align,
+                                 :event_time_style, :event_time_clock)
   end
 end

@@ -1,4 +1,4 @@
-<%# 좌표가 없으면 카드 주소로 위치를 찾는다. preview 는 편집 화면의 미리보기일 때만 true %>
+<%# 좌표가 없으면 카드 주소로 위치를 찾고, 그것도 없으면 입력칸의 지도처럼 핀 없이 기본 위치를 보여준다 %>
 <% located = map.latitude.present? && map.longitude.present? %>
 <% card = map.card_block&.card %>
 <% map_height = map.height.presence || 280 %>
@@ -6,23 +6,34 @@
   <% if map.title.present? %>
     <h2 style="text-align: center;"><%= map.title %></h2>
   <% end %>
-  <% if located %>
-    <div
-      data-controller="map-view"
-      data-map-view-latitude-value="<%= map.latitude %>"
-      data-map-view-longitude-value="<%= map.longitude %>"
-      style="height: <%= map_height %>px; border-radius: 8px; overflow: hidden;"
-    ></div>
-  <% elsif card&.address.present? %>
-    <div
-      data-controller="map-view"
-      data-map-view-search-url-value="<%= maps_search_path(card_id: card.id) %>"
-      data-map-view-failed-value="<%= t("maps.not_found") if local_assigns[:preview] %>"
-      style="height: <%= map_height %>px; border-radius: 8px; overflow: hidden;"
-    ></div>
-  <% elsif local_assigns[:preview] %>
-    <div class="map-empty" style="height: <%= map_height %>px;">
-      <span><i class="bi bi-geo-alt"></i> <%= t("maps.empty") %></span>
+  <% if @card_file %>
+    <%# 지도 이미지는 CardArchive 가 넣는다. 핀은 이미지 한가운데를 가리킨다 %>
+    <div data-map-image="<%= map.id %>" data-height="<%= map_height %>" style="position: relative; height: <%= map_height %>px; border-radius: 8px; overflow: hidden;">
+      <img alt="<%= [t("blocks.map"), card&.full_address.presence].compact.join(": ") %>" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+      <svg data-map-pin viewBox="0 0 24 36" width="28" height="42" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%);">
+        <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 5.4 18.6 0 12 0z" fill="#d93025" stroke="#ffffff"/>
+        <circle cx="12" cy="12" r="4.5" fill="#ffffff"/>
+      </svg>
+      <small style="position: absolute; right: 0; bottom: 0; padding: 0 5px; background: rgba(255, 255, 255, 0.8); color: #333333; font: 11px/1.5 sans-serif;">&copy; OpenStreetMap contributors</small>
+    </div>
+  <% else %>
+    <%= tag.div data: {
+                  controller: "map-view",
+                  map_view_latitude_value: (map.latitude if located),
+                  map_view_longitude_value: (map.longitude if located),
+                  map_view_search_url_value: (maps_search_path(card_id: card.token) if !located && card&.address.present?)
+                },
+                style: "height: #{map_height}px; border-radius: 8px; overflow: hidden;" %>
+  <% end %>
+  <% links = map_links(map, card) %>
+  <% if links.any? %>
+    <div class="map-links">
+      <% links.each do |app, name, url| %>
+        <%= link_to url, target: "_blank", rel: "noopener noreferrer", class: "map-link is-#{app}" do %>
+          <%= render "cards/map_app_icon", app: app %>
+          <span><%= name %></span>
+        <% end %>
+      <% end %>
     </div>
   <% end %>
 </section>

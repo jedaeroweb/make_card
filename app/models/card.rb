@@ -51,6 +51,10 @@ class Card < ApplicationRecord
             allow_blank: true
 
 
+  # 행사 일시를 보여 주는 모양. 모양마다 cards/_event_time 에 그리는 법이 있고, 고르지 않았으면 맨 앞의 것이다
+  EVENT_TIME_STYLES = %w[two_lines basic text dots columns calendar dday countdown].freeze
+  validates :event_time_style, inclusion: { in: EVENT_TIME_STYLES }, allow_blank: true
+
   # 카드 전체 글자 크기(%)
   FONT_SCALE = (50..200)
   validates :font_scale, numericality: { only_integer: true, in: FONT_SCALE }
@@ -86,6 +90,36 @@ class Card < ApplicationRecord
 
   # 지운 요소가 되살아나지 않게, 기본 요소는 카드를 만들 때 한 번만 넣는다
   after_create { CardBlock::TYPES.each { |type| add_block!(type) } }
+
+  # 받는 사람에게 보내는 주소에 쓴다. 편집 주소의 숫자 id 로 잘못 읽히지 않게 글자로 시작한다
+  before_create { self.token ||= self.class.generate_token }
+
+  def self.generate_token
+    ("a".."z").to_a.sample(random: SecureRandom) + SecureRandom.base36(15)
+  end
+
+  # 보낸 주소의 토큰으로 찾는다. 예전에 보낸 숫자 주소도 찾는다
+  def self.find_shared(key)
+    key.to_s.match?(/\A\d+\z/) ? find(key) : find_by!(token: key.to_s)
+  end
+
+  # 관리자 화면의 검색. 제목, 장소, 주소의 일부나 보낸 주소의 토큰으로 찾는다
+  def self.search(word)
+    word = word.to_s.strip
+    return all if word.empty?
+
+    where("title LIKE :pattern ESCAPE '!' OR place LIKE :pattern ESCAPE '!' OR address LIKE :pattern ESCAPE '!' OR token = :word",
+          pattern: "%#{sanitize_sql_like(word, '!')}%", word: word)
+  end
+
+  # 카드에 넣은 글, 사진, 지도까지 함께 지운다. 그냥 destroy 하면 올린 사진이 남는다
+  def destroy_with_contents
+    transaction do
+      card_blocks.map(&:blockable).compact.each(&:destroy!)
+      card_blocks.reset
+      destroy!
+    end
+  end
 
   def main_fields
     (main_order.to_s.split(",") & MAIN_FIELDS) | MAIN_FIELDS

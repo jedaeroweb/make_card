@@ -1,0 +1,34 @@
+<% content_for :title, t("admin.menu.admins") %>
+<section id="admins">
+  <%= render "admin/shared/list_toolbar", title: t("admin.menu.admins"), count: @admin_count %>
+  <div class="table-responsive">
+    <table id="admin_list" class="table table-hover align-middle mb-0">
+      <thead class="thead-default">
+      <tr>
+        <% %i[name email role_id phone status registration_date].each do |name| %><th><%= Admin.human_attribute_name(name) %></th><% end %>
+        <th class="text-center text-nowrap" style="width:1%"><%= t("admin.manage") %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @admins.each do |admin| %>
+        <tr>
+          <td class="text-break"><%= admin.name %></td>
+          <td class="text-break"><%= admin.email || "-" %></td>
+          <td class="text-nowrap"><%= admin.role&.title || "-" %></td>
+          <td class="text-nowrap"><%= admin.phone.presence || "-" %></td>
+          <td class="text-nowrap"><%= t("admin.statuses.#{admin.status}") %></td>
+          <td class="text-nowrap"><%= admin.registration_date %></td>
+          <td class="text-end text-nowrap">
+            <%= link_to t("admin.edit"), edit_admin_admin_path(admin), class: "btn btn-sm btn-secondary" %>
+            <% unless admin == current_admin %>
+              <%= link_to t("common.delete"), admin_admin_path(admin), class: "btn btn-sm btn-danger", data: { turbo_method: :delete, turbo_confirm: t("admin.admins.delete_confirm", name: admin.name) } %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="mt-3"><%= paginate @admins, params: { per_page: nil } %></div>
+  <%= link_to t("admin.admins.new"), new_admin_admin_path, class: "btn btn-primary" %>
+</section>

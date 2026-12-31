@@ -17,7 +17,7 @@ module ActiveSupport
     # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
     fixtures :all
 
-    # 기본 요소(제목과 내용, 갤러리, 지도, 사진)가 들어 있는 카드
+    # 기본 요소(제목과 내용, 사진, 갤러리, 지도)가 들어 있는 카드
     def create_card(**attributes)
       Card.create!(title: "초대장", event_time: 1.month.from_now, place: "", zipcode: "", address: "", **attributes)
     end

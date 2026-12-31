@@ -1,0 +1,16 @@
+<%# ZIP 으로 내려받는 index.html. 이미지 주소는 CardArchive 가 상대 경로로 바꾸고, 스크립트가 필요한 지도는 링크로 바뀐다 (@card_file) %>
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <meta charset="utf-8">
+  <title><%= @card.title %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/card.css">
+  <% if @card.font_family.present? %>
+  <link rel="stylesheet" href="css/fonts.css">
+  <% end %>
+</head>
+<body>
+<%= render "show", card: @card %>
+</body>
+</html>

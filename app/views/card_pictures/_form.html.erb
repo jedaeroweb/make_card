@@ -1,15 +1,10 @@
 <div id="<%= dom_id(card_picture, :form_wrapper) %>">
-  <%= form_with model: [card, card_picture], multipart: true, namespace: dom_id(card_picture), html: { class: "mt-3" } do |f| %>
-    <% if card_picture.errors.any? %>
-      <div class="alert alert-danger mb-3">
-        <h6 class="fw-bold mb-2"><%= t("common.error_count", count: card_picture.errors.count) %></h6>
-        <ul class="mb-0 ps-3">
-          <% card_picture.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
+  <%= form_with model: [card, card_picture], multipart: true, namespace: dom_id(card_picture), html: { class: "mt-3" },
+                data: {
+                  controller: "picture-upload",
+                  action: "turbo:submit-start->picture-upload#start turbo:submit-end->picture-upload#finish"
+                } do |f| %>
+    <div id="<%= dom_id(card_picture, :form_errors) %>"><%= render "card_pictures/errors", card_picture: card_picture %></div>
 
     <div class="mb-3">
       <%= f.label :alt, class: "form-label fw-semibold mb-2" %>
@@ -19,11 +14,23 @@
                        placeholder: t("placeholders.photo_description") %>
     </div>
 
-    <div class="mt-3">
+    <div class="mt-3" data-picture-upload-target="current">
       <%# 저장에 실패하면 지금 저장되어 있는 사진을 보여준다 %>
       <%= render "card_pictures/preview",
                  card_picture: card_picture.errors.any? ? CardPicture.find(card_picture.id) : card_picture,
                  remove: card_picture.remove_picture? %>
+    </div>
+
+    <%# 골랐지만 아직 적용하지 않은 사진. 고르면 지금 사진 자리에 나온다 %>
+    <div class="picture-pending-item mt-3 mb-3" data-picture-upload-target="pending" hidden>
+      <div class="card" style="max-width: 300px;">
+        <img class="card-img-top d-block w-100" style="aspect-ratio: 4 / 3; object-fit: cover;" alt="" data-picture-upload-target="image">
+        <div class="card-body p-2">
+          <div class="small text-truncate" data-picture-upload-target="name"></div>
+          <button type="button" class="btn btn-sm btn-outline-secondary mt-2" data-action="picture-upload#unpick"><%= t("gallery_pictures.unpick") %></button>
+          <div class="form-text"><%= t("gallery_pictures.upload_on_apply") %></div>
+        </div>
+      </div>
     </div>
 
     <div class="mb-3" data-controller="file-size" data-file-size-max-value="<%= ImageSizeLimit::MAX %>" data-file-size-text-value="<%= image_size_limit_text %>">
@@ -32,9 +39,18 @@
       <%= f.file_field :picture,
                        accept: "image/*",
                        class: "form-control",
-                       data: { action: "change->file-size#check" } %>
+                       data: { action: "change->file-size#check change->picture-upload#pick", picture_upload_target: "input" } %>
       <div class="form-text"><%= image_size_limit_text %></div>
       <div class="alert alert-danger mt-2 mb-0" role="alert" data-file-size-target="message" hidden></div>
+    </div>
+
+    <div role="status">
+      <div class="upload-overlay" data-picture-upload-target="progress" hidden>
+        <div class="upload-overlay-content">
+          <div class="spinner-border text-primary" aria-hidden="true"></div>
+          <div class="fw-semibold mt-3"><%= t("common.uploading_images", count: 1) %></div>
+        </div>
+      </div>
     </div>
 
     <%= f.submit t("common.apply"), class: "btn btn-primary" %>

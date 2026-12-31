@@ -1,0 +1,9 @@
+<div id="messages">
+  <% { notice => %w[success status message-notice], alert => %w[danger alert message-alert] }.each do |text, (color, role, id)| %>
+    <% next if text.blank? %>
+    <div class="alert alert-<%= color %> alert-dismissible" role="<%= role %>" data-turbo-temporary>
+      <p id="<%= id %>" class="mb-0"><%= text %></p>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<%= t("common.close") %>"></button>
+    </div>
+  <% end %>
+</div>

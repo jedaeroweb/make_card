@@ -1,0 +1,36 @@
+<% content_for :title, @card.title %>
+<section id="card">
+  <div class="list-toolbar">
+    <h2 class="list-title text-break"><%= @card.title %></h2>
+    <div class="list-tools">
+      <%= render "buttons", card: @card %>
+      <%= link_to t("admin.list"), admin_cards_path, class: "btn btn-sm btn-outline-secondary" %>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 col-lg-6">
+      <div class="card info-card">
+        <div class="card-header"><h2><%= t("admin.cards.info") %></h2></div>
+        <div class="card-body">
+          <dl class="info-list">
+            <% { "ID" => @card.id,
+                 Card.human_attribute_name(:event_time) => admin_time(@card.event_time),
+                 Card.human_attribute_name(:place) => @card.place,
+                 Card.human_attribute_name(:address) => @card.full_address,
+                 t("admin.created_at") => admin_time(@card.created_at),
+                 t("admin.updated_at") => admin_time(@card.updated_at) }.each do |name, value| %>
+              <div><dt><%= name %></dt><dd><%= value.presence || "-" %></dd></div>
+            <% end %>
+            <div style="grid-column:1 / -1"><dt><%= t("admin.cards.address") %></dt><dd><%= link_to card_url(@card.token), card_path(@card.token), target: "_blank", rel: "noopener" %></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="card info-card">
+        <div class="card-header"><h2><%= t("admin.cards.preview") %></h2></div>
+        <iframe class="card-preview" src="<%= card_path(@card.token) %>" title="<%= t("admin.cards.preview") %>" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>

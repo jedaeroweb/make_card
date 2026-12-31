@@ -1,0 +1,32 @@
+<% content_for :title, t("admin.menu.home") %>
+<section id="dashboard">
+  <div class="count-grid">
+    <% { total: "mail", today: "today", week: "date_range", upcoming: "event" }.each do |name, icon| %>
+      <div class="tile-card">
+        <div class="tile-body">
+          <span class="tile-icon"><i class="material-icons" aria-hidden="true"><%= icon %></i></span>
+          <strong><%= number_with_delimiter(@counts[name]) %></strong>
+          <span><%= t("admin.home.#{name}") %></span>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="row">
+    <% { recent: [@recent_cards, :created_at], next_events: [@upcoming_cards, :event_time] }.each do |name, (cards, time)| %>
+      <div class="col-12 col-lg-6">
+        <div class="card info-card" id="<%= name %>">
+          <div class="card-header"><h2><%= t("admin.home.#{name}") %></h2></div>
+          <% if cards.empty? %>
+            <p class="board-empty"><%= t("admin.empty") %></p>
+          <% else %>
+            <ul class="memo-rows">
+              <% cards.each do |card| %>
+                <li><%= link_to admin_card_path(card) do %><span><%= card.title %></span><time datetime="<%= card[time].iso8601 %>"><%= admin_time(card[time]) %></time><% end %></li>
+              <% end %>
+            </ul>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>

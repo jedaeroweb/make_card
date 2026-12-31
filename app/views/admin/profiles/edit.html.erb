@@ -1,0 +1,35 @@
+<% content_for :title, t("admin.menu.profiles") %>
+<section id="edit-profile">
+  <h2 class="list-title mb-3"><%= t("admin.menu.profiles") %></h2>
+  <%= form_with model: @admin, scope: :admin, url: admin_profile_path, method: :patch do |form| %>
+    <%= render "admin/shared/errors", record: @admin %>
+    <div class="card">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-12 col-md-6 form-group">
+            <%= form.label :name, class: "form-label" %>
+            <%= form.text_field :name, class: "form-control", required: true, maxlength: 60 %>
+          </div>
+          <div class="col-12 col-md-6 form-group">
+            <%= form.label :phone, class: "form-label" %>
+            <%= form.telephone_field :phone, class: "form-control", maxlength: 20 %>
+          </div>
+          <div class="col-12 col-md-6 form-group">
+            <%= form.label :email, class: "form-label" %>
+            <%= form.email_field :email, class: "form-control", required: true, maxlength: 40, autocomplete: "username" %>
+          </div>
+          <div class="col-12 col-md-6 form-group">
+            <%= form.label :password, t("admin.profile.new_password"), class: "form-label" %>
+            <%= form.password_field :password, class: "form-control", autocomplete: "new-password", minlength: 8, maxlength: 72 %>
+            <p class="form-text mb-0"><%= t("admin.admins.password_keep") %></p>
+          </div>
+          <div class="col-12 col-md-6 form-group mb-0">
+            <%= form.label :current_password, class: "form-label" %>
+            <%= password_field_tag "admin[current_password]", nil, id: "admin_current_password", class: "form-control", required: true, autocomplete: "current-password" %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <%= form.submit t("admin.save"), class: "btn btn-primary btn-lg mt-3" %>
+  <% end %>
+</section>

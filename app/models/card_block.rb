@@ -1,6 +1,6 @@
 class CardBlock < ApplicationRecord
     # 카드에 넣을 수 있는 요소. 카드를 만들면 이 순서대로 하나씩 들어간다
-    TYPES = %w[Notice Gallery Map CardPicture].freeze
+    TYPES = %w[Notice CardPicture Gallery Map].freeze
 
     belongs_to :card, optional: true
     belongs_to :blockable, polymorphic: true

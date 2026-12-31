@@ -1,0 +1,96 @@
+zh-CN:
+  admin:
+    menu:
+      title: "管理菜单"
+      home: "仪表板"
+      cards: "卡片"
+      admins: "管理员"
+      admin_login_logs: "登录记录"
+      profiles: "我的信息"
+      site: "查看网站"
+    sessions:
+      title: "管理员登录"
+      login: "登录"
+      logout: "退出登录"
+      remember_me: "保持登录状态"
+      login_first: "请先登录。"
+      signed_out: "已退出登录。"
+      invalid: "邮箱或密码不正确。"
+      rate_limited: "登录尝试次数过多，请稍后再试。"
+      blocked:
+        "R": "该账号已离职。"
+        "L": "该账号处于停职状态。"
+        deleted: "该账号已删除。"
+    roles:
+      super_administrator: "超级管理员"
+      administrator: "卡片管理员"
+      reader: "查看者"
+    role_hints:
+      super_administrator: "也可管理管理员账号"
+      administrator: "查看、修改和删除卡片"
+      reader: "仅查看卡片"
+    statuses:
+      "H": "在职"
+      "R": "离职"
+      "L": "停职"
+    home:
+      total: "全部卡片"
+      today: "今日新建"
+      week: "最近7天"
+      upcoming: "即将举行的活动"
+      recent: "最近新建的卡片"
+      next_events: "近期活动"
+    cards:
+      search_hint: "搜索标题、地点、地址"
+      open: "查看"
+      info: "卡片信息"
+      address: "分享地址"
+      preview: "预览"
+      delete_confirm: "要删除卡片“%{title}”吗？照片也会一并删除，且无法恢复。"
+    admins:
+      new: "添加管理员"
+      edit: "修改管理员"
+      account: "登录账号"
+      password_rule: "请输入至少8个字符。"
+      password_keep: "仅在修改时填写，至少8个字符。"
+      status_hint: "离职或停职的管理员无法登录。"
+      own_delete: "不能删除自己。"
+      deleted: "已删除管理员%{name}。"
+      delete_confirm: "要删除管理员%{name}吗？"
+    profile:
+      new_password: "新密码"
+      wrong_password: "当前密码不正确。"
+    login_logs:
+      time: "登录时间"
+    total: "共%{count}个"
+    per_page: "每页%{count}个"
+    per_page_label: "每页数量"
+    empty: "暂无数据。"
+    search: "搜索"
+    manage: "管理"
+    edit: "修改"
+    list: "返回列表"
+    save: "保存"
+    created_at: "创建时间"
+    updated_at: "更新时间"
+  activerecord:
+    attributes:
+      admin:
+        name: "姓名"
+        email: "邮箱"
+        password: "密码"
+        current_password: "当前密码"
+        phone: "电话"
+        role_id: "角色"
+        status: "状态"
+        registration_date: "登记日期"
+    models:
+      admin: "管理员"
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: "不能由本人修改"
+            status:
+              own: "不能由本人修改"

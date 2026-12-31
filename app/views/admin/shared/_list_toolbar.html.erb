@@ -1,0 +1,14 @@
+<%# 목록 위의 제목, 개수와 한 번에 볼 개수. 컨트롤러가 Admin::PerPage 를 쓴다. locals: title, count. 블록에는 검색 상자를 넣는다 %>
+<div class="list-toolbar">
+  <div class="d-flex flex-wrap align-items-baseline column-gap-3">
+    <h2 class="list-title"><%= title %></h2>
+    <p class="summary list-summary"><%= t("admin.total", count: number_with_delimiter(count)) %></p>
+  </div>
+  <div class="list-tools flex-wrap">
+    <%= yield %>
+    <%= form_with url: request.path, method: :get, class: "per-page", data: { controller: "auto-submit" } do %>
+      <%= hidden_field_tag :search_word, params[:search_word], id: nil if params[:search_word].present? %>
+      <%= select_tag :per_page, options_for_select(Admin::PerPage::PER_PAGES.map { |size| [t("admin.per_page", count: size), size] }, @per_page), class: "form-select", autocomplete: "off", "aria-label": t("admin.per_page_label"), data: { action: "change->auto-submit#submit" } %>
+    <% end %>
+  </div>
+</div>

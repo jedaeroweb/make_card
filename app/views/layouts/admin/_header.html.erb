@@ -1,0 +1,15 @@
+<header id="admin-header">
+  <button type="button" class="header-button d-xl-none" data-bs-toggle="offcanvas" data-bs-target="#main-menu" aria-controls="main-menu" aria-label="<%= t("nav.open_menu") %>">
+    <i class="material-icons" aria-hidden="true">menu</i>
+  </button>
+  <strong class="header-title"><%= t("admin.menu.#{controller_name}") %></strong>
+  <div class="header-tools">
+    <%= link_to edit_admin_profile_path, id: "admin-info", title: t("admin.menu.profiles") do %>
+      <span class="header-initial" aria-hidden="true"><%= current_admin.name.first %></span>
+      <span class="d-none d-md-block"><strong><%= current_admin.name %></strong><small><%= current_admin.role&.title %></small></span>
+    <% end %>
+    <%= button_to destroy_user_session_path, method: :delete, id: "p_logout", class: "header-button", form_class: "m-0", title: t("admin.sessions.logout"), "aria-label": t("admin.sessions.logout") do %>
+      <i class="material-icons" aria-hidden="true">logout</i><span class="d-none d-lg-inline"><%= t("admin.sessions.logout") %></span>
+    <% end %>
+  </div>
+</header>

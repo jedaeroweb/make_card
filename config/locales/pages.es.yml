@@ -86,7 +86,7 @@ es:
         lead: "Comprueba lo que verán tus invitados y envía la dirección."
         items:
           - "Pulsa «Ver la tarjeta real» debajo de la vista previa."
-          - "Copia la dirección de la página que se abre y envíala por mensajería o SMS."
+          - "Pulsa «Copiar dirección» al final de la página que se abre y envíala por mensajería o SMS. También puedes descargar un código QR."
           - "Guarda la dirección de la página de edición para poder hacer cambios más tarde."
   faqs:
     lead: "Preguntas habituales sobre cómo crear y compartir invitaciones."
@@ -94,7 +94,7 @@ es:
     items:
       - { q: "¿Tengo que registrarme?", a: "No. Puedes crear una tarjeta directamente, sin cuenta. Solo tienes que escribir un título y una fecha." }
       - { q: "¿Para qué eventos sirve?", a: "Para cualquier evento con fecha, como bodas, cumpleaños, fiestas y reuniones. Puedes cambiar todos los textos." }
-      - { q: "¿Cómo envío mi invitación?", a: "Pulsa «Ver la tarjeta real» en la página de edición, copia la dirección de la página que se abre y envíala por mensajería o SMS. Tus invitados no tienen que instalar ninguna aplicación." }
+      - { q: "¿Cómo envío mi invitación?", a: "Pulsa «Ver la tarjeta real» en la página de edición, pulsa «Copiar dirección» al final de la página que se abre y envíala por mensajería o SMS. También puedes descargar un código QR. Tus invitados no tienen que instalar ninguna aplicación." }
       - { q: "¿Puedo cambiar la tarjeta después de enviarla?", a: "Sí. Edítala y pulsa «Aplicar»: la dirección que ya enviaste mostrará la nueva versión. Guarda la dirección de la página de edición para volver a encontrarla." }
       - { q: "¿Cuántas fotos puedo subir?", a: "Hasta %{pictures} fotos por galería, de %{size} como máximo cada una. Si necesitas más, añade otra sección de galería." }
       - { q: "¿Por qué no se sube mi foto?", a: "Comprueba que la imagen sea JPG, PNG o WebP y que no supere %{size}. Si una foto HEIC de iPhone no se sube, conviértela a JPG. Recuerda pulsar «Aplicar» después de elegir las fotos." }

@@ -1,7 +1,7 @@
 <%# 카드 전체 스타일. 정하지 않은 값은 .card-frame 의 기본값을 쓴다. 값은 모델에서 색상 코드와 글꼴 목록으로 제한한다 %>
 <% font = Card::FONTS[card.font_family] %>
 <style id="card_style" data-section-spacing-target="common"<%= " data-spacing-cleared" if local_assigns[:spacing_cleared] %>>
-  <% if font %>
+  <% if font && !@card_file %>
     @import url("<%= raw font_url(font) %>");
   <% end %>
   .card-frame {

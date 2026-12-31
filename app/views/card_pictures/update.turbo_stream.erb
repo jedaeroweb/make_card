@@ -1,10 +1,14 @@
+<% if @card_picture.errors.empty? %>
 <%= turbo_stream.replace dom_id(@card_picture, :form_wrapper) do %>
   <%= render "card_pictures/form", card: @card, card_picture: @card_picture %>
 <% end %>
 
-<%# 저장에 실패하면 미리보기는 그대로 둔다 %>
-<% if @card_picture.errors.empty? %>
 <%= turbo_stream.replace dom_id(@card_picture.card_block, :preview) do %>
   <%= render "cards/block", block: @card_picture.card_block, preview: true %>
+<% end %>
+<% else %>
+<%# 저장에 실패하면 고른 사진과 삭제 표시, 미리보기를 그대로 두고 이유만 알려 준다 %>
+<%= turbo_stream.update dom_id(@card_picture, :form_errors) do %>
+  <%= render "card_pictures/errors", card_picture: @card_picture %>
 <% end %>
 <% end %>

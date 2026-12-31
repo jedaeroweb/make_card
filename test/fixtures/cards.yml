@@ -1,6 +1,7 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
+  token: fixturecardone01
   title: MyString
   event_time: 2026-03-22 15:02:26
   place: MyString
@@ -8,6 +9,7 @@ one:
   address: MyString
 
 two:
+  token: fixturecardtwo02
   title: MyString
   event_time: 2026-03-22 15:02:26
   place: MyString

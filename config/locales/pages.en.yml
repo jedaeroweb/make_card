@@ -86,7 +86,7 @@ en:
         lead: "Check what your guests will see, then send the address."
         items:
           - "Press “View actual card” below the preview."
-          - "Copy the address of the page that opens and send it by messenger or text."
+          - "Press “Copy address” at the bottom of the page that opens and send it by messenger or text. You can also download a QR code."
           - "Save the address of the edit page so you can make changes later."
   faqs:
     lead: "Common questions about creating and sharing invitations."
@@ -94,7 +94,7 @@ en:
     items:
       - { q: "Do I need to sign up?", a: "No. You can create a card right away without an account. Just enter a title and an event date." }
       - { q: "What kinds of events can I use it for?", a: "Any event with a date, such as weddings, first birthdays, birthday parties and gatherings. You can change all of the text." }
-      - { q: "How do I send my invitation?", a: "Press “View actual card” on the edit page, copy the address of the page that opens, and send it by messenger or text. Your guests do not need to install an app." }
+      - { q: "How do I send my invitation?", a: "Press “View actual card” on the edit page, press “Copy address” at the bottom of the page that opens, and send it by messenger or text. You can also download a QR code. Your guests do not need to install an app." }
       - { q: "Can I edit the card after sending it?", a: "Yes. Edit it and press “Apply”, and the address you already sent will show the new version. Save the address of the edit page so you can find it again." }
       - { q: "How many photos can I upload?", a: "Up to %{pictures} photos per gallery, each up to %{size}. If you need more, add another gallery section." }
       - { q: "Why won't my photo upload?", a: "Check that it is a JPG, PNG or WebP image and no larger than %{size}. If a HEIC photo from an iPhone does not upload, convert it to JPG. Remember to press “Apply” after choosing photos." }

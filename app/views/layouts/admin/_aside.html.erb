@@ -1,0 +1,27 @@
+<%# 넓은 화면에서는 왼쪽에 고정하고, 좁은 화면에서는 메뉴 버튼으로 연다. %>
+<aside id="main-menu" class="offcanvas-xl offcanvas-start" tabindex="-1" aria-label="<%= t("admin.menu.title") %>" data-controller="main-menu" data-action="turbo:before-cache@document->main-menu#reset">
+  <div class="menu-brand">
+    <%= link_to admin_root_path do %>
+      <%= image_tag "logo.svg", alt: "", class: "menu-logo" %>
+      <span class="menu-company"><%= t("nav.brand") %></span>
+    <% end %>
+    <button type="button" class="btn-close d-xl-none" data-bs-dismiss="offcanvas" data-bs-target="#main-menu" aria-label="<%= t("nav.close_menu") %>"></button>
+  </div>
+  <nav>
+    <ul class="menu-list">
+      <% admin_menu_items.each do |name, icon, path| %>
+        <% active = controller_name == name %>
+        <li class="nav-item <%= "active" if active %>">
+          <%= link_to path, class: "nav-link", "aria-current": ("page" if active) do %>
+            <i class="material-icons" aria-hidden="true"><%= icon %></i><span><%= t("admin.menu.#{name}") %></span>
+          <% end %>
+        </li>
+      <% end %>
+      <li class="nav-item">
+        <%= link_to root_path(locale: nil), class: "nav-link", target: "_blank", rel: "noopener" do %>
+          <i class="material-icons" aria-hidden="true">open_in_new</i><span><%= t("admin.menu.site") %></span>
+        <% end %>
+      </li>
+    </ul>
+  </nav>
+</aside>

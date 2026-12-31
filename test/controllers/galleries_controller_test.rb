@@ -112,8 +112,8 @@ class GalleriesControllerTest < ActionDispatch::IntegrationTest
 
     submit.call(3)
     assert_response :unprocessable_content
-    assert_select ".alert-danger", text: "사진은 갤러리 하나에 최대 9장까지 올릴 수 있습니다. 2장을 줄여주세요."
-    assert_equal ["갤러리", 8], [gallery.reload.title, gallery.gallery_pictures.count]
+    assert_select ".alert-danger", text: "사진은 사진첩 하나에 최대 9장까지 올릴 수 있습니다. 2장을 줄여주세요."
+    assert_equal ["사진첩", 8], [gallery.reload.title, gallery.gallery_pictures.count]
 
     submit.call(3, remove_picture_ids: pictures.first(2).map(&:id))
     assert_response :success

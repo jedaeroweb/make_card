@@ -1,0 +1,96 @@
+en:
+  admin:
+    menu:
+      title: "Admin menu"
+      home: "Dashboard"
+      cards: "Cards"
+      admins: "Admins"
+      admin_login_logs: "Login history"
+      profiles: "My account"
+      site: "View site"
+    sessions:
+      title: "Admin login"
+      login: "Log in"
+      logout: "Log out"
+      remember_me: "Keep me logged in"
+      login_first: "Please log in first."
+      signed_out: "You have logged out."
+      invalid: "The email or password is incorrect."
+      rate_limited: "Too many login attempts. Please try again later."
+      blocked:
+        "R": "This account belongs to a former employee."
+        "L": "This account is on leave."
+        deleted: "This account has been deleted."
+    roles:
+      super_administrator: "Super administrator"
+      administrator: "Card administrator"
+      reader: "Viewer"
+    role_hints:
+      super_administrator: "manages admin accounts too"
+      administrator: "views, edits and deletes cards"
+      reader: "views cards only"
+    statuses:
+      "H": "Active"
+      "R": "Left"
+      "L": "On leave"
+    home:
+      total: "All cards"
+      today: "Created today"
+      week: "Last 7 days"
+      upcoming: "Upcoming events"
+      recent: "Recent cards"
+      next_events: "Next events"
+    cards:
+      search_hint: "Search title, place, address"
+      open: "View"
+      info: "Card details"
+      address: "Share address"
+      preview: "Preview"
+      delete_confirm: "Delete the card '%{title}'? Its photos are deleted too, and this cannot be undone."
+    admins:
+      new: "Add admin"
+      edit: "Edit admin"
+      account: "Login account"
+      password_rule: "Use at least 8 characters."
+      password_keep: "Fill in only to change it, with at least 8 characters."
+      status_hint: "Admins who left or are on leave cannot log in."
+      own_delete: "You cannot delete yourself."
+      deleted: "%{name} has been deleted."
+      delete_confirm: "Delete the admin %{name}?"
+    profile:
+      new_password: "New password"
+      wrong_password: "The current password is incorrect."
+    login_logs:
+      time: "Logged in at"
+    total: "%{count} in total"
+    per_page: "%{count} per page"
+    per_page_label: "Items per page"
+    empty: "Nothing here yet."
+    search: "Search"
+    manage: "Manage"
+    edit: "Edit"
+    list: "Back to list"
+    save: "Save"
+    created_at: "Created"
+    updated_at: "Updated"
+  activerecord:
+    attributes:
+      admin:
+        name: "Name"
+        email: "Email"
+        password: "Password"
+        current_password: "Current password"
+        phone: "Phone"
+        role_id: "Role"
+        status: "Status"
+        registration_date: "Registered on"
+    models:
+      admin: "Admin"
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: "cannot be changed for yourself"
+            status:
+              own: "cannot be changed for yourself"

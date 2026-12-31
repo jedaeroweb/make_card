@@ -1,0 +1,18 @@
+<%# "실제 화면 보기"로 열었을 때만 카드 아래에 나온다. 보내는 주소에는 preview 가 붙지 않아 받는 사람에게는 보이지 않는다 %>
+<% url = card_url(card.token) %>
+<% qr = qr_png_data_uri(url) %>
+<section class="card-share" aria-label="<%= t("cards.share.title") %>" data-controller="card-share">
+  <input type="text" class="card-share-url" value="<%= url %>" readonly aria-label="<%= t("cards.share.address") %>" data-card-share-target="url">
+  <button type="button" class="card-share-button" data-action="card-share#copy"><%= t("cards.share.copy") %></button>
+  <div class="card-share-status" role="status" data-card-share-target="status" data-copied="<%= t("cards.share.copied") %>" data-failed="<%= t("cards.share.copy_failed") %>"></div>
+
+  <details data-action="toggle->card-share#reveal">
+    <summary class="card-share-button"><%= t("cards.share.show_qr") %></summary>
+    <div class="card-share-qr">
+      <img src="<%= qr %>" width="240" height="240" alt="<%= t("cards.share.qr_alt") %>">
+      <a href="<%= qr %>" download="card-<%= card.token %>-qr.png" class="card-share-button"><%= t("cards.share.download_qr") %></a>
+    </div>
+  </details>
+
+  <a href="<%= download_card_path(card.token) %>" download class="card-share-button"><%= t("cards.share.download_html") %></a>
+</section>

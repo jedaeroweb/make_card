@@ -1,0 +1,10 @@
+<% if card_picture.errors.any? %>
+  <div class="alert alert-danger mb-3" role="alert">
+    <h6 class="fw-bold mb-2"><%= t("common.error_count", count: card_picture.errors.count) %></h6>
+    <ul class="mb-0 ps-3">
+      <% card_picture.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

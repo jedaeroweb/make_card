@@ -86,7 +86,7 @@ fr:
         lead: "Vérifiez ce que verront vos invités, puis envoyez l'adresse."
         items:
           - "Cliquez sur « Voir la carte réelle » sous l'aperçu."
-          - "Copiez l'adresse de la page ouverte et envoyez-la par messagerie ou SMS."
+          - "Cliquez sur « Copier l'adresse » en bas de la page ouverte et envoyez-la par messagerie ou SMS. Vous pouvez aussi télécharger un QR code."
           - "Conservez l'adresse de la page d'édition pour pouvoir modifier la carte plus tard."
   faqs:
     lead: "Les questions courantes sur la création et le partage d'invitations."
@@ -94,7 +94,7 @@ fr:
     items:
       - { q: "Faut-il s'inscrire ?", a: "Non. Vous pouvez créer une carte tout de suite, sans compte. Il suffit de saisir un titre et une date." }
       - { q: "Pour quels événements puis-je l'utiliser ?", a: "Pour tout événement daté : mariage, anniversaire, fête ou réunion. Tous les textes sont modifiables." }
-      - { q: "Comment envoyer mon invitation ?", a: "Cliquez sur « Voir la carte réelle » dans la page d'édition, copiez l'adresse de la page ouverte et envoyez-la par messagerie ou SMS. Vos invités n'ont aucune application à installer." }
+      - { q: "Comment envoyer mon invitation ?", a: "Cliquez sur « Voir la carte réelle » dans la page d'édition, cliquez sur « Copier l'adresse » en bas de la page ouverte et envoyez-la par messagerie ou SMS. Vous pouvez aussi télécharger un QR code. Vos invités n'ont aucune application à installer." }
       - { q: "Puis-je modifier la carte après l'envoi ?", a: "Oui. Modifiez-la puis cliquez sur « Appliquer » : l'adresse déjà envoyée affichera la nouvelle version. Conservez l'adresse de la page d'édition pour la retrouver." }
       - { q: "Combien de photos puis-je ajouter ?", a: "Jusqu'à %{pictures} photos par galerie, de %{size} maximum chacune. Pour en ajouter davantage, créez une autre section galerie." }
       - { q: "Pourquoi ma photo ne s'envoie-t-elle pas ?", a: "Vérifiez que l'image est au format JPG, PNG ou WebP et ne dépasse pas %{size}. Si une photo HEIC d'iPhone ne passe pas, convertissez-la en JPG. Pensez à cliquer sur « Appliquer » après avoir choisi les photos." }

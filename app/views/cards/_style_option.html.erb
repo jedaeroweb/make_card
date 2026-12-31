@@ -28,6 +28,7 @@
           <%= f.label color, t("notices.color"), class: "form-label small text-muted mb-1" %>
           <%= f.color_field color,
                             value: card.public_send(color).presence || "#212529",
+                            data: { default: "#212529" },
                             class: "form-control form-control-color w-100" %>
         </div>
 
@@ -35,7 +36,7 @@
           <%= f.label align, t("notices.align"), class: "form-label small text-muted mb-1" %>
           <%= f.select align,
                        [[t("common.left"), "left"], [t("common.center"), "center"], [t("common.right"), "right"]],
-                       { selected: card.public_send(align).presence || "left" },
+                       { selected: card.public_send(align).presence || "center" },
                        class: "form-select" %>
         </div>
       </div>

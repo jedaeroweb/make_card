@@ -1,0 +1,96 @@
+fr:
+  admin:
+    menu:
+      title: "Menu d'administration"
+      home: "Tableau de bord"
+      cards: "Cartes"
+      admins: "Administrateurs"
+      admin_login_logs: "Historique des connexions"
+      profiles: "Mon compte"
+      site: "Voir le site"
+    sessions:
+      title: "Connexion administrateur"
+      login: "Se connecter"
+      logout: "Se déconnecter"
+      remember_me: "Rester connecté"
+      login_first: "Veuillez d'abord vous connecter."
+      signed_out: "Vous êtes déconnecté."
+      invalid: "L'e-mail ou le mot de passe est incorrect."
+      rate_limited: "Trop de tentatives de connexion. Réessayez plus tard."
+      blocked:
+        "R": "Ce compte appartient à une personne qui a quitté l'entreprise."
+        "L": "Ce compte est en congé."
+        deleted: "Ce compte a été supprimé."
+    roles:
+      super_administrator: "Super administrateur"
+      administrator: "Administrateur des cartes"
+      reader: "Lecteur"
+    role_hints:
+      super_administrator: "gère aussi les comptes administrateur"
+      administrator: "voir, modifier et supprimer les cartes"
+      reader: "voir les cartes uniquement"
+    statuses:
+      "H": "En poste"
+      "R": "Parti"
+      "L": "En congé"
+    home:
+      total: "Toutes les cartes"
+      today: "Créées aujourd'hui"
+      week: "7 derniers jours"
+      upcoming: "Événements à venir"
+      recent: "Cartes récentes"
+      next_events: "Prochains événements"
+    cards:
+      search_hint: "Rechercher titre, lieu, adresse"
+      open: "Voir"
+      info: "Détails de la carte"
+      address: "Lien de partage"
+      preview: "Aperçu"
+      delete_confirm: "Supprimer la carte « %{title} » ? Ses photos seront aussi supprimées, sans retour possible."
+    admins:
+      new: "Ajouter un administrateur"
+      edit: "Modifier l'administrateur"
+      account: "Compte de connexion"
+      password_rule: "Saisissez au moins 8 caractères."
+      password_keep: "À remplir seulement pour le changer, avec au moins 8 caractères."
+      status_hint: "Une personne partie ou en congé ne peut pas se connecter."
+      own_delete: "Vous ne pouvez pas vous supprimer vous-même."
+      deleted: "%{name} a été supprimé."
+      delete_confirm: "Supprimer l'administrateur %{name} ?"
+    profile:
+      new_password: "Nouveau mot de passe"
+      wrong_password: "Le mot de passe actuel est incorrect."
+    login_logs:
+      time: "Connecté le"
+    total: "%{count} au total"
+    per_page: "%{count} par page"
+    per_page_label: "Éléments par page"
+    empty: "Aucune donnée."
+    search: "Rechercher"
+    manage: "Gérer"
+    edit: "Modifier"
+    list: "Retour à la liste"
+    save: "Enregistrer"
+    created_at: "Créée le"
+    updated_at: "Modifiée le"
+  activerecord:
+    attributes:
+      admin:
+        name: "Nom"
+        email: "E-mail"
+        password: "Mot de passe"
+        current_password: "Mot de passe actuel"
+        phone: "Téléphone"
+        role_id: "Rôle"
+        status: "Statut"
+        registration_date: "Date d'inscription"
+    models:
+      admin: "Administrateur"
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: "ne peut pas être modifié par soi-même"
+            status:
+              own: "ne peut pas être modifié par soi-même"

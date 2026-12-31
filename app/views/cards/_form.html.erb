@@ -49,7 +49,29 @@
         <% end %>
       </div>
 
-      <%= render "cards/style_option", f: f, field: :event_time, label: t("cards.edit.event_time_style") %>
+      <div data-controller="event-time-sample" data-action="input->event-time-sample#show change->event-time-sample#show">
+        <div class="mb-3">
+          <%= f.label :event_time_style, t("cards.event_time.style"), class: "form-label" %>
+          <%= f.select :event_time_style,
+                       options_for_select(Card::EVENT_TIME_STYLES.map { |style| [t("cards.event_time.styles.#{style}"), style] }, event_time_style(card)),
+                       {}, class: "form-select", data: { event_time_sample_target: "select" } %>
+
+          <div class="form-check form-switch mt-2">
+            <%= f.check_box :event_time_clock, class: "form-check-input", role: "switch", data: { event_time_sample_target: "clock" } %>
+            <%= f.label :event_time_clock, t("cards.event_time.show_clock"), class: "form-check-label" %>
+          </div>
+
+          <%# 저장되어 있는 일시로 모양마다 그려 두고 고른 것만 보여준다. 일시를 지우고 저장하려다 실패했으면 비어 있을 수 있다 %>
+          <% Card::EVENT_TIME_STYLES.each do |style| %>
+            <div class="card-frame event-time-sample" data-event-time-sample-target="sample" data-style="<%= style %>" hidden>
+              <%= render "cards/event_time", time: card.event_time || card.event_time_was, style: style, clock: true, css: nil %>
+            </div>
+          <% end %>
+          <div class="form-text"><%= t("cards.event_time.help") %></div>
+        </div>
+
+        <%= render "cards/style_option", f: f, field: :event_time, label: t("cards.edit.event_time_style") %>
+      </div>
 
     <% when "place" %>
       <div class="mb-3">

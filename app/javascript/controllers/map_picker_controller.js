@@ -1,9 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
-import { loadLeaflet, TILE_URL, TILE_OPTIONS } from "controllers/leaflet_loader"
+import { loadLeaflet, DEFAULT_CENTER, DEFAULT_ZOOM, TILE_URL, TILE_OPTIONS } from "controllers/leaflet_loader"
 
 // 위·경도 입력 도우미: 지도 클릭/마커 드래그, 카드 주소 검색, 현재 위치, "lat, lng" 붙여넣기
-const DEFAULT_CENTER = [37.5665, 126.9780] // 서울시청
-
 export default class extends Controller {
     static targets = ["latitude", "longitude", "map", "message"]
     static values = {
@@ -42,7 +40,7 @@ export default class extends Controller {
             if (this.map || !this.element.isConnected) return
 
             const point = this.currentPoint()
-            this.map = L.map(this.mapTarget).setView(point || DEFAULT_CENTER, point ? 16 : 12)
+            this.map = L.map(this.mapTarget).setView(point || DEFAULT_CENTER, point ? 16 : DEFAULT_ZOOM)
             L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(this.map)
 
             this.map.on("click", (event) => this.setPoint(event.latlng.lat, event.latlng.lng, { pan: false }))

@@ -1,0 +1,96 @@
+de:
+  admin:
+    menu:
+      title: "Admin-Menü"
+      home: "Übersicht"
+      cards: "Karten"
+      admins: "Administratoren"
+      admin_login_logs: "Anmeldeverlauf"
+      profiles: "Mein Konto"
+      site: "Website ansehen"
+    sessions:
+      title: "Admin-Anmeldung"
+      login: "Anmelden"
+      logout: "Abmelden"
+      remember_me: "Angemeldet bleiben"
+      login_first: "Bitte melde dich zuerst an."
+      signed_out: "Du wurdest abgemeldet."
+      invalid: "E-Mail oder Passwort ist falsch."
+      rate_limited: "Zu viele Anmeldeversuche. Bitte versuche es später erneut."
+      blocked:
+        "R": "Dieses Konto gehört einer ausgeschiedenen Person."
+        "L": "Dieses Konto ist beurlaubt."
+        deleted: "Dieses Konto wurde gelöscht."
+    roles:
+      super_administrator: "Hauptadministrator"
+      administrator: "Kartenadministrator"
+      reader: "Betrachter"
+    role_hints:
+      super_administrator: "verwaltet auch Admin-Konten"
+      administrator: "Karten ansehen, bearbeiten, löschen"
+      reader: "Karten nur ansehen"
+    statuses:
+      "H": "Aktiv"
+      "R": "Ausgeschieden"
+      "L": "Beurlaubt"
+    home:
+      total: "Alle Karten"
+      today: "Heute erstellt"
+      week: "Letzte 7 Tage"
+      upcoming: "Kommende Veranstaltungen"
+      recent: "Neueste Karten"
+      next_events: "Nächste Veranstaltungen"
+    cards:
+      search_hint: "Titel, Ort, Adresse suchen"
+      open: "Ansehen"
+      info: "Kartendetails"
+      address: "Link zum Teilen"
+      preview: "Vorschau"
+      delete_confirm: "Karte „%{title}“ löschen? Auch die Fotos werden gelöscht. Das lässt sich nicht rückgängig machen."
+    admins:
+      new: "Administrator hinzufügen"
+      edit: "Administrator bearbeiten"
+      account: "Anmeldekonto"
+      password_rule: "Mindestens 8 Zeichen eingeben."
+      password_keep: "Nur zum Ändern ausfüllen, mindestens 8 Zeichen."
+      status_hint: "Ausgeschiedene und beurlaubte Personen können sich nicht anmelden."
+      own_delete: "Du kannst dich nicht selbst löschen."
+      deleted: "%{name} wurde gelöscht."
+      delete_confirm: "Administrator %{name} löschen?"
+    profile:
+      new_password: "Neues Passwort"
+      wrong_password: "Das aktuelle Passwort ist falsch."
+    login_logs:
+      time: "Angemeldet am"
+    total: "%{count} insgesamt"
+    per_page: "%{count} pro Seite"
+    per_page_label: "Einträge pro Seite"
+    empty: "Noch keine Einträge."
+    search: "Suchen"
+    manage: "Verwalten"
+    edit: "Bearbeiten"
+    list: "Zur Liste"
+    save: "Speichern"
+    created_at: "Erstellt"
+    updated_at: "Geändert"
+  activerecord:
+    attributes:
+      admin:
+        name: "Name"
+        email: "E-Mail"
+        password: "Passwort"
+        current_password: "Aktuelles Passwort"
+        phone: "Telefon"
+        role_id: "Rolle"
+        status: "Status"
+        registration_date: "Registriert am"
+    models:
+      admin: "Administrator"
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: "kann nicht selbst geändert werden"
+            status:
+              own: "kann nicht selbst geändert werden"

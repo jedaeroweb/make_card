@@ -1,0 +1,96 @@
+ja:
+  admin:
+    menu:
+      title: "管理者メニュー"
+      home: "ダッシュボード"
+      cards: "カード"
+      admins: "管理者"
+      admin_login_logs: "ログイン履歴"
+      profiles: "マイ情報"
+      site: "サイトを見る"
+    sessions:
+      title: "管理者ログイン"
+      login: "ログイン"
+      logout: "ログアウト"
+      remember_me: "ログイン状態を保持"
+      login_first: "ログインが必要です。"
+      signed_out: "ログアウトしました。"
+      invalid: "メールアドレスまたはパスワードが正しくありません。"
+      rate_limited: "ログインの試行回数が多すぎます。しばらくしてからもう一度お試しください。"
+      blocked:
+        "R": "退職済みのアカウントです。"
+        "L": "休職中のアカウントです。"
+        deleted: "削除されたアカウントです。"
+    roles:
+      super_administrator: "最高管理者"
+      administrator: "カード管理者"
+      reader: "閲覧者"
+    role_hints:
+      super_administrator: "管理者アカウントも管理"
+      administrator: "カードの閲覧、編集、削除"
+      reader: "カードの閲覧のみ"
+    statuses:
+      "H": "在職"
+      "R": "退職"
+      "L": "休職"
+    home:
+      total: "すべてのカード"
+      today: "今日作成したカード"
+      week: "直近7日間"
+      upcoming: "今後のイベント"
+      recent: "最近作成したカード"
+      next_events: "まもなく開催"
+    cards:
+      search_hint: "タイトル、場所、住所を検索"
+      open: "表示"
+      info: "カード情報"
+      address: "共有用アドレス"
+      preview: "プレビュー"
+      delete_confirm: "「%{title}」のカードを削除しますか？写真も削除され、元に戻せません。"
+    admins:
+      new: "管理者を登録"
+      edit: "管理者を編集"
+      account: "ログインアカウント"
+      password_rule: "8文字以上で入力してください。"
+      password_keep: "変更する場合のみ、8文字以上で入力してください。"
+      status_hint: "退職、休職の場合はログインできません。"
+      own_delete: "自分自身は削除できません。"
+      deleted: "管理者「%{name}」を削除しました。"
+      delete_confirm: "管理者「%{name}」を削除しますか？"
+    profile:
+      new_password: "新しいパスワード"
+      wrong_password: "現在のパスワードが正しくありません。"
+    login_logs:
+      time: "ログイン日時"
+    total: "全%{count}件"
+    per_page: "%{count}件ずつ"
+    per_page_label: "1ページの表示件数"
+    empty: "データがありません。"
+    search: "検索"
+    manage: "管理"
+    edit: "編集"
+    list: "一覧"
+    save: "保存"
+    created_at: "作成日時"
+    updated_at: "更新日時"
+  activerecord:
+    attributes:
+      admin:
+        name: "名前"
+        email: "メールアドレス"
+        password: "パスワード"
+        current_password: "現在のパスワード"
+        phone: "電話番号"
+        role_id: "役割"
+        status: "状態"
+        registration_date: "登録日"
+    models:
+      admin: "管理者"
+    errors:
+      models:
+        admin:
+          attributes:
+            role_id:
+              own: "は自分では変更できません"
+            status:
+              own: "は自分では変更できません"

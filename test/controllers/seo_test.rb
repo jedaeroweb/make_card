@@ -85,12 +85,14 @@ class SeoTest < ActionDispatch::IntegrationTest
   test "cards stay out of search but have a link preview" do
     card = create_card(title: "우리 결혼해요", event_time: Time.zone.local(2027, 5, 1, 13, 0), place: "행복홀")
 
-    [card_path(card), card_path(card, preview: 1)].each do |path|
+    [card_path(card.token), card_path(card.token, preview: 1)].each do |path|
       get path
+      assert_select ".card-frame", 1
+      assert_select ".site-nav, .site-footer", 0
       assert_select "meta[name=robots][content*=noindex]", 1
       assert_select "title", "우리 결혼해요"
       assert_select "meta[property='og:title'][content=?]", "우리 결혼해요"
-      assert_select "meta[property='og:description'][content=?]", "2027-05-01 13:00 · 행복홀"
+      assert_select "meta[property='og:description'][content=?]", "2027년 5월 1일 오후 1시 · 행복홀"
       assert_select "link[rel=canonical]", 0
     end
 
@@ -105,12 +107,12 @@ class SeoTest < ActionDispatch::IntegrationTest
     block = block_of(card, "CardPicture")
     block.blockable.update!(picture: file_fixture("sample.png").open)
 
-    get card_path(card, preview: 1)
+    get card_path(card.token)
     assert_select "meta[property='og:image'][content=?]", "http://www.example.com#{block.blockable.picture.url}"
     assert_select "meta[property='og:description'][content*=행복홀]", 0
 
     block.update!(enabled: false)
-    get card_path(card, preview: 1)
+    get card_path(card.token)
     assert_select "meta[property='og:image'][content=?]", "http://www.example.com/og/ko.png"
   end
 
@@ -127,7 +129,7 @@ class SeoTest < ActionDispatch::IntegrationTest
       assert_equal expected.sort, xml.xpath("//url/loc").map { |loc| loc.text.chomp("/") }.sort
       assert_equal [LOCALES.size + 1], xml.xpath("//url").map { |url| url.xpath("link").size }.uniq
       assert_empty xml.xpath("//lastmod")
-      assert_no_match(%r{/cards/#{card.id}\b}, xml.to_s)
+      assert_no_match(%r{/cards/(#{card.id}|#{card.token})\b}, xml.to_s)
     ensure
       sitemap&.reset!
     end

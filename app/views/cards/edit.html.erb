@@ -4,12 +4,12 @@
     <%= render 'show', card: @preview_card, preview: true %>
     <%= render "cards/spacing_panel" %>
     <a
-      href="<%= card_path(@card, preview: 1) %>"
+      href="<%= card_path(@card.token, preview: 1) %>"
       target="_blank"
       rel="noopener"
       class="btn btn-soft-primary w-100 mt-3"
       data-controller="preview"
-      data-preview-url-value="<%= card_path(@card, preview: 1) %>"
+      data-preview-url-value="<%= card_path(@card.token, preview: 1) %>"
       data-action="preview#open"
     >
       <i class="bi bi-phone"></i> <%= t("cards.edit.view_actual") %>

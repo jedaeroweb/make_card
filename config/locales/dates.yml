@@ -1,0 +1,41 @@
+# 요일과 달 이름. 한국어와 영어는 gem 에 들어 있다
+ja:
+  date:
+    day_names: ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"]
+    abbr_day_names: ["日", "月", "火", "水", "木", "金", "土"]
+    month_names: [~, "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
+  time:
+    am: "午前"
+    pm: "午後"
+zh-CN:
+  date:
+    day_names: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"]
+    abbr_day_names: ["日", "一", "二", "三", "四", "五", "六"]
+    month_names: [~, "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
+  time:
+    am: "上午"
+    pm: "下午"
+de:
+  date:
+    day_names: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]
+    abbr_day_names: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
+    month_names: [~, "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+  time:
+    am: "AM"
+    pm: "PM"
+es:
+  date:
+    day_names: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]
+    abbr_day_names: ["do", "lu", "ma", "mi", "ju", "vi", "sá"]
+    month_names: [~, "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+  time:
+    am: "AM"
+    pm: "PM"
+fr:
+  date:
+    day_names: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+    abbr_day_names: ["di", "lu", "ma", "me", "je", "ve", "sa"]
+    month_names: [~, "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+  time:
+    am: "AM"
+    pm: "PM"

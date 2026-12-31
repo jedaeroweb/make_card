@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   get 'feed',:to=>'home#feed'
   resources :comments, only: [:create, :destroy]
   resources :cards, except: [:new] do
+    get :download, on: :member
     patch :sort_blocks, on: :member
     patch :sort_main, on: :member
     patch :main_spacing, on: :member
@@ -38,4 +39,19 @@ Rails.application.routes.draw do
 
   get "maps/search", to: "maps#search"
   resources :maps
+
+  # 관리자 로그인
+  scope "/users", module: "users" do
+    get "login", to: "sessions#new", as: :new_user_session
+    post "login", to: "sessions#create", as: :user_session
+    delete "logout", to: "sessions#destroy", as: :destroy_user_session
+  end
+
+  namespace :admin do
+    root to: "home#index"
+    resources :cards, only: [:index, :show, :destroy]
+    resources :admins, except: [:show]
+    resources :admin_login_logs, only: [:index]
+    resource :profile, only: [:edit, :update]
+  end
 end

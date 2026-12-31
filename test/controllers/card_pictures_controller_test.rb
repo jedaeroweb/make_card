@@ -75,14 +75,22 @@ class CardPicturesControllerTest < ActionDispatch::IntegrationTest
     assert File.exist?(@picture.reload.picture.path)
   end
 
-  test "저장에 실패하면 삭제하지 않고 사진과 삭제 표시를 그대로 보여준다" do
+  test "저장에 실패하면 삭제하지 않고 이유만 알려 줘 고른 사진과 삭제 표시가 화면에 남는다" do
     upload
     apply remove_picture: "1", alt: "가" * 101
 
     assert_response :unprocessable_content
     assert File.exist?(@picture.reload.picture.path)
-    assert_select "img[src=?]", @picture.picture.large_thumb.url
-    assert_select "input[name='card_picture[remove_picture]'][checked]", 1
+    assert_equal ["form_errors_card_picture_#{@picture.id}"], css_select("turbo-stream").map { |stream| stream["target"] }
+  end
+
+  test "고른 사진은 적용하기 전까지 사진 영역에만 보여 줄 자리가 있다" do
+    get edit_card_url(@card)
+
+    assert_select "#form_wrapper_card_picture_#{@picture.id} form[data-controller=picture-upload]" do
+      assert_select "[data-picture-upload-target=pending][hidden] button", text: "선택 취소"
+      assert_select "input[type=file][data-action*='picture-upload#pick']", 1
+    end
   end
 
   private
